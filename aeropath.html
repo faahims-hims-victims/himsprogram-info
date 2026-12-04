@@ -18,12 +18,12 @@
     <meta property="og:site_name" content="FAA HIMS Program Information"/>
     <meta property="og:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
     <meta name="twitter:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
-    <meta property="og:updated_time" content="2026-12-03T07:57:03.026Z"/>
+    <meta property="og:updated_time" content="2026-12-04T08:04:47.618Z"/>
     <meta name="twitter:card" content="summary"/>
     <meta name="twitter:title" content="AEROPath: HIMS Alternative for Pilots | P4HR"/>
     <meta name="twitter:description" content="AEROPath is a science-based alternative to the traditional HIMS program. Designed for all pilots under FAA psychiatric oversight — alcohol, SSRI."/>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"AEROPath: HIMS Alternative for Pilots | P4HR","description":"AEROPath is a science-based alternative to the traditional HIMS program. Designed for all pilots under FAA psychiatric oversight — alcohol, SSRI.","url":"https://himsprogram.info/aeropath.html","dateModified":"2026-12-03T07:57:03.026Z","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":"AEROPath: HIMS Alternative for Pilots | P4HR","description":"AEROPath is a science-based alternative to the traditional HIMS program. Designed for all pilots under FAA psychiatric oversight — alcohol, SSRI.","url":"https://himsprogram.info/aeropath.html","dateModified":"2026-12-04T08:04:47.618Z","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"FAA HIMS Program Information","alternateName":["HIMS Program Info","FAA HIMS Program","himsprogram.info"],"url":"https://himsprogram.info"}
@@ -949,179 +949,1426 @@ nav.related-articles li{margin:.35rem 0}
 </aside>
 <!-- Main Content -->
 <div id="main-content">
-<!-- Google tag (gtag.js) -->
+<style id="mirror-page-css">
+#main-content [data-theme="dark"] {
+            --bg-color: #1c1c1c;
+            --text-color: #f0f0f0;
+            --nav-bg: #2c2c2c;
+        }
+#main-content .container {
+            display: flex;
+            flex-wrap: nowrap; /* Prevent wrapping */
+            min-height: 100vh; /* Full viewport height */
+        }
+#main-content aside {
+            flex-shrink: 0; /* Prevent resizing */
+            width: 250px; /* Fixed width */
+            background: var(--nav-bg);
+            padding: 2rem 1rem; /* Fixed padding */
+            box-sizing: border-box;;
+            top: 0;
+            height: 100vh; /* Full height for the menu */
+            overflow-y: scroll; /* Always show the scrollbar */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
+            scrollbar-width: none; /* For Firefox */
+            -ms-overflow-style: none; /* For Internet Explorer and Edge */
+        }
+#main-content aside::-webkit-scrollbar {
+            display: none; /* For Chrome, Safari, and Opera */
+        }
+#main-content main {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            box-sizing: border-box;
+            height: 100vh; /* Ensure it fills the available space */
+        }
+#main-content aside::-webkit-scrollbar {
+            width: 8px;
+        }
+#main-content aside::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 4px;
+        }
+#main-content aside::-webkit-scrollbar-track {
+            background-color: #f8f8f8;
+        }
+#main-content .menu-logo {
+            display: block;
+            margin: 0 auto 1rem; /* Center horizontally and add consistent spacing */
+            max-width: 100px; /* Ensure the logo size is consistent */
+        }
+#main-content .dropdown-section {
+            display: none;
+            padding-left: 20px;
+            margin-top: 0.3rem;
+            margin-bottom: 0.5rem; /* Adjust spacing below dropdown items */
+        }
+#main-content .dropdown-arrow {
+            float: right;
+            transition: transform 0.3s ease;
+        }
+#main-content .dropdown-arrow.rotated {
+            transform: rotate(180deg);
+        }
+#main-content nav ul {
+            list-style: none;
+            padding: 0;
+        }
+#main-content nav ul li {
+            margin-bottom: 1rem; /* Adjusted to a reasonable default */
+        }
+#main-content nav ul li a {
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+            border: 2px solid transparent;
+            transition: transform 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+#main-content nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #003366; /* Underline color */
+            transition: width 0.3s ease;
+        }
+#main-content nav ul li a:hover::after {
+            width: 100%; /* Expand underline on hover */
+        }
+#main-content nav ul li a:hover {
+            transform: translateY(-3px); /* Lift the item */
+            transform: translateX(5px); /* Slide text to the right */
+        }
+#main-content nav ul li.active-section {
+            margin-bottom: 1rem; /* Increase spacing below the expanded menu */
+        }
+#main-content nav ul li.advocacy-menu.active-section {
+            margin-bottom: 1rem; /* Adjust the value as needed */
+        }
+#main-content .main-heading {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+#main-content .section-heading {
+            font-size: 2rem;
+            margin-top: 2rem;
+        }
+#main-content .section-text, #main-content .benefit-list, #main-content .goals-list, #main-content .cta-button {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+#main-content .cta-button {
+            display: inline-block;
+            background: #003366;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+#main-content .cta-button:hover {
+            background: #00509e;
+        }
+#main-content .benefit-list, #main-content .goals-list {
+            padding-left: 20px;
+        }
+#main-content .ml-form-embedContainer {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+#main-content .ml-form-fieldRow {
+            margin-bottom: 20px;
+        }
+#main-content .ml-field-group label {
+            font-weight: bold;
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+#main-content .ml-form-embedSubmit button {
+            background-color: #003366;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+#main-content .ml-form-embedSubmit button:hover {
+            background-color: #00509e;
+        }
+#main-content .theme-toggle-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+#main-content .theme-icon {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+#main-content .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+#main-content .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+#main-content .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+#main-content .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+#main-content input:checked + .slider {
+            background-color: #003366;
+        }
+#main-content input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+#main-content .expand-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+#main-content .expand-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+#main-content .expand-switch .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+#main-content .expand-switch .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+#main-content .expand-switch input:checked + .slider {
+            background-color: #003366;
+        }
+#main-content .expand-switch input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+@media (max-width: 768px) {
+#main-content .container {
+                flex-direction: column;
+            }
+#main-content aside {;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 80vw;
+                max-width: 320px;
+                background: var(--nav-bg);
+                z-index: 2000;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+                box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+                overflow-y: auto;
+            }
+#main-content aside.active {
+                transform: translateX(0);
+            }
+#main-content #hamburger-toggle {
+                display: block !important;;
+                top: 15px;
+                right: 15px;
+                z-index: 1001;
+                padding: 10px;
+                font-size: 24px;
+                background: #ff6f61;
+                color: white;
+                border: none;
+                border-radius: 5px;
+            }
+#main-content main {
+                margin-left: 0 !important;
+            }
+}
+#main-content .fade-in {
+  animation: fadeIn 1s ease-in;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+#main-content [data-theme="dark"] section[style*="background-color: #fff8e6"], #main-content [data-theme="dark"] section[style*="background-color: #fff8f0"] {
+  background-color: #2c2c2c !important;
+}
+#main-content [data-theme="dark"] div[style*="background-color: #ffeaea"] {
+  background-color: #4b0000 !important;
+  color: #fff !important;
+}
+#main-content [data-theme="dark"] div[style*="background-color: #ffffff"] {
+  background-color: #5a5a5a !important;
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] h2[style*="color: #C8102E"] {
+  color: #ff9999 !important;
+}
+#main-content [data-theme="dark"] h2[style*="color: #FFB612"] {
+  color: #ffd699 !important;
+}
+#main-content [data-theme="dark"] p, #main-content [data-theme="dark"] strong {
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] section.hero, #main-content [data-theme="dark"] section[style*="background-color: #fefefe"] {
+  background-color: #2c2c2c !important;
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] section.hero h1, #main-content [data-theme="dark"] section.hero p {
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] section[style*="background-color: #f4f4f4"], #main-content [data-theme="dark"] section[style*="background-color: #fff"] {
+  background-color: #2c2c2c !important;
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] .card {
+  background-color: #3a3a3a !important;
+  color: #f0f0f0 !important;
+  border: 1px solid #555 !important;
+}
+#main-content [data-theme="dark"] .card h3, #main-content [data-theme="dark"] .card p {
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] section[style*="background: #eaf3ff"] {
+  background-color: #2c2c2c !important;
+  color: #f0f0f0 !important;
+}
+#main-content [data-theme="dark"] section[style*="background: #eaf3ff"] h2, #main-content [data-theme="dark"] section[style*="background: #eaf3ff"] p {
+  color: #f0f0f0 !important;
+}
+#main-content #toc-sidebar.hide {
+  transform: translateX(350px);
+  opacity: 0;
+  pointer-events: none;
+}
+#main-content #toc-sidebar {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (min-width: 769px) {
+#main-content #hamburger-toggle, #main-content #close-menu-toggle {
+    display: none !important;
+  }
+}
+#main-content [data-theme="dark"] .cta-button {
+  background: #00509e !important;
+  color: #ffffff !important;
+}
+#main-content [data-theme="dark"] .cta-button:hover {
+  background: #0066cc !important;
+}
+#main-content [data-theme="dark"] section {
+  border-color: #666 !important;
+}
+#main-content nav.related-articles {margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(128,128,128,.35)}
+#main-content nav.related-articles h2 {font-size:1.15rem;margin:0 0 .6rem}
+#main-content nav.related-articles ul {margin:0;padding-left:1.2rem}
+#main-content nav.related-articles li {margin:.35rem 0}
+#main-content .sticky-subscribe {;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 32px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 32px 0 rgba(221,36,118,0.35), 0 2px 8px 0 rgba(0,0,0,0.10);
+  z-index: 999;
+  border: 2px solid #fff;
+  outline: none;
+  cursor: pointer;
+  letter-spacing: 0.7px;
+  animation: pulse 2.5s infinite;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s,
+    filter 0.2s,
+    border-color 0.3s;
+}
+#main-content .sticky-subscribe:hover, #main-content .sticky-subscribe:focus {
+  background: linear-gradient(90deg, #ff512f 10%, #ff6f61 90%);
+  box-shadow: 0 12px 36px 0 rgba(221,36,118,0.45), 0 4px 16px 0 rgba(0,0,0,0.15), 0 0 12px 2px #ffb199;
+  transform: translateY(-4px) scale(1.07);
+  filter: brightness(1.12);
+  border-color: #ffb199;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,81,47,0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(255,81,47,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,81,47,0); }
+}
+#main-content .sticky-subscribe .icon {
+  display: inline-block;
+  transition: transform 0.2s;
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+#main-content .sticky-subscribe:hover .icon {
+  transform: rotate(-10deg) scale(1.18);
+}
+#main-content .sticky-donate {;
+  bottom: 80px; /* Place above the subscribe button */
+  right: 20px;
+  background: linear-gradient(90deg, #003366 0%, #00509e 100%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 32px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 32px 0 rgba(0,51,102,0.35), 0 2px 8px 0 rgba(0,0,0,0.10);
+  z-index: 999;
+  border: 2px solid #fff;
+  outline: none;
+  cursor: pointer;
+  letter-spacing: 0.7px;
+  animation: pulse 2.5s infinite;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s,
+    filter 0.2s,
+    border-color 0.3s;
+}
+#main-content .sticky-donate:hover, #main-content .sticky-donate:focus {
+  background: linear-gradient(90deg, #00509e 10%, #003366 90%);
+  box-shadow: 0 12px 36px 0 rgba(0,51,102,0.45), 0 4px 16px 0 rgba(0,0,0,0.15), 0 0 12px 2px #b3c6e6;
+  transform: translateY(-4px) scale(1.07);
+  filter: brightness(1.12);
+  border-color: #b3c6e6;
+}
+#main-content .sticky-donate .icon {
+  display: inline-block;
+  transition: transform 0.2s;
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+#main-content .sticky-donate:hover .icon {
+  transform: rotate(-10deg) scale(1.18);
+}
+#main-content .hamburger-btn, #main-content .close-btn {;
+  top: 15px;
+  left: 15px;
+  z-index: 2100;
+  background: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0;
+}
+#main-content .hamburger-btn:hover, #main-content .close-btn:hover {
+  background: #00509e;
+}
+#main-content .hamburger-btn svg {
+  display: block;
+}
+</style>
 
+<!-- Hamburger (Open) Button -->
+<button id="hamburger-toggle" aria-label="Open menu" class="hamburger-btn" style="display: flex;">
+  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+    <rect y="6" width="28" height="3" rx="1.5" fill="white"/>
+    <rect y="13" width="28" height="3" rx="1.5" fill="white"/>
+    <rect y="20" width="28" height="3" rx="1.5" fill="white"/>
+  </svg>
+</button>
+<!-- Close (X) Button -->
+<button id="close-menu-toggle" aria-label="Close menu" class="close-btn" style="display:none;">
+  &times;
+</button>
+<div class="container">
+<!-- Sidebar -->
+<aside>
+<a href="https://www.pilotsforhimsreform.org" onclick="">
+<img alt="Pilots for HIMS Reform Logo" class="menu-logo" src="https://pilotsforhimsreform.org/images/P4HR Newest Logo - Medium.png"/>
+</a>
+<nav>
+<ul>
+<!-- Core Pages -->
+<li>
+<a href="#" onclick="toggleSection('core'); return false;">
+<strong>Core Pages</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="core">
+<a href="/about.html">About</a>
+<a href="/our-team.html">Our Team</a>
+<a href="/mission-vision.html">Mission &amp; Vision</a>
+<a href="/contact.html">Contact</a>
 
+</ul>
+</li>
+<!-- Program Overview -->
+<li>
+<a href="#" onclick="toggleSection('overview'); return false;">
+<strong>Program Overview</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="overview">
+<a href="/entering-hims.html">New Pilot Guide</a>
+<a href="/faa-hims-program.html">FAA HIMS Overview</a>
+<a href="/resources.html">Resources</a>
+<a href="/toolkit.html">Toolkit</a>
+<a href="/mental-health.html">Mental Health &amp; Your Medical</a>
+</ul>
+</li>
+<!-- Advocacy & Reform -->
+<li class="advocacy-menu">
+<a href="#" onclick="toggleSection('advocacy'); return false;">
+<strong>Advocacy &amp; Reform</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="advocacy">
+<a href="/legal.html">Legal and Regulatory Advocacy</a>
+<a href="/policy-reform.html">Policy Reform Efforts</a>
+<a href="/program-accountability.html">Program Accountability</a>
+<a href="/aeropath.html">AEROPath – Pilot-Centered Alternative</a>
+<a href="/p4hr-act-2025.html">📜 P4HR Act of 2025</a>
+</ul>
+</li>
+<!-- Support & Community -->
+<li>
+<a href="#" onclick="toggleSection('support'); return false;">
+<strong>Support &amp; Community</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="support">
+<a href="/support-our-members.html">Support Our Members</a>
+  <a href="/support.html">Direct Support and Community Engagement</a>
+<a href="javascript:void(0)"
+   class="ml-onclick-form"
+   onclick="ml('show', 'kFNGQh', true); return false;">
+   Subscribe
+</a>
+<a href="/testimonials.html">Testimonials</a>
+<a href="/stories.html">Stories</a>
+<a href="/letters.html">Support Letters</a>
+</ul>
+</li>
+<!-- Accountability Tools -->
+<li>
+<a href="#" onclick="toggleSection('tools'); return false;">
+<strong>Accountability Tools</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="tools">
+<a href="https://www.aeromedicalcompass.org" target="_blank" rel="noopener">Aeromedical Compass</a>
+<a href="/media.html">Media</a>
+<a href="/faq.html">FAQ</a>
+<a href="/news.html">News</a>
+</ul>
+</li>
+<!-- P4HR Podcast -->
+<li>
+<a href="/podcast.html" aria-label="P4HR Podcast — Coming Soon">
+<strong>🎙️ Podcast <span style="font-size:.7em;font-weight:600;opacity:.75;">COMING SOON</span></strong>
+</a>
+</li>
+<li>
+<a href="#" onclick="toggleSection('library'); return false;">
+<strong>Library</strong>
+<span class="dropdown-arrow">▾</span>
+</a>
+<ul class="dropdown-section" id="library" style="display: none;">
+<a href="/hims-articles-library.html">P4HR Articles</a>
+<a href="/white-papers-library.html">White Papers</a>
+<a href="/contracts.html">FAA / ALPA Contracts</a>
+<a href="/training-slides.html">HIMS Training Slides</a>
+<a href="/ntsb-cases.html">NTSB Cases &amp; Legal Opinions</a>
+<a href="/foia-docs.html">FOIA Documents</a>
+<a href="/seminar-archives.html">Seminar Presentations</a>
+</ul>
+</li>
+</ul>
+</nav>
+<!-- Expand/Collapse Toggle Switch -->
+<div class="expand-collapse-wrapper" style="margin-top: 1rem; text-align: center;">
+<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
+<span style="font-size: 1.2rem;" title="Collapse All">➖</span>
+<label class="expand-switch" style="display: inline-flex; align-items: center; cursor: pointer;">
+<input id="expandCollapseToggle" onchange="toggleExpandCollapse(this)" type="checkbox"/>
+<span class="slider"></span>
+</label>
+<span style="font-size: 1.2rem;" title="Expand All">➕</span>
+</div>
+</div>
+<!-- Light/Dark Toggle -->
+<div class="theme-toggle-wrapper">
+<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
+<span class="theme-icon" title="Light Mode">🌞</span>
+<label class="theme-switch">
+<input id="themeToggle" onclick="toggleThemeSwitch(this)" type="checkbox"/>
+<span class="slider"></span>
+</label>
+<span class="theme-icon" title="Dark Mode">🌙</span>
+</div>
+</div>
+<br/>
+<br/>
+<br/>
+<!-- Social Media Links -->
+<div style="padding-top: 2rem; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; width: 100%; box-sizing: border-box;">
+<a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61574852578652" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width:24px; height:24px; display:block;" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" rx="4" fill="#1877F2"/>
+  <path d="M13.65 20v-7h2.35l.35-2.73h-2.7V8.53c0-.79.22-1.33 1.35-1.33h1.44V4.76c-.25-.03-1.1-.1-2.09-.1-2.07 0-3.49 1.27-3.49 3.59v2.02H8.52V13h2.34v7h2.79z" fill="#fff"/>
+</svg>
+</a>
+<a aria-label="X (formerly Twitter)" href="https://x.com/P4HReform" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width:24px; height:24px; display:block;" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" rx="4" fill="#000"/>
+  <path d="M6.1 5.5h3.35l3.3 4.42 3.86-4.42h1.35l-4.58 5.24 4.82 6.46h-3.35l-3.59-4.81-4.21 4.81H5.7l4.94-5.65L6.1 5.5zm2.65 1.02H7.9l7.46 9.66h.85L8.75 6.52z" fill="#fff"/>
+</svg>
+</a>
+<a aria-label="Truth Social" href="https://truthsocial.com/@P4HR" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width:24px; height:24px; display:block;" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" rx="4" fill="#5448EE"/>
+  <path d="M6.2 6.1h11.6v3.05h-4.25v8.75h-3.1V9.15H6.2V6.1z" fill="#fff"/>
+</svg>
+</a>
+<a aria-label="Instagram" href="https://www.instagram.com/pilotsforhimsreform/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="igGradient" cx="30%" cy="107%" r="150%">
+      <stop offset="0%" stop-color="#fdf497"/>
+      <stop offset="5%" stop-color="#fdf497"/>
+      <stop offset="45%" stop-color="#fd5949"/>
+      <stop offset="60%" stop-color="#d6249f"/>
+      <stop offset="90%" stop-color="#285AEB"/>
+    </radialGradient>
+  </defs>
+  <rect width="24" height="24" rx="5.5" fill="url(#igGradient)"/>
+  <rect x="5.1" y="5.1" width="13.8" height="13.8" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="12" cy="12" r="3.25" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="17.2" cy="6.9" r="1.05" fill="#fff"/>
+</svg>
+</a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/company/pilots-for-hims-reform/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block;" xmlns="http://www.w3.org/2000/svg">
+  <rect width="24" height="24" rx="2" fill="#0A66C2"/>
+  <circle cx="6.7" cy="7.1" r="1.45" fill="#fff"/>
+  <rect x="5.45" y="9.25" width="2.5" height="8.3" fill="#fff"/>
+  <path d="M10.05 9.25h2.4v1.14h.04c.33-.64 1.15-1.31 2.37-1.31 2.54 0 3.01 1.67 3.01 3.85v4.62h-2.5v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17v4.17h-2.5V9.25h.13z" fill="#fff"/>
+</svg>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<div id="main-content">
 
-<section class="content fade-in" style="padding: 40px 20px; max-width: 1050px; margin: 0 auto;">
-  <div style="text-align:center; max-width:900px; margin:0 auto 2.5rem;">
-    <div style="font-size:.9rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#555; margin-bottom:.75rem;">P4HR Reform Architecture</div>
-    <h1 style="font-size:2.7rem; line-height:1.12; margin-bottom:1rem;">AEROPath</h1>
-    <p style="font-size:1.35rem; line-height:1.5; margin:0 auto 1.25rem;"><strong>An Evidence-Based Alternative Aviation Medical Pathway</strong></p>
-    <p style="font-size:1.08rem; line-height:1.7; margin:0 auto; max-width:850px;">AEROPath is a proposed FAA-recognized alternative pathway for airmen whose conditions require enhanced evaluation, treatment, monitoring, or recovery oversight. It is designed to preserve rigorous aviation-safety protections while replacing unnecessary institutional rigidity with <strong>published standards, qualified independent clinicians, individualized risk assessment, measurable outcomes, transparent decision-making, bounded regulatory authority, and enforceable due process.</strong></p>
-  </div>
-
-  <div style="border:1px solid #d7dce2; border-radius:10px; padding:1.5rem; margin:2rem 0; background:#fafbfc;">
-    <h2 style="font-size:1.55rem; margin:0 0 .75rem;">The AEROPath Standard</h2>
-    <p style="font-size:1.08rem; line-height:1.65; margin:0;"><strong>Enhanced monitoring may continue only when supported by specific, current, individualized, and medically competent evidence demonstrating a materially elevated aviation-safety risk that cannot reasonably be addressed through a less restrictive alternative.</strong></p>
-  </div>
-
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">What AEROPath Is — and Is Not</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath is <strong>not</strong> self-directed medical certification, weakened safety oversight, or a way for an airman to avoid legitimate treatment, testing, or monitoring. The FAA would retain its statutory certification authority, but that authority would operate within published evidentiary standards, review deadlines, proportionality requirements, independent review, and enforceable procedural safeguards.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath is also <strong>not a proposal to abolish HIMS.</strong> HIMS may remain available when it is the appropriate pathway. AEROPath creates a parallel FAA-recognized option governed by the same aviation-safety objective, but using transparent, evidence-based, individualized standards and meaningful limits on government discretion.</p>
-
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.5rem 0 2rem;">
-    <div style="border:1px solid #e0e3e7; border-radius:8px; padding:1.2rem;"><strong>Not self-directed</strong><br><span style="line-height:1.55;">An airman cannot decide alone when testing, monitoring, or restrictions end.</span></div>
-    <div style="border:1px solid #e0e3e7; border-radius:8px; padding:1.2rem;"><strong>Not a “friendly doctor” loophole</strong><br><span style="line-height:1.55;">Providers must meet published qualification and conflict-of-interest standards.</span></div>
-    <div style="border:1px solid #e0e3e7; border-radius:8px; padding:1.2rem;"><strong>Not automatic step-down</strong><br><span style="line-height:1.55;">Reduced oversight must be earned through objective evidence and measurable milestones.</span></div>
-    <div style="border:1px solid #e0e3e7; border-radius:8px; padding:1.2rem;"><strong>Not unchecked FAA discretion</strong><br><span style="line-height:1.55;">FAA decisions must satisfy published standards, evidentiary burdens, deadlines, and independent review.</span></div>
-  </div>
-
-  <div id="aeropath-roadmap" style="margin:3rem 0 3.2rem;">
-    <div style="text-align:center; max-width:900px; margin:0 auto 1.25rem;">
-      <h2 style="font-size:1.8rem; margin:0 0 .65rem;">AEROPath at a Glance</h2>
-      <p style="font-size:1.05rem; line-height:1.7; margin:0 auto;">AEROPath is designed as a structured progression: individualized evaluation and care, monitoring proportional to current risk, meaningful rights checkpoints, measurable step-down milestones, and a genuine route to unrestricted certification. If new safety evidence emerges, the pathway can re-evaluate and proportionately re-escalate oversight.</p>
+  <!-- TOP ROW: Breaking News + Emergency Toolkit -->
+  <section class="fade-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; background-color: #fff8e6; padding: 16px 12px; margin: 0;">
+    <div style="flex: 1 1 400px; background-color: #ffeaea; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+  <div>
+    <h2 style="color: #b20000; font-size: 1.8rem; margin: 0 0 0.5rem 0; text-align: center;">📰 Breaking News</h2>
+    <p style="font-size: 1.05rem; text-align: center; margin: 0 0 1rem 0;">
+      Stay informed with the latest developments and policy actions impacting pilots nationwide.
+    </p>
+    <div style="text-align: center;">
+      <a class="cta-button pjax-link" href="/news.html" style="margin-top: 0.5rem;">View All News</a>
     </div>
-    <figure style="margin:0; text-align:center;">
-      <img src="https://pilotsforhimsreform.org/images/aeropath-roadmap.png" alt="AEROPath roadmap showing Entry and Evaluation, Individualized Care Plan, Monitoring and Support, Review and Rights Checkpoint, Step-Down Milestones, and Unrestricted Certification, plus re-escalation for new safety evidence and airman due-process protections." loading="lazy" style="display:block; width:100%; max-width:1100px; height:auto; margin:0 auto; border-radius:12px; border:1px solid #d7dce2; box-shadow:0 8px 24px rgba(0,0,0,.08);"/>
-      <figcaption style="font-size:.94rem; line-height:1.6; color:#555; max-width:900px; margin:.9rem auto 0;">A structured path forward with safety, evidence, due process, regulator accountability, and a real endpoint.</figcaption>
-    </figure>
   </div>
 
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">How AEROPath Would Work</h2>
-
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">1. FAA Authority — Bounded by Published Rules</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">The FAA would establish national minimum standards for provider qualifications, diagnostic requirements, testing, treatment planning, monitoring, documentation, conflict safeguards, reporting of safety-significant events, return-to-duty evaluation, step-down criteria, independent review, and unrestricted certification. Neither an airman nor an individual clinician could unilaterally override those standards.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">At the same time, the FAA could not impose or extend heightened requirements through unpublished criteria, generalized concern, institutional habit, or a past diagnosis standing alone. Any restriction beyond the published baseline would require a documented, individualized medical and aviation-safety justification.</p>
-
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">2. Qualified Independent Medical Teams</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">The airman would receive care and evaluation from appropriately qualified professionals who meet published FAA standards. Depending on the condition, the team could include an AME or HIMS AME, addiction-medicine or addiction-psychiatry physician, psychiatrist, psychologist or neuropsychologist, treating physician, behavioral-health clinician, toxicology specialist, or other relevant specialist.</p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>Choice does not mean unrestricted choice.</strong> AEROPath allows reasonable access to qualified professionals outside closed or exclusive networks while requiring competency, independence, documentation, and safety reporting.</p>
-
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">3. Conflict-of-Interest Safeguards</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath would apply conflict standards to both institutional relationships and inappropriate personal relationships. Providers with significant personal, financial, supervisory, or other conflicts that could compromise independent judgment should not serve in decisive evaluative roles. Safety should depend on <strong>standards and evidence — not who someone knows.</strong></p>
-
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">4. Diagnosis First, Program Second</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath begins with an individualized evaluation of diagnosis, severity, functional impairment, relevant history, treatment history, current condition, demonstrated stability or recovery, relapse or recurrence history, protective factors, occupational considerations, and current aviation-safety risk. The resulting evidence determines the intervention.</p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>The program should follow the diagnosis. The diagnosis should not be forced to fit the program.</strong></p>
-
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">5. Individualized Treatment</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">Residential, partial-hospitalization, intensive outpatient, outpatient, psychotherapy, medication, peer-support, recovery-support, or other interventions may be appropriate depending on the individual case. When intensive treatment is required, the airman should receive it. When a less intensive level of care is medically appropriate, a higher level should require a documented clinical or aviation-safety justification.</p>
-
-  <div style="border-left:5px solid #001934; padding:1rem 1.25rem; margin:2.2rem 0; background:#f7f8fa;">
-    <h2 style="font-size:1.55rem; margin:.1rem 0 .7rem;">Recovery Support and Government Surveillance Are Different Questions</h2>
-    <p style="font-size:1.05rem; line-height:1.7; margin:.4rem 0;">AEROPath recognizes that recovery may be lifelong. An individual may benefit indefinitely from meetings, therapy, sponsorship, peer support, medication, medical follow-up, or other voluntary supports.</p>
-    <p style="font-size:1.05rem; line-height:1.7; margin:.4rem 0;"><strong>But lifelong recovery does not automatically establish the medical necessity for lifelong government-directed surveillance.</strong></p>
-    <p style="font-size:1.05rem; line-height:1.7; margin:.4rem 0;">AEROPath therefore asks two separate questions: What does the individual need for continued health and recovery? And what additional oversight does the FAA currently need to protect aviation safety?</p>
+  <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(0,0,0,0.12);">
+    <h3 style="color: #003366; font-size: 1.4rem; margin: 0 0 0.5rem 0; text-align: center;">📜 Legislative Action</h3>
+    <p style="font-size: 1rem; text-align: center; margin: 0;">
+      The <strong>Pilots for HIMS Reform Act of 2026</strong> is under plans to be formally introduced to Congress, proposing a transparent, evidence-based alternative to the current FAA HIMS framework.
+    </p>
+    <div style="text-align: center; margin-top: 1rem;">
+      <a class="cta-button pjax-link" href="/p4hr-act-2026.html" style="margin: 6px;">Read the Bill</a>
+      <a class="cta-button" href="https://pilotsforhimsreform.org/files/P4HR Act of 2026.pdf" target="_blank" rel="noopener noreferrer" style="margin: 6px;">📄 View PDF</a>
+    </div>
+  </div>
+</div>
+<div style="flex: 1 1 400px;">
+  <div style="background-color: #ffeaea; border: 2px solid #b20000; border-radius: 8px; padding: 16px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="color: #b20000; font-size: 1.9rem; margin: 0 0 0.75rem 0; text-align: center;">
+      🚨 Are You Under Immediate Pressure?
+    </h2>
+    <p style="font-size: 1.12rem; text-align: center; font-weight: bold; margin: 0;">
+      Being told you must sign today? Threatened with termination or “voluntary” monitoring?
+    </p>
+    <p style="font-size: 1.02rem; text-align: center; margin: 0.6rem 0 0 0;">
+      Learn what to say, your rights under the law, and how to protect yourself from coercion.
+    </p>
+    <div style="text-align: center;">
+      <a class="cta-button pjax-link" href="/emergency-toolkit.html" style="background-color: #b20000; color: #fff; font-weight: 700; margin-top: 1rem;">
+        View Emergency Toolkit
+      </a>
+    </div>
+    <div style="text-align: center; margin-top: 1rem;">
+      <a href="tel:4238830721"
+         style="display: inline-block; background-color: #003366; color: #fff; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 8px; font-size: 1.1rem; text-decoration: none; margin-top: 0.5rem;">
+         📞 Call Now: (423) 883-0721
+      </a>
+      <div style="margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.9;">
+        Speak confidentially with our team
+      </div>
+    </div>
   </div>
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">6. Monitoring Matched to Current Risk — Using the Least Restrictive Effective Measure</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath does not impose a universal fixed monitoring period. Monitoring intensity and duration would be based on current evidence, including diagnosis and severity, time since treatment or last significant event, demonstrated stability, relapse history, testing history, treatment adherence, clinical observations, occupational risk, relevant comorbidities, and other evidence-supported risk factors.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">Where more than one intervention can adequately address a demonstrated safety risk, the FAA should use the <strong>least restrictive effective alternative</strong>. If periodic clinical follow-up adequately addresses the identified risk, a substantially more burdensome testing or treatment regime should require a specific explanation of why the less restrictive option is insufficient.</p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>Same safety standard. Individualized means of satisfying it.</strong></p>
+<div style="
+  margin-top: 10px;
+  width: 100%;
+  text-align: center;
+  background: #f4f6f9;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+">
+  ✈️ Looking for a real alternative to HIMS?
+  <a href="/aeropath.html"
+     class="pjax-link"
+     style="
+       margin-left: 8px;
+       font-weight: 700;
+       color: #001934;
+       text-decoration: none;
+       border-bottom: 2px solid #001934;
+     ">
+     Explore AEROPath →
+  </a>
+</div>
+</div>
+  </section>
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">7. Rigorous, Defensible Testing</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">When toxicology or biomarker testing is required, it must remain meaningful and appropriately unpredictable. National standards should address test selection, frequency, randomization, notification, collection timing, missed or delayed tests, chain of custody, laboratory accreditation, confirmation testing, specimen validity, quantitative interpretation, incidental exposure, medical confounders, and disputed results.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">Abnormal results should be taken seriously. They should also be interpreted according to valid science rather than treated as infallible merely because they came from a laboratory.</p>
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">8. Safety Triggers and Re-Escalation</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath includes clear mechanisms to increase oversight when risk increases. Confirmed relapse, prohibited-substance use, material treatment noncompliance, repeated missed or deliberately delayed testing, test manipulation, significant clinical deterioration, falsification or intentional nondisclosure, or a new safety-relevant diagnosis could trigger additional evaluation, increased testing, treatment, temporary removal from flight duties, or other medically appropriate action.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">Any re-escalation should identify the triggering evidence, the increased requirement imposed, the reason a less restrictive response would be inadequate, and the criteria and review date for returning to a lower level of oversight.</p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>Step-down is earned through evidence. Re-escalation occurs when evidence warrants it.</strong></p>
+<!-- HIMS VOICES PROJECT: Rounded tile with soft edge fade -->
+<section class="fade-in" style="padding: 18px 12px; margin: 0; background: transparent;">
+  <div style="
+    max-width: 980px;
+    margin: 0 auto;
+    border-radius: 18px;
+    padding: 26px 18px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">9. Published Step-Down Criteria and a Burden Shift</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">Every airman subject to enhanced monitoring should be able to understand the standards governing progression. Relevant milestones could include sustained clinical stability, treatment completion, specified periods without relapse or recurrence, satisfactory testing, favorable clinical evaluations, occupational stability, documented compliance, and absence of identified high-risk indicators.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">Before those milestones are satisfied, the airman bears the responsibility to demonstrate compliance and progress. <strong>Once the published milestone for step-down or unrestricted review is satisfied, the burden shifts.</strong> Continued enhanced oversight should then require the FAA to identify specific, current, individualized evidence of a materially elevated aviation-safety risk and explain why a less restrictive alternative is inadequate.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">A historical diagnosis, prior treatment episode, or generalized concern about relapse would not, by itself, satisfy that burden.</p>
+    /* Solid authoritative base */
+    background-color: #003366;
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">10. A Defined Path to Unrestricted Certification</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath must include a genuine endpoint. Airmen should not remain indefinitely in heightened surveillance solely because they once qualified for heightened surveillance.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">After the applicable unrestricted-certification milestones are satisfied, continued enhanced monitoring may continue only when supported by <strong>specific, current, individualized, and medically competent evidence demonstrating a materially elevated aviation-safety risk that cannot reasonably be addressed through a less restrictive alternative.</strong></p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>The question should be: What current evidence demonstrates that this individual still requires enhanced government oversight?</strong> Not simply: What diagnosis did this individual receive years ago?</p>
+    /* Depth without shine */
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.20),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  ">
 
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">No Moving the Goalposts</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">When the FAA establishes the criteria an airman must satisfy for progression, step-down, or unrestricted review, those criteria should govern the decision. The agency should not add new requirements after the airman satisfies the stated standards unless genuinely new, material, safety-relevant evidence arises.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">If new evidence requires a change, the FAA should identify that evidence in writing, explain why it changes the risk assessment, identify the additional requirement, and establish a new review date. <strong>Unpublished expectations and retroactive requirements should have no place in a high-stakes medical-certification system.</strong></p>
+    <!-- Edge fade overlay -->
+    <div style="
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      pointer-events: none;
 
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">Mandatory Review Dates — and a Remedy for Agency Delay</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">Every enhanced-monitoring requirement should carry a defined expiration or mandatory review date. Heightened oversight should not continue indefinitely merely because no one at the agency acted on the file.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">If the FAA misses a required review deadline, the airman should receive <strong>automatic expedited independent review</strong>. Where the governing milestone has already been satisfied and there is no documented emergency safety finding, the framework should provide a presumptive or automatic step-down rather than allowing administrative delay to preserve the more restrictive status quo by default.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">An emergency exception should require a specific written safety finding and prompt independent review. Delay should never function as an unreviewable form of continuing regulation.</p>
+      /* Soft vignette / edge fade */
+      background:
+        radial-gradient(
+          ellipse at center,
+          rgba(255,255,255,0.00) 55%,
+          rgba(255,255,255,0.06) 72%,
+          rgba(255,255,255,0.12) 100%
+        );
+    "></div>
 
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">Due Process Is a Safety Feature</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath would require understandable written reasons for significant adverse decisions, timely access to the complete material record, a meaningful opportunity to respond, defined agency timelines, and independent review outside the original decisional chain for substantial disputes involving diagnosis, treatment requirements, testing interpretation, continued monitoring, step-down eligibility, re-escalation, or unrestricted certification.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">Written reasons should identify the evidence relied upon, the published standard applied, the specific requirement the airman has not satisfied, the next measurable milestone, and the date of the next review. A conclusory statement that “continued monitoring is warranted” should not be sufficient.</p>
+    <div style="position: relative; text-align: center;">
+      <h2 style="font-size: 2.05rem; margin: 0 0 0.35rem 0;">
+        🎙️ HIMS Voices 2.0 — Now Live
+      </h2>
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">Independent Review Must Actually Be Independent</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">Independent review should not simply mean referral to another official within the same decisional chain. Significant disputes should be eligible for review by a genuinely independent aeromedical body or panel whose members did not participate in the original decision and have no material institutional or financial conflict concerning the outcome.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">The reviewing body should have access to the full record, authority to obtain relevant expert input, and authority to affirm, modify, reverse, or remand the disputed requirement. The FAA should be required to defend the medical and evidentiary basis for continued restrictions once the applicable burden has shifted.</p>
+      <p style="font-size: 1.05rem; font-style: italic; margin: 0 0 0.9rem 0; opacity: 0.95;">
+        A stronger, encrypted, outcomes-focused pilot experience survey
+      </p>
 
-  <h3 style="font-size:1.3rem; margin-top:1.7rem;">Expedited Remedy for Overreach</h3>
-  <p style="font-size:1.05rem; line-height:1.7;">An airman should have access to expedited review when the FAA allegedly relies on undisclosed criteria, refuses required record access, misses a mandatory deadline, imposes requirements inconsistent with published standards, continues monitoring without the required evidence, disregards a qualified medical recommendation without explanation, or retaliates against an airman for exercising protected review rights.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">The remedy must be capable of changing the airman’s status in a meaningful timeframe. Due process that arrives only after years of unnecessary restriction is not an adequate safeguard.</p>
+      <p style="max-width: 860px; margin: 0 auto 0.95rem auto; font-size: 1.12rem; line-height: 1.6;">
+        HIMS Voices 2.0 was rebuilt to measure outcomes as well as experiences — including monitoring,
+        return-to-flight, testing, relapse or return-to-use context, due process, program effectiveness, and broad optional demographic and professional characteristics.
+        Positive, neutral, mixed, and negative firsthand experiences are all welcome.
+      </p>
 
-  <div style="border:2px solid #001934; border-radius:10px; padding:1.6rem; margin:2.8rem 0; background:#f7f8fa;">
-    <h2 style="font-size:1.65rem; margin:0 0 1rem;">AEROPath Airman Bill of Rights</h2>
-    <p style="font-size:1.05rem; line-height:1.7; margin-top:0;">Every airman subject to enhanced medical oversight should have:</p>
-    <ul style="font-size:1.05rem; line-height:1.75; padding-left:1.4rem; margin-bottom:.3rem;">
-      <li><strong>The right to published standards</strong> before being required to satisfy them.</li>
-      <li><strong>The right to timely access to the complete material record</strong> used in a certification or monitoring decision.</li>
-      <li><strong>The right to respond to adverse evidence</strong> before a significant non-emergency restriction becomes final.</li>
-      <li><strong>The right to qualified independent medical opinions</strong> from professionals meeting published competency standards.</li>
-      <li><strong>The right to written reasons</strong> identifying the evidence, standard, decision, next milestone, and review date.</li>
-      <li><strong>The right to defined timelines</strong> for FAA action and review.</li>
-      <li><strong>The right to objective step-down and exit criteria.</strong></li>
-      <li><strong>The right to the least restrictive monitoring</strong> consistent with the demonstrated aviation-safety risk.</li>
-      <li><strong>The right to challenge laboratory, toxicology, and testing evidence</strong> through scientifically valid confirmation and review procedures.</li>
-      <li><strong>The right to genuinely independent review</strong> outside the original decisional chain.</li>
-      <li><strong>The right to be free from unpublished, retroactive, or shifting requirements</strong> absent genuinely new safety-relevant evidence.</li>
-      <li><strong>The right to unrestricted certification</strong> when enhanced oversight is no longer supported by the required current evidence.</li>
-      <li><strong>The right to be free from retaliation</strong> for seeking records, obtaining an independent opinion, disputing evidence, requesting review, or exercising any right provided by the pathway.</li>
-    </ul>
+      <p style="font-size: 0.98rem; margin: 0 0 1.1rem 0; opacity: 0.95;">
+        ✔ Encrypted &nbsp; ✔ Firsthand responses &nbsp; ✔ Balanced methodology &nbsp; ✔ Demographic context &nbsp; ✔ Outcomes-focused
+      </p>
+
+      <a
+        class="cta-button"
+        href="https://pilotsforhimsreform.org/hims-voices-project.html"
+        target="_blank"
+        rel="noopener"
+        style="
+          background: #ffb612;
+          color: #003366;
+          font-weight: 900;
+          font-size: 1.08rem;
+          border-radius: 10px;
+          box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+        ">
+        Take HIMS Voices 2.0
+      </a>
+
+      <div style="margin-top: 0.75rem; font-size: 0.95rem; opacity: 0.92;">
+        Participation does not publish your identity or responses publicly.
+      </div>
+    </div>
   </div>
-
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">Clinical Independence</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">Qualified clinicians should be able to exercise honest medical judgment without pressure to reach a predetermined institutional conclusion. FAA standards should define the safety requirements. Qualified clinicians should apply medicine to the individual patient — including recommending escalation when risk increases and reduction of restrictions when evidence demonstrates sustained stability.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">If the FAA rejects a material recommendation from a qualified clinician, the agency should explain the medical basis for doing so and identify the evidence supporting the contrary conclusion.</p>
-
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">National Outcome Data and Continuous Improvement</h2>
-  <p style="font-size:1.05rem; line-height:1.7;">AEROPath should include de-identified outcome reporting sufficient for independent evaluation. Relevant aggregate measures could include diagnoses, treatment pathways, monitoring duration, return-to-duty rates, relapse or recurrence, testing outcomes, adverse events, certification outcomes, step-down timing, independent-review outcomes, agency-deadline compliance, and unrestricted-certification outcomes.</p>
-  <p style="font-size:1.05rem; line-height:1.7;">The same transparency principle should apply to every FAA-recognized enhanced monitoring pathway. Programs whose effectiveness is invoked to justify substantial medical requirements should be capable of independent evaluation.</p>
-  <p style="font-size:1.05rem; line-height:1.7;"><strong>Transparency is part of safety.</strong></p>
-
-  <h2 style="font-size:1.8rem; margin-top:2.7rem;">AEROPath and HIMS</h2>
-  <div style="overflow-x:auto; margin-top:1rem;">
-    <table style="width:100%; border-collapse:collapse; min-width:680px;">
-      <thead>
-        <tr style="background:#f2f4f6;">
-          <th style="padding:12px; border:1px solid #d9dde2; text-align:left;">Question</th>
-          <th style="padding:12px; border:1px solid #d9dde2; text-align:left;">AEROPath Position</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Does AEROPath eliminate HIMS?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">No. It creates a parallel FAA-recognized evidence-based pathway.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Does the airman control certification?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">No. The FAA retains certification authority, but must exercise it under published standards, evidentiary burdens, deadlines, and review rights.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Can an airman pick any doctor?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">No. Providers must satisfy published qualification and conflict standards.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Does monitoring automatically end after a set number of months?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">No. Oversight is matched to current individualized risk and objective milestones, with mandatory review dates.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Can the FAA keep someone in enhanced monitoring indefinitely?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">Not merely by preserving the status quo. After applicable milestones are met, the FAA must justify continued enhanced oversight with specific current evidence and show why a less restrictive alternative is inadequate.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Can oversight increase again?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">Yes. New material evidence of increased risk can trigger re-evaluation and proportionate re-escalation, with written reasons and a new review date.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>What if the FAA misses a deadline?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">The airman receives expedited independent review, with presumptive or automatic step-down where the governing milestone is satisfied and no documented emergency safety finding exists.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Can the FAA add new requirements after the airman complies?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">Only when genuinely new, material safety-relevant evidence justifies the change, with written explanation and a new review date.</td></tr>
-        <tr><td style="padding:12px; border:1px solid #d9dde2;"><strong>Is unrestricted certification guaranteed?</strong></td><td style="padding:12px; border:1px solid #d9dde2;">No. It becomes available when published criteria are met and the FAA cannot demonstrate the evidence required to justify continued enhanced oversight.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div style="border:1px solid #d7dce2; border-radius:10px; padding:1.6rem; margin:2.8rem 0 1rem; background:#fafbfc;">
-    <h2 style="font-size:1.55rem; margin:0 0 1rem;">Eight Principles</h2>
-    <p style="font-size:1.08rem; line-height:1.9; margin:0;"><strong>Qualified professionals.<br>Independent medical judgment.<br>Individualized risk assessment.<br>Rigorous and defensible monitoring.<br>Published standards and measurable milestones.<br>Least-restrictive, evidence-based government oversight.<br>Enforceable due process and independent review.<br>A genuine pathway to unrestricted certification when enhanced oversight is no longer medically justified.</strong></p>
-  </div>
-
-  <p style="font-size:1.12rem; line-height:1.75; margin-top:2rem;"><strong>AEROPath does not ask the FAA to trust an airman blindly, and it does not ask an airman to trust the FAA blindly.</strong> It asks both sides to operate under evidence, qualified medicine, transparent standards, measurable outcomes, reviewable decisions, and enforceable safeguards.</p>
-  <p style="font-size:1.12rem; line-height:1.75;">Where the evidence demonstrates continuing risk, AEROPath preserves proportionate continuing oversight. Where the evidence demonstrates sustained stability and the FAA cannot meet the required burden for continued enhanced surveillance, the system must permit step-down and ultimately unrestricted certification.</p>
-  <p style="font-size:1.12rem; line-height:1.75;"><strong>Safety requires accountability from the airman. A fair system also requires accountability from the regulator.</strong></p>
 </section>
 
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- P4HR Podcast — Coming Soon -->
+  <section class="fade-in" aria-label="P4HR Podcast announcement" style="padding:19px 16px;background:#eef4fb;border-bottom:1px solid #d2e0f0;">
+    <div style="max-width:950px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <div style="flex:1 1 300px;">
+        <div style="font-size:1.26rem;font-weight:850;color:#003366;">🎙️ The P4HR Podcast <span style="display:inline-block;margin-left:7px;padding:4px 9px;border-radius:999px;background:#ffdc8a;color:#243750;font-size:.7rem;vertical-align:middle;">COMING SOON</span></div>
+        <p style="margin:5px 0 0;color:#294866;font-size:1rem;line-height:1.5;">Real voices, medical perspectives, and conversations about a fairer aeromedical system.</p>
+      </div>
+      <a href="/podcast.html" style="display:inline-block;border-radius:9px;padding:11px 18px;background:#003366;color:#fff;text-decoration:none;font-weight:750;">Explore the Podcast</a>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="hero fade-in" style="background-color: #fefefe; text-align: center; padding: 18px 12px; margin: 0;">
+    <h1 style="font-size: 2.35rem; margin: 0 0 0.75rem 0;">✈️ Pilots Deserve a Fair Path Forward</h1>
+    <p style="font-size: 1.08rem; max-width: 760px; margin: 0 auto 0.9rem auto; line-height: 1.6;">
+      We're a grassroots initiative advocating for all pilots impacted by FAA psychiatric monitoring—whether due to alcohol or drug use,
+      SSRI or other prescription medications, mental health history, or even unfounded suspicion without medical diagnosis.
+    </p>
+    <p style="font-size: 1.04rem; max-width: 760px; margin: 0 auto 1.1rem auto; line-height: 1.6;">
+      We believe in transparency, fairness, and support—not fear, coercion, or silence.
+    </p>
+    <a class="cta-button pjax-link" href="/about.html" style="margin-top: 0.6rem;">Learn More</a>
+  </section>
+
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- WHAT WE OFFER -->
+  <section class="fade-in" style="background-color: #fff; padding: 18px 12px; margin: 0;">
+    <h2 style="text-align: center; margin: 0;">💡 What We Offer</h2>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 1.4rem;">
+      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0;">🗣️ Real Stories</h3>
+        <p style="margin:0;">
+          Anonymous pilot testimonials from all categories of FAA oversight—alcohol, drug history, prescription use, and mental health—
+          reveal the human cost of a broken system.
+        </p>
+      </div>
+
+      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0;">⚖️ Legal Insights</h3>
+        <p style="margin:0;">Access deep analysis of legal, medical, and regulatory practices shaping pilot oversight.</p>
+      </div>
+
+      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0;">📚 Tools &amp; Resources</h3>
+        <p style="margin:0;">Guides, toolkits, and referrals to help pilots understand and defend their rights.</p>
+      </div>
+
+      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0;">🛩️ AEROPath</h3>
+        <p style="margin:0;">A new science-based alternative to the HIMS Program—built around recovery, fairness, and data.</p>
+        <a class="cta-button pjax-link" href="/aeropath.html" style="margin-top: 1rem;">Explore AEROPath</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- HOW YOU CAN HELP -->
+  <section class="fade-in" style="background: #eaf3ff; text-align: center; padding: 18px 12px; margin: 0;">
+    <h2 style="margin:0 0 0.6rem 0;">🙌 How You Can Help</h2>
+    <p style="max-width: 760px; margin: 0 auto; line-height: 1.6;">
+      Whether you're a pilot, advocate, or policymaker, you can help fix this broken system.
+      Participate in the HIMS Voices survey, spread awareness, or subscribe for updates.
+    </p>
+    <a class="cta-button pjax-link" href="/subscribe.html" style="margin-top: 1rem;">Join the Movement</a>
+  </section>
+
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- QUOTE -->
+  <section class="fade-in" style="background-color: #fff; padding: 18px 12px; margin: 0;">
+    <blockquote style="font-style: italic; max-width: 760px; margin: 0 auto; text-align: center; font-size: 1.18rem; border-left: 4px solid #ff6f61; padding-left: 1rem;">
+      “I followed every rule. I never relapsed. But they treated me like I had no voice. Reform is not optional—it’s overdue.”
+    </blockquote>
+    <p style="text-align: center; margin-top: 10px; font-weight: bold;">— Anonymous Pilot</p>
+  </section>
+
+  <!-- Divider (low whitespace) -->
+  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
+
+  <!-- STORIES CTA -->
+  <section class="fade-in" style="background-color: #f4f4f4; text-align: center; padding: 18px 12px; margin: 0;">
+    <h2 style="margin:0 0 0.5rem 0;">📰 Real Stories, Real Impact</h2>
+    <p style="margin:0 0 1rem 0;">Explore powerful firsthand accounts from pilots who’ve faced the FAA HIMS system head-on.</p>
+    <a class="cta-button pjax-link" href="/stories.html">Read Pilot Testimonials</a>
+  </section>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="ml-embedded" data-form="kFNGQh" style="display:none;"></div>
+<button class="sticky-subscribe ml-onclick-form" type="button" onclick="ml('show', 'kFNGQh', true)">
+  <span class="icon">📩</span> Subscribe
+</button><button class="sticky-donate" type="button" onclick="window.open('https://pilotsforhimsreform.org/donate.html', '_blank')">
+  <span class="icon">💸</span> Donate
+</button>
+
+
+
+
+
+
+
+
+<script>
+    // SEO metadata — SINGLE SOURCE OF TRUTH.
+  // Loaded from /page-meta.json, the same file prerender.php reads, so the
+  // titles a visitor sees always match the titles Google indexes. Do NOT
+  // re-embed a copy here: the previous inline copy silently drifted out of
+  // date and covered only 126 of the 175 pages.
+  var PAGE_META = {};
+  var METetaReady = fetch('/page-meta.json')
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) { PAGE_META = d || {}; return PAGE_META; })
+    .catch(function () { return PAGE_META; });
+function loadPage(page) {
+  fetch(page, {
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest'
+    }
+  })
+    .then(response => response.text())
+    .then(html => {
+      const container = document.getElementById('main-content');
+      if (container) {
+        // New publishing architecture: a page may now be a complete standalone
+        // HTML document for social sharing/SEO while still exposing only its
+        // article body to the existing menu + main-window layout.
+        const parsed = new DOMParser().parseFromString(html, 'text/html');
+        const mainFragment = parsed.querySelector('[data-p4hr-main-fragment]');
+        container.innerHTML = mainFragment ? mainFragment.innerHTML : html;
+        window.scrollTo(0, 0);
+        bindTocToggle();
+
+        // ── Related Articles (v11) — MUST mirror prerender.php output ──
+        // Renders the identical block crawlers receive, from the same
+        // related-links.json. Removing this without also reverting
+        // prerender.php would serve bots links users cannot see (cloaking).
+        (function renderRelated() {
+          var old = container.querySelector('nav.related-articles');
+          if (old) { old.parentNode.removeChild(old); }
+          function build(data) {
+            var rel = (data.related || {})[page];
+            if (!rel || !rel.length) { return; }
+            var stand = data.standalone_titles || {};
+            var nav = document.createElement('nav');
+            nav.className = 'related-articles';
+            nav.setAttribute('aria-label', 'Related articles');
+            var h = document.createElement('h2');
+            h.textContent = 'Related Articles';
+            nav.appendChild(h);
+            var ul = document.createElement('ul');
+            rel.forEach(function (rp) {
+              if (rp === page) { return; }
+              var a = document.createElement('a'), label, href;
+              if (stand[rp]) {
+                href = 'https://pilotsforhimsreform.org/' + encodeURIComponent(rp);
+                label = stand[rp];
+              } else {
+                href = 'https://pilotsforhimsreform.org/?page=' + encodeURIComponent(rp);
+                label = (PAGE_META[rp] && PAGE_META[rp].title) || String(rp)
+                  .replace(/^.*\//, '')
+                  .replace(/\.html?$/i, '')
+                  .replace(/[-_]+/g, ' ')
+                  .replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+                label = label
+                  .replace(/\s*\|\s*Pilots for HIMS Reform\s*$/, '')
+                  .replace(/\s*\|\s*P4HR\s*$/, '');
+              }
+              a.setAttribute('href', href);
+              a.textContent = label;
+              // Bind PJAX at creation time. This block is appended
+              // asynchronously (inside the related-links fetch), long after the
+              // querySelectorAll pass below has already run — so without this,
+              // these links never get a handler and every Related Articles
+              // click is a full page reload. Only ?page= links are bound;
+              // standalone clean-path links navigate normally by design.
+              if (href.indexOf('?page=') !== -1) {
+                a.addEventListener('click', function (ev) {
+                  ev.preventDefault();
+                  var p2 = href.split('?page=')[1];
+                  if (p2) {
+                    loadPage(p2);
+                    window.history.pushState({}, '', href);
+                  }
+                });
+              }
+              var li = document.createElement('li');
+              li.appendChild(a);
+              ul.appendChild(li);
+            });
+            nav.appendChild(ul);
+            container.appendChild(nav);
+          }
+          if (window.__RELATED_CACHE) { METetaReady.then(function () { build(window.__RELATED_CACHE); }); return; }
+          fetch('/related-links.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d) { window.__RELATED_CACHE = d; METetaReady.then(function () { build(d); }); } })
+            .catch(function () { /* non-fatal */ });
+        })();
+
+        // SEO: Update page title, description, canonical, and OG tags
+        // Waits for page-meta.json so the update never races the fetch.
+        METetaReady.then(function () {
+        var meta = PAGE_META[page];
+        // Standalone articles carry their own complete metadata.
+        if (!meta && mainFragment) {
+          var parsedTitle = parsed.querySelector('title');
+          var parsedDesc = parsed.querySelector('meta[name="description"]');
+          var parsedCanon = parsed.querySelector('link[rel="canonical"]');
+          var parsedImage = parsed.querySelector('meta[property="og:image"]');
+          meta = {
+            title: parsedTitle ? parsedTitle.textContent : page,
+            description: parsedDesc ? parsedDesc.getAttribute('content') : '',
+            canonical: parsedCanon ? parsedCanon.getAttribute('href') : '',
+            image: parsedImage ? parsedImage.getAttribute('content') : ''
+          };
+        }
+        if (meta) {
+          document.title = meta.title;
+          var d = document.querySelector('meta[name="description"]');
+          if (d) d.setAttribute('content', meta.description);
+          var c = document.querySelector('link[rel="canonical"]');
+          if (!c) {
+            c = document.createElement('link');
+            c.setAttribute('rel', 'canonical');
+            document.head.appendChild(c);
+          }
+          var canonicalUrl = meta.canonical || ('https://pilotsforhimsreform.org/?page=' + page);
+          c.setAttribute('href', canonicalUrl);
+          var ot = document.querySelector('meta[property="og:title"]');
+          if (ot) ot.setAttribute('content', meta.title);
+          var od = document.querySelector('meta[property="og:description"]');
+          if (od) od.setAttribute('content', meta.description);
+          var ou = document.querySelector('meta[property="og:url"]');
+          if (ou) ou.setAttribute('content', canonicalUrl);
+          var oi = document.querySelector('meta[property="og:image"]');
+          if (oi && meta.image) oi.setAttribute('content', meta.image);
+          var tt = document.querySelector('meta[name="twitter:title"]');
+          if (tt) tt.setAttribute('content', meta.title);
+          var td = document.querySelector('meta[name="twitter:description"]');
+          if (td) td.setAttribute('content', meta.description);
+          var ti = document.querySelector('meta[name="twitter:image"]');
+          if (ti && meta.image) ti.setAttribute('content', meta.image);
+        }
+        });
+
+        // Rebind PJAX-like internal links in new content
+        // Matches all three href forms in use: relative (?page=X), root-relative
+          // (/?page=X, produced by the Step-B href pass), and fully-qualified
+          // (https://pilotsforhimsreform.org/?page=X, produced by the Related
+          // Articles block and by prerender's nav/footer). Missing the third form
+          // made every Related Articles click a full page reload.
+          const internalLinks = container.querySelectorAll('a[href^="?page="], a[href^="/?page="], a[href^="https://pilotsforhimsreform.org/?page="]');
+        internalLinks.forEach(link => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const href = this.getAttribute("href");
+            const page = href.split("?page=")[1];
+            if (page) {
+              loadPage(page);
+              window.history.pushState({}, '', href);
+            }
+          });
+        });
+
+        // Scroll to hash if present
+        if (window.location.hash) {
+          setTimeout(() => {
+            const anchor = document.querySelector(window.location.hash);
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+    });
+}
+
+  // Initial page load
+  window.addEventListener("DOMContentLoaded", () => {
+    const homeContainer = document.getElementById('main-content');
+    window.__P4HR_HOME_HTML = homeContainer ? homeContainer.innerHTML : '';
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get("page");
+    if (page) loadPage(page);
+  });
+
+  // Handle browser back/forward
+  window.onpopstate = function () {
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get("page");
+    const pathFile = decodeURIComponent((window.location.pathname.split('/').pop() || '').trim());
+    if (page) {
+      loadPage(page);
+    } else if (pathFile && pathFile !== 'index.html' && /\.html?$/i.test(pathFile)) {
+      loadPage(pathFile);
+    } else {
+      const homeContainer = document.getElementById('main-content');
+      if (homeContainer && window.__P4HR_HOME_HTML) homeContainer.innerHTML = window.__P4HR_HOME_HTML;
+      document.title = 'FAA HIMS Program Reform | Pilots for HIMS Reform';
+      var d = document.querySelector('meta[name="description"]');
+      if (d) d.setAttribute('content', 'Pilots for HIMS Reform advocates for transparency, fairness, and accountability in the FAA\'s HIMS Program. Explore pilot stories, legal insight, and actionable reform efforts.');
+      var c = document.querySelector('link[rel="canonical"]');
+      if (!c) { c = document.createElement('link'); c.setAttribute('rel', 'canonical'); document.head.appendChild(c); }
+      c.setAttribute('href', 'https://pilotsforhimsreform.org/');
+      var ot = document.querySelector('meta[property="og:title"]');
+      if (ot) ot.setAttribute('content', 'FAA HIMS Program Reform | Pilots for HIMS Reform');
+      var od = document.querySelector('meta[property="og:description"]');
+      if (od) od.setAttribute('content', 'Pilots for HIMS Reform advocates for transparency, fairness, and accountability in the FAA\'s HIMS Program. Explore pilot stories, legal insight, and actionable reform efforts.');
+      var ou = document.querySelector('meta[property="og:url"]');
+      if (ou) ou.setAttribute('content', 'https://pilotsforhimsreform.org/');
+    }
+  };
+</script>
+
+<script>
+  function toggleSection(id) {
+    const allSections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
+    allSections.forEach(sectionId => {
+      const section = document.getElementById(sectionId);
+      const arrow = document.querySelector(`a[onclick*='${sectionId}'] span.dropdown-arrow`);
+      const parentLi = document.querySelector(`a[onclick*='${sectionId}']`).parentElement;
+
+      if (sectionId === id) {
+        const isOpen = section.style.display === 'block';
+        parentLi.classList.toggle('active-section', !isOpen);
+        section.style.display = isOpen ? 'none' : 'block';
+        if (arrow) arrow.classList.toggle('rotated', !isOpen);
+      } else {
+        section.style.display = 'none';
+        if (arrow) arrow.classList.remove('rotated');
+        parentLi.classList.remove('active-section');
+      }
+    });
+  }
+
+  function toggleExpandCollapse(checkbox) {
+    const sections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
+    sections.forEach(id => {
+      const section = document.getElementById(id);
+      const arrow = document.querySelector(`a[onclick*='${id}'] span.dropdown-arrow`);
+      const li = document.querySelector(`a[onclick*='${id}']`).parentElement;
+      if (checkbox.checked) {
+        section.style.display = 'block';
+        arrow?.classList.add('rotated');
+        li?.classList.add('active-section');
+      } else {
+        section.style.display = 'none';
+        arrow?.classList.remove('rotated');
+        li?.classList.remove('active-section');
+      }
+    });
+  }
+
+  function toggleThemeSwitch(checkbox) {
+    const html = document.documentElement;
+    const theme = checkbox.checked ? "dark" : "light";
+    html.setAttribute("data-theme", theme);
+
+    const mainContent = document.querySelector('main');
+    if (mainContent) {
+      mainContent.style.background = getComputedStyle(html).getPropertyValue('--bg-color');
+      mainContent.style.color = getComputedStyle(html).getPropertyValue('--text-color');
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const hamburgerToggle = document.getElementById("hamburger-toggle");
+    const closeMenuToggle = document.getElementById("close-menu-toggle");
+    const aside = document.querySelector("aside");
+    const body = document.body;
+
+    function openMenu() {
+      aside.classList.add("active");
+      body.classList.add("menu-open");
+      hamburgerToggle.style.display = "none";
+      closeMenuToggle.style.display = "flex";
+    }
+
+    function closeMenu() {
+      aside.classList.remove("active");
+      body.classList.remove("menu-open");
+      hamburgerToggle.style.display = "flex";
+      closeMenuToggle.style.display = "none";
+    }
+
+    if (hamburgerToggle && aside && closeMenuToggle) {
+      hamburgerToggle.addEventListener("click", openMenu);
+      closeMenuToggle.addEventListener("click", closeMenu);
+
+      const navLinks = document.querySelectorAll("aside nav ul li ul a");
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768) closeMenu();
+        });
+      });
+    }
+  });
+</script>
+<script>
+function bindTocToggle() {
+  // Toggle TOC sidebar (if you are using the ☰ button)
+  const tocToggle = document.getElementById("toc-toggle");
+  const tocSidebar = document.getElementById("toc-sidebar");
+  const tocClose = document.getElementById("toc-close");
+  if (tocToggle && tocSidebar && tocClose) {
+    tocToggle.addEventListener("click", function() {
+      tocSidebar.style.display = tocSidebar.style.display === "block" ? "none" : "block";
+    });
+    tocClose.addEventListener("click", function() {
+      tocSidebar.style.display = "none";
+    });
+  }
+
+  // Toggle submenus
+  const titles = document.querySelectorAll(".toc-title");
+  titles.forEach(function(title) {
+    title.addEventListener("click", function() {
+      const targetId = this.getAttribute("data-toc");
+      const submenu = document.getElementById(targetId);
+      if (submenu) {
+        submenu.style.display = submenu.style.display === "none" ? "block" : "none";
+      }
+    });
+  });
+}
+</script>
+
+<script>
+(function(){
+  // --- config (keep in one place) ---
+  const FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbw-3XA_BsO_j_-uxH1JQ6WdH0XUItwpkqpBdfv00wmTADg6W4RfUoHuTVtErbwvbuJ9QQ/exec';
+  const MAX_FILE_MB=10, MAX_TOTAL_MB=25;
+
+  // --- helpers ---
+  const $=(s,r=document)=>r.querySelector(s);
+  function collect(form){
+    const fd=new FormData(form);
+    const flags=fd.getAll('flags');
+    const files=$('#docs',form)?.files||[];
+    return {
+      token: undefined,
+      submitted_at:new Date().toISOString(),
+      reporter:{ name:fd.get('yourName'), email:fd.get('email'), phone:fd.get('phone')||'', relationship:fd.get('relationship') },
+      provider:{ name:fd.get('providerName'), email:fd.get('providerEmail'), specialty:fd.get('specialty'), city:fd.get('city'), state:fd.get('state') },
+      service_window:{ start:fd.get('serviceStart'), end:fd.get('serviceEnd')||'' },
+      payment:fd.get('payer'),
+      context:fd.get('context'),
+      summary:fd.get('summary'),
+      flags,
+      files_count:files.length
+    };
+  }
+  async function filesToBase64(files){
+    let total=0; const out=[];
+    for(const f of files){
+      const mb=f.size/1024/1024; total+=mb;
+      if(mb>MAX_FILE_MB) throw new Error(`File too large: ${f.name}`);
+      if(total>MAX_TOTAL_MB) throw new Error('Total upload size exceeds 25 MB');
+      const b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result.split(',')[1]); r.onerror=rej; r.readAsDataURL(f); });
+      out.push({ name:f.name, type:f.type||'application/octet-stream', size:f.size, base64:b64 });
+    }
+    return out;
+  }
+  function showPreview(root,obj){
+    const box=$('#preview',root); if(!box) return;
+    box.style.display='block';
+    box.innerHTML=`
+      <h3>Preview</h3>
+      <p><strong>Reporter:</strong> ${obj.reporter.name} — ${obj.reporter.relationship} (${obj.reporter.email}${obj.reporter.phone? ', '+obj.reporter.phone:''})</p>
+      <p><strong>Provider:</strong> ${obj.provider.name} &lt;${obj.provider.email}&gt; — ${obj.provider.specialty}, ${obj.provider.city}, ${obj.provider.state}</p>
+      <p><strong>Dates:</strong> ${obj.service_window.start} to ${obj.service_window.end||'—'} • <strong>Payer:</strong> ${obj.payment} • <strong>Context:</strong> ${obj.context}</p>
+      <p><strong>Flags:</strong> ${obj.flags.join(', ')||'—'}</p>
+      <p><strong>Summary:</strong><br>${obj.summary.replace(/</g,'&lt;')}</p>
+      <p><strong>Files:</strong> ${obj.files_count}</p>
+    `;
+    box.scrollIntoView({behavior:'smooth'});
+  }
+
+  // --- binder (works for injected content) ---
+  function bind(){
+    const form=$('#reportForm'); if(!form || form.dataset.bound) return;
+    form.dataset.bound='1';
+
+    const summary=$('#summary'), counter=$('#charCount'), state=$('#state');
+    const updateCount=()=>{ if(counter&&summary){ counter.textContent=`${summary.value.length} / 2000`; } };
+    summary && summary.addEventListener('input', updateCount); updateCount();
+    state && state.addEventListener('input', ()=>{ state.value=state.value.toUpperCase(); });
+
+    $('#previewBtn')?.addEventListener('click', ()=>{
+      if(!form.reportValidity()) return;
+      showPreview(document, collect(form));
+    });
+
+    form.addEventListener('reset', ()=>{ setTimeout(()=>{ const p=$('#preview'); if(p){ p.style.display='none'; p.innerHTML=''; } updateCount(); },0); });
+
+    // submit → Apps Script (CORS-resilient)
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+
+      // honeypot
+      if(new FormData(form).get('website')){ alert('Submission blocked.'); return; }
+
+      const obj=collect(form);
+      try{
+        const files=$('#docs')?.files||[];
+        obj.attachments=await filesToBase64(files);
+      }catch(err){ alert(err.message||String(err)); return; }
+
+      let submitted=false;
+      try{
+        // no-cors + keepalive lets this succeed even if response is opaque
+        const body=new URLSearchParams({ payload: JSON.stringify(obj) }).toString();
+        await fetch(FORM_ENDPOINT, {
+          method:'POST',
+          mode:'no-cors',
+          keepalive:true,
+          headers:{ 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8' },
+          body
+        });
+        submitted=true;
+      }catch(_){}
+
+      if(!submitted && navigator.sendBeacon){
+        try{
+          const blob=new Blob(
+            [new URLSearchParams({ payload: JSON.stringify(obj) }).toString()],
+            { type:'application/x-www-form-urlencoded;charset=UTF-8' }
+          );
+          submitted=navigator.sendBeacon(FORM_ENDPOINT, blob);
+        }catch(_){}
+      }
+
+      if(!submitted){ alert('Couldn’t confirm delivery. Please try again or contact us.'); return; }
+      alert('Submitted.');
+      form.reset();
+    });
+
+    // test button (quick ping)
+    $('#testBtn')?.addEventListener('click', ()=>{
+      try{
+        const ping={
+          submitted_at:new Date().toISOString(),
+          reporter:{name:'Ping', email:'ping@example.com'},
+          provider:{name:'Test Provider', email:'prov@example.com', specialty:'Psychologist', city:'Indy', state:'IN'},
+          service_window:{start:new Date().toISOString().slice(0,10), end:''},
+          payment:'Self', context:'Airline pilot (First Class)',
+          summary:'Connectivity test', flags:[], attachments:[], files_count:0
+        };
+        const blob=new Blob(
+          [new URLSearchParams({ payload: JSON.stringify(ping) }).toString()],
+          { type:'application/x-www-form-urlencoded;charset=UTF-8' }
+        );
+        navigator.sendBeacon(FORM_ENDPOINT, blob);
+        alert('Ping sent. (Response may be opaque due to CORS.)');
+      }catch(err){ alert('Test failed: '+(err.message||String(err))); }
+    });
+  }
+
+  // run on load, on your router event, and whenever DOM changes add the form
+  document.addEventListener('DOMContentLoaded', bind);
+  document.addEventListener('p4hr:content:loaded', bind); // dispatch this after you swap content
+  new MutationObserver(bind).observe(document.body, { childList:true, subtree:true });
+  window.P4HR_bindSubmitConcern = bind; // manual hook if needed
+})();
+</script>
+<script defer src="/site-search.js?v=1"></script>
 
 <nav class="related-articles" aria-label="Related articles">
   <h2>Related Articles</h2>
@@ -1189,7 +2436,7 @@ nav.related-articles li{margin:.35rem 0}
         Not affiliated with the FAA or official HIMS Program.
       </p>
       <p style="font-size:0.64rem;color:#445;margin:0;font-family:monospace;">
-        Build #1080 | 12/3/2026, 07:57:03 UTC
+        Build #1081 | 12/4/2026, 08:04:47 UTC
       </p>
     </div>
   </div>
@@ -1374,4 +2621,4 @@ document.addEventListener('DOMContentLoaded', function() {
 
 </body>
 </html>
-<!-- Build #1080 | himsprogram.info | 2026-12-03T07:57:03.026Z -->
+<!-- Build #1081 | himsprogram.info | 2026-12-04T08:04:47.618Z -->

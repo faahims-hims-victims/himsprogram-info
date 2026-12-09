@@ -10,7 +10,7 @@
  *   MIRROR_DOMAIN  (default: himsprogram.info)
  *   SOURCE_DOMAIN  (default: pilotsforhimsreform.org)
  */
-const { execSync } = require('child_process');
+const { execFileSync, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -34,46 +34,75 @@ console.log('══════════════════════�
 
 // ─── Utilities ──────────────────────────────────────────────────────────────
 
+// Every fetch goes straight to the source over HTTPS. Earlier versions fell
+// back to three public relay services (pubproxy.com, corsproxy.io and
+// api.allorigins.win) when a direct fetch failed. A relay sees each request
+// and can change the response, and whatever it returned was published here as
+// if it had come from the source. Without them, a page that cannot be fetched
+// keeps its last good copy (step 7).
+//
+// curl and wget run through execFileSync with an argument list, so no shell
+// ever parses a URL or a file name.
+const CURL_BASE = [
+  '--silent', '--show-error', '--location', '--fail',
+  '--proto', '=https', '--proto-redir', '=https',
+  '--connect-timeout', '10',
+];
+const XHR_HEADER = 'X-Requested-With: XMLHttpRequest';
+
+function run(bin, args, opts = {}) {
+  return execFileSync(bin, args, Object.assign({
+    encoding: 'utf-8', maxBuffer: 5 * 1024 * 1024, timeout: 30000,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }, opts));
+}
+
 function fetchText(url, xhr = false) {
-  const xc = xhr ? '-H "X-Requested-With: XMLHttpRequest"' : '';
-  const xw = xhr ? '--header="X-Requested-With: XMLHttpRequest"' : '';
   const methods = [
-    { cmd: `curl -s -L --connect-timeout 10 --max-time 20 ${xc} "${url}"`, label: 'curl default' },
-    { cmd: `wget -q -O - --timeout=20 ${xw} "${url}"`, label: 'wget' },
-    { cmd: `curl -s -L --connect-timeout 10 --max-time 20 --http1.1 -A "" ${xc} "${url}"`, label: 'curl h1.1+noUA' },
-    { cmd: `curl -s -L --connect-timeout 10 --max-time 20 -x "http://pubproxy.com/api/proxy?format=txt&type=http" ${xc} "${url}"`, label: 'curl pubproxy' },
-    { cmd: `curl -s -L --connect-timeout 10 --max-time 25 -x "https://corsproxy.io/?${encodeURIComponent(url)}" "${url}"`, label: 'curl corsproxy' },
-    { cmd: `wget -q -O - --timeout=20 "https://api.allorigins.win/raw?url=${encodeURIComponent(url)}"`, label: 'wget allorigins' },
+    { bin: 'curl', label: 'curl',
+      args: [...CURL_BASE, '--max-time', '20', ...(xhr ? ['-H', XHR_HEADER] : []), url] },
+    { bin: 'curl', label: 'curl http/1.1',
+      args: [...CURL_BASE, '--max-time', '20', '--http1.1', ...(xhr ? ['-H', XHR_HEADER] : []), url] },
+    { bin: 'wget', label: 'wget',
+      args: ['-q', '-O', '-', '--timeout=20', '--max-redirect=5', ...(xhr ? [`--header=${XHR_HEADER}`] : []), url] },
   ];
+  let firstErr = '';
   for (let i = 0; i < methods.length; i++) {
     try {
-      const result = execSync(methods[i].cmd, { maxBuffer: 5 * 1024 * 1024, encoding: 'utf-8', timeout: 30000 });
+      const result = run(methods[i].bin, methods[i].args);
       if (result && result.length > 200) {
         if (i > 0) console.log(`   (fetch ok via ${methods[i].label})`);
         return result;
       }
-    } catch (e) { /* try next */ }
+      if (!firstErr) firstErr = `${methods[i].label}: short response (${result ? result.length : 0} bytes)`;
+    } catch (e) {
+      const msg = String((e && (e.stderr || e.message)) || e).trim().split('\n').pop();
+      if (!firstErr) firstErr = `${methods[i].label}: ${msg}`;
+    }
     if (i < methods.length - 1) sleep(2000);
   }
+  if (firstErr) process.stdout.write(`(${firstErr.slice(0, 140)}) `);
   return null;
 }
 
 function fetchBinary(url, dest) {
   try {
-    execSync(`curl -s -L --connect-timeout 15 --max-time 30 -o "${dest}" "${url}"`);
-    const stat = fs.statSync(dest);
-    return stat.size > 0;
+    run('curl', [...CURL_BASE, '--max-time', '30', '-o', dest, url], { encoding: 'buffer', timeout: 40000 });
+    return fs.statSync(dest).size > 0;
   } catch (e) { return false; }
 }
 
-function sleep(ms) { execSync(`sleep ${ms / 1000}`); }
+// Wait without starting a process.
+const SLEEP_CELL = new Int32Array(new SharedArrayBuffer(4));
+function sleep(ms) { Atomics.wait(SLEEP_CELL, 0, 0, ms); }
 
 // Page names come from remote content — loadPage() calls scraped out of the
-// P4HR shell and the keys of page-meta.json. They are interpolated into a
-// shell command in fetchText() and used as a write path in step 7, so a name
-// containing a quote could break out of the curl argument, and one containing
-// ".." could write outside the repository. Neither is reachable today, but
-// nothing upstream guarantees that. Unicode is allowed (page titles carry
+// P4HR shell and the keys of page-meta.json. They become part of a URL handed
+// to curl and a write path in step 7. No shell is involved any more (see
+// fetchText), but a name containing ".." could still write outside the
+// repository, and quotes in a name would land inside generated HTML
+// attributes. Neither is reachable today, but nothing upstream guarantees
+// that. Unicode is allowed (page titles carry
 // curly apostrophes); shell metacharacters and traversal are not.
 const UNSAFE_NAME = /["'`$;|&<>\\\n\r\t*?(){}\[\]!~]/;
 function isSafePageName(p) {
@@ -86,6 +115,9 @@ function isSafePageName(p) {
   return true;
 }
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+// JSON for <script type="application/ld+json">. Escaping <, > and & keeps a
+// title that contains "</script>" from closing the block early.
+function ldJson(v) { return JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'); }
 
 // Fetch related-links.json once at build time for static Related Articles
 let RELATED_DATA = null;
@@ -94,6 +126,8 @@ function loadRelatedLinks() {
   try {
     const raw = fetchText(`${SOURCE_URL}/related-links.json`);
     RELATED_DATA = raw ? JSON.parse(raw) : {};
+    // Same reason as page-meta.json: the homepage's SPA script reads it.
+    if (raw && Object.keys(RELATED_DATA.related || {}).length) fs.writeFileSync('related-links.json', raw);
     console.log(`   Related-links loaded: ${Object.keys(RELATED_DATA.related || {}).length} pages`);
   } catch (e) {
     console.log(`   Related-links FAILED: ${e.message}`);
@@ -148,6 +182,17 @@ function buildRelatedArticles(pageName) {
   }).filter(Boolean);
   if (!items.length) return '';
   return `\n<nav class="related-articles" aria-label="Related articles">\n  <h2>Related Articles</h2>\n  <ul>\n${items.join('\n')}\n  </ul>\n</nav>\n`;
+}
+
+// ─── Google tag removal ─────────────────────────────────────────────────────
+// Removes the gtag.js loader, its standard inline config block and the
+// "Google tag" comment. Step 12 reports any gtag call that survives.
+function stripGoogleTag(html) {
+  return html
+    .replace(/<!--\s*Google tag \(gtag\.js\)\s*-->\s*/gi, '')
+    .replace(/<script\b[^>]*\bsrc=["'][^"']*googletagmanager\.com[^"']*["'][^>]*>\s*<\/script>\s*/gi, '')
+    .replace(/<script\b[^>]*>\s*window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];?(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi, '')
+    .replace(/<noscript>(?:(?!<\/noscript>)[\s\S])*?googletagmanager\.com(?:(?!<\/noscript>)[\s\S])*?<\/noscript>\s*/gi, '');
 }
 
 // ─── Source footer boilerplate removal ──────────────────────────────────────
@@ -257,7 +302,7 @@ function cleanPageContent(raw, pageName) {
   // P4HR serves most pages as bare fragments with no <head>, so these used to
   // be skipped by the early return below — leaving GA reinjected and the
   // source footer intact on every fragment page.
-  content = content.replace(/<script[^>]*src="[^"]*googletagmanager[^"]*"[^>]*><\/script>/gi, '');
+  content = stripGoogleTag(content);
   content = content.replace(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi, '');
   content = content.replace(/<footer[\s\S]*?<\/footer>/gi, '');
   content = content.replace(P_COPYRIGHT, '');
@@ -324,21 +369,33 @@ const ASSETS = [
   'site.webmanifest',
 ];
 
+// Assets are fetched on every build and replaced only when the download passes
+// a format check and differs from the committed copy. The old rule (skip any
+// file younger than 24 hours) never fired in CI, because a fresh checkout
+// stamps every file with the current time, so the logo here had drifted from
+// the main site's.
+const ASSET_CHECKS = {
+  '.png': (b) => b.length > 8 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+  '.jpg': (b) => b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  '.ico': (b) => b.length > 4 && b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0,
+  '.svg': (b) => /<svg[\s>]/i.test(b.subarray(0, 4096).toString('utf-8')),
+  '.webmanifest': (b) => { try { JSON.parse(b.toString('utf-8')); return true; } catch (e) { return false; } },
+};
+const localManifest = (text) => text.replace(/https?:\/\/pilotsforhimsreform\.org\/images\//g, '/images/');
 for (const asset of ASSETS) {
   const dest = path.join(imagesDir, asset);
-  // Only download if missing or older than 24 hours
-  let needsDownload = true;
-  if (fs.existsSync(dest)) {
-    const stat = fs.statSync(dest);
-    const age = Date.now() - stat.mtimeMs;
-    if (age < 24 * 60 * 60 * 1000 && stat.size > 100) needsDownload = false;
+  const tmp = `${dest}.download`;
+  const check = ASSET_CHECKS[path.extname(asset).toLowerCase()] || ((b) => b.length > 0);
+  let status = '✗ download failed, kept existing';
+  if (fetchBinary(`${SOURCE_URL}/images/${asset}`, tmp)) {
+    let fresh = fs.readFileSync(tmp);
+    if (asset === 'site.webmanifest') fresh = Buffer.from(localManifest(fresh.toString('utf-8')), 'utf-8');
+    if (!check(fresh)) status = '✗ failed format check, kept existing';
+    else if (fs.existsSync(dest) && fresh.equals(fs.readFileSync(dest))) status = '· unchanged';
+    else { fs.writeFileSync(dest, fresh); status = '✓ updated'; }
   }
-  if (needsDownload) {
-    const ok = fetchBinary(`${SOURCE_URL}/images/${asset}`, dest);
-    console.log(`   ${ok ? '✓' : '✗'} ${asset}`);
-  } else {
-    console.log(`   · ${asset} (cached)`);
-  }
+  try { fs.unlinkSync(tmp); } catch (e) { /* nothing to remove */ }
+  console.log(`   ${status}: ${asset}`);
 }
 
 // Fix the web manifest to reference our local paths
@@ -361,8 +418,8 @@ console.log('2. Fetching SPA shell...');
 const shell = fetchText(SOURCE_URL);
 if (!shell) {
   try {
-    const dbg = execSync(`curl -v -L --connect-timeout 20 --max-time 30 -A "" "https://pilotsforhimsreform.org" 2>&1 | head -50`, { encoding: 'utf-8', maxBuffer: 5*1024*1024 });
-    console.log('DEBUG curl output:\n' + dbg);
+    const dbg = spawnSync('curl', ['-v', '-sS', '-L', '-o', '/dev/null', '--connect-timeout', '20', '--max-time', '30', SOURCE_URL], { encoding: 'utf-8', timeout: 40000 });
+    console.log('DEBUG curl output:\n' + String(dbg.stderr || '').split('\n').slice(0, 50).join('\n'));
   } catch(e) { console.log('DEBUG error: ' + e.message); }
   console.error('FATAL: Could not fetch shell'); process.exit(1);
 }
@@ -377,6 +434,9 @@ let pageMeta = {};
 try {
   const metaRaw = fetchText(`${SOURCE_URL}/page-meta.json`);
   if (metaRaw) pageMeta = JSON.parse(metaRaw) || {};
+  // The homepage keeps the main site's SPA script, which fetches
+  // /page-meta.json on load. Serve the same file here so that request works.
+  if (metaRaw && Object.keys(pageMeta).length) fs.writeFileSync('page-meta.json', metaRaw);
 } catch (e) {
   console.log(`   page-meta.json fetch failed: ${e.message}`);
 }
@@ -431,6 +491,29 @@ if (rejected.length) {
 
 console.log(`   ✓ ${allPages.size} pages to generate\n`);
 
+// The main site's sitemap lists SPA pages as /?page=X.html and standalone
+// pages as /X.html. Links back to the main site use the form it lists. A page
+// it does not list gets /X.html, which the main site serves directly or
+// redirects to /?page=X.html, so that form works for both kinds.
+const SOURCE_SPA = new Set();
+{
+  const sm = fetchText(`${SOURCE_URL}/sitemap.xml`) || '';
+  const prefix = `${SOURCE_URL}/?page=`;
+  let listed = 0;
+  for (const m of sm.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    listed++;
+    const loc = m[1].replace(/&amp;/g, '&');
+    if (!loc.startsWith(prefix)) continue;
+    try { SOURCE_SPA.add(decodeURIComponent(loc.slice(prefix.length))); } catch (e) { /* skip */ }
+  }
+  console.log(`   Main-site sitemap: ${listed} URLs, ${SOURCE_SPA.size} SPA pages\n`);
+}
+function sourceUrlFor(pageName) {
+  return SOURCE_SPA.has(pageName)
+    ? `${SOURCE_URL}/?page=${encodeURIComponent(pageName)}`
+    : `${SOURCE_URL}/${encodeURI(pageName)}`;
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 5: Prepare the shell template
 // ═══════════════════════════════════════════════════════════════════════════
@@ -471,6 +554,12 @@ function rewriteLinks(html) {
   // Any remaining href="?page=X" or "/?page=X" in content
   r = r.replace(/href="\/?\?page=([^"]+)"/g, 'href="/$1"');
 
+  // The main site's search box (site-search.js and site-search.css) loads
+  // /search-index.json from whatever site it runs on. The mirror does not
+  // carry that index, so here the script could only fail.
+  r = r.replace(/<link\b[^>]*\bhref=["']\/?site-search\.css[^"']*["'][^>]*>\s*/gi, '');
+  r = r.replace(/<script\b[^>]*\bsrc=["']\/?site-search\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi, '');
+
   return r;
 }
 
@@ -483,8 +572,10 @@ const mcEnd = mcIdx + MC_TAG.length;
 // Shell BEFORE main-content: <html><head>...<body><nav>...<div id="main-content">
 let shellBefore = rewriteLinks(shell.substring(0, mcEnd));
 
-// Disable P4HR's Google Analytics (mirror should have its own or none)
-shellBefore = shellBefore.replace(/G-WYLY7LQ0PE/g, 'G-MIRROR-DISABLED');
+// Remove the main site's Google tag. Swapping in a dummy measurement ID (the
+// earlier approach) still loaded gtag.js from googletagmanager.com on every
+// page, so every visit here still sent a request to Google.
+shellBefore = stripGoogleTag(shellBefore);
 
 // Remove the original canonical (we inject per-page)
 shellBefore = shellBefore.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?\s*>/g, '');
@@ -753,17 +844,14 @@ const shellAfter = `
     <div style="text-align:center;padding-top:16px;margin-top:16px;border-top:1px solid #2a3f55;">
       <p style="font-size:0.75rem;color:#778;margin:0 0 4px;">
         &copy; ${YEAR} Pilots for HIMS Reform. All rights reserved. |
-        <a href="${SOURCE_URL}/?page=terms.html" style="color:#4a90d9;">Terms</a> |
-        <a href="${SOURCE_URL}/?page=privacy.html" style="color:#4a90d9;">Privacy</a>
+        <a href="${sourceUrlFor('terms.html')}" style="color:#4a90d9;">Terms</a> |
+        <a href="${sourceUrlFor('privacy.html')}" style="color:#4a90d9;">Privacy</a>
       </p>
       <p style="font-size:0.72rem;margin:0 0 4px;">
         <a href="/site-index.html" style="color:#4a90d9;">Complete page index</a>
       </p>
-      <p style="font-size:0.68rem;color:#556;margin:0 0 4px;">
+      <p style="font-size:0.68rem;color:#556;margin:0;">
         Not affiliated with the FAA or official HIMS Program.
-      </p>
-      <p style="font-size:0.64rem;color:#445;margin:0;font-family:monospace;">
-        Build #${BUILD_NUMBER} | ${DISPLAY_TIME} UTC
       </p>
     </div>
   </div>
@@ -800,8 +888,11 @@ document.addEventListener('click', function(e) {
   var href = link.getAttribute('href');
   // Checking javascript: alone left data: and vbscript: through — both also
   // execute script. Leading whitespace and control characters are stripped by
-  // the URL parser, so the test tolerates them too.
-  if (href && href !== '#' && !/^[\u0000-\u0020]*(?:javascript|data|vbscript):/i.test(href)) {
+  // the URL parser, so the test tolerates them too. The backslashes are
+  // doubled because this script sits inside a JavaScript template literal:
+  // single ones wrote a raw NUL byte into every page, and every browser then
+  // rejected this whole script block as an invalid regular expression.
+  if (href && href !== '#' && !/^[\\u0000-\\u0020]*(?:javascript|data|vbscript):/i.test(href)) {
     var aside = document.querySelector('aside');
     if (aside && aside.classList.contains('active')) {
       aside.classList.remove('active');
@@ -894,11 +985,18 @@ console.log(`     Homepage:     ${homepageContent.length} bytes\n`);
 // Page builder function
 // ═══════════════════════════════════════════════════════════════════════════
 
-function buildPage(pageName, content, meta) {
+// modified: YYYY-MM-DD of the last content change (from sitemap state), or
+// undefined for pages that carry no date (404).
+function buildPage(pageName, content, meta, modified) {
   const title = meta?.title || `${pageName.replace(/[-_]/g, ' ').replace('.html', '')} | FAA HIMS Program Information`;
   const desc = meta?.description || 'FAA HIMS program information and pilot advocacy resources.';
   const canonical = pageName === 'index.html' ? MIRROR_URL + '/' : `${MIRROR_URL}/${encodeURI(pageName)}`;
-  const p4hrLink = `${SOURCE_URL}/?page=${encodeURIComponent(pageName)}`;
+  const p4hrLink = ['index.html', '404.html', 'site-index.html'].includes(pageName)
+    ? `${SOURCE_URL}/` : sourceUrlFor(pageName);
+  const updatedTag = modified ? `\n    <meta property="og:updated_time" content="${modified}"/>` : '';
+  const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: canonical };
+  if (modified) webPage.dateModified = modified;
+  webPage.isPartOf = { '@type': 'WebSite', name: 'FAA HIMS Program Information', url: MIRROR_URL, alternateName: 'HIMS Program Info' };
 
   // SEO meta block
   // FAQPage schema for FAQ page — rich results eligibility
@@ -915,7 +1013,7 @@ function buildPage(pageName, content, meta) {
       faqPairs.push({"@type":"Question","name":questions[fi],"acceptedAnswer":{"@type":"Answer","text":answers[fi]}});
     }
     if (faqPairs.length > 2) {
-      faqSchema = `\n    <script type="application/ld+json">\n    ${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqPairs})}\n    </script>`;
+      faqSchema = `\n    <script type="application/ld+json">\n    ${ldJson({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqPairs})}\n    </script>`;
     }
   }
   const seo = `
@@ -933,19 +1031,18 @@ function buildPage(pageName, content, meta) {
     <meta property="og:url" content="${canonical}"/>
     <meta property="og:site_name" content="FAA HIMS Program Information"/>
     <meta property="og:image" content="${MIRROR_URL}/images/P4HR-Newest-Logo-Medium.png"/>
-    <meta name="twitter:image" content="${MIRROR_URL}/images/P4HR-Newest-Logo-Medium.png"/>
-    <meta property="og:updated_time" content="${BUILD_TIME}"/>
+    <meta name="twitter:image" content="${MIRROR_URL}/images/P4HR-Newest-Logo-Medium.png"/>${updatedTag}
     <meta name="twitter:card" content="summary"/>
     <meta name="twitter:title" content="${esc(title)}"/>
     <meta name="twitter:description" content="${esc(desc)}"/>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":${JSON.stringify(title)},"description":${JSON.stringify(desc)},"url":"${canonical}","dateModified":"${BUILD_TIME}","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"${MIRROR_URL}","alternateName":"HIMS Program Info"}}
+    ${ldJson(webPage)}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"FAA HIMS Program Information","alternateName":["HIMS Program Info","FAA HIMS Program","himsprogram.info"],"url":"${MIRROR_URL}"}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"${MIRROR_URL}/"}${pageName === 'index.html' ? '' : `,{"@type":"ListItem","position":2,"name":${JSON.stringify(title.split('|')[0].trim())},"item":"${canonical}"}`}]}
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"${MIRROR_URL}/"}${pageName === 'index.html' ? '' : `,{"@type":"ListItem","position":2,"name":${ldJson(title.split('|')[0].trim())},"item":"${canonical}"}`}]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"${MIRROR_URL}","logo":"${MIRROR_URL}/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"${SOURCE_URL}"}}
@@ -993,8 +1090,31 @@ function buildPage(pageName, content, meta) {
   // Rewrite the content links + append static Related Articles
   const rewrittenContent = buildEditorialNote(pageName) + rewriteLinks(content) + buildRelatedArticles(pageName);
 
-  return `${head}\n${rewrittenContent}\n${shellAfter}\n<!-- Build #${BUILD_NUMBER} | ${MIRROR_DOMAIN} | ${BUILD_TIME} -->`;
+  return `${head}\n${rewrittenContent}\n${shellAfter}\n`;
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Page dates: sitemap lastmod, og:updated_time and dateModified
+// ═══════════════════════════════════════════════════════════════════════════
+// A page's date advances only when its mirrored CONTENT changes. Hashes are
+// taken before the shell is added, so nothing build-specific can move them.
+// Previous state lives in sitemap-state.json; absent or corrupt state makes
+// every page's date today, once.
+const crypto = require('crypto');
+const contentHash = (x) => crypto.createHash('sha1').update(String(x)).digest('hex').slice(0, 16);
+const today = BUILD_TIME.split('T')[0];
+const STATE_FILE = 'sitemap-state.json';
+let smState = {};
+try { smState = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')); } catch (e) { smState = {}; }
+const newState = {};
+const pageHashes = {};
+const lastmodFor = (p) => {
+  const h = pageHashes[p] || '';
+  const prev = smState[p];
+  const m = (prev && prev.h === h && /^\d{4}-\d{2}-\d{2}$/.test(prev.m)) ? prev.m : today;
+  newState[p] = { h, m };
+  return m;
+};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 6: Generate index.html (homepage)
@@ -1005,7 +1125,8 @@ const indexMeta = {
   title: `FAA HIMS Program Information & Reform | Pilot Advocacy Resource ${YEAR}`,
   description: 'Independent FAA HIMS program information center. Pilot medical certification, HIMS requirements, reform advocacy. A Pilots for HIMS Reform network resource.'
 };
-const indexHtml = buildPage('index.html', homepageContent, indexMeta);
+pageHashes['index.html'] = contentHash(homepageContent);
+const indexHtml = buildPage('index.html', homepageContent, indexMeta, lastmodFor('index.html'));
 fs.writeFileSync('index.html', indexHtml);
 console.log(`   ✓ index.html (${(indexHtml.length / 1024).toFixed(0)}K)\n`);
 
@@ -1014,10 +1135,7 @@ console.log(`   ✓ index.html (${(indexHtml.length / 1024).toFixed(0)}K)\n`);
 // ═══════════════════════════════════════════════════════════════════════════
 
 console.log(`7. Generating ${allPages.size} content pages...\n`);
-let okCount = 0, failCount = 0;
-const crypto = require('crypto');
-const contentHash = (x) => crypto.createHash('sha1').update(String(x)).digest('hex').slice(0, 16);
-const pageHashes = { 'index.html': contentHash(homepageContent) };
+let okCount = 0, failCount = 0, keptCount = 0;
 const generated = ['index.html'];
 const sortedPages = [...allPages].sort();
 
@@ -1030,12 +1148,24 @@ for (let i = 0; i < sortedPages.length; i++) {
 
   const content = fetchText(`${SOURCE_URL}/${pageName}`, true);
 
-  // Validate the response
-  if (!content || content.length < 50) {
-    console.log('✗ empty'); failCount++; sleep(FETCH_DELAY); continue;
-  }
-  if (content.includes('404: Page not found') && content.length < 500) {
-    console.log('✗ 404'); failCount++; sleep(FETCH_DELAY); continue;
+  // Validate the response. A page that fails keeps its last good copy and its
+  // place in the sitemap and site index. Dropping it from both on one bad
+  // fetch told search engines the page had gone.
+  let failure = '';
+  if (!content || content.length < 50) failure = 'empty';
+  else if (content.includes('404: Page not found') && content.length < 500) failure = '404';
+  else if (content.includes(MC_TAG)) failure = 'site shell returned instead of the page';
+  if (failure) {
+    failCount++;
+    if (fs.existsSync(pageName)) {
+      generated.push(pageName);
+      pageHashes[pageName] = (smState[pageName] && smState[pageName].h) || '';
+      keptCount++;
+      console.log(`✗ ${failure} (kept last good copy)`);
+    } else {
+      console.log(`✗ ${failure}`);
+    }
+    sleep(FETCH_DELAY); continue;
   }
 
   const pageContent = cleanPageContent(content, pageName);
@@ -1046,19 +1176,19 @@ for (let i = 0; i < sortedPages.length; i++) {
     description: `FAA HIMS program information — ${pageName.replace('.html', '')}.`
   };
 
-  const html = buildPage(pageName, pageContent, meta);
+  pageHashes[pageName] = contentHash(pageContent);
+  const html = buildPage(pageName, pageContent, meta, lastmodFor(pageName));
   // P4HR now publishes pages inside folders (articles/…). writeFileSync will
   // not create a missing parent, so make it before writing.
   const outDir = path.dirname(pageName);
   if (outDir && outDir !== '.') fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(pageName, html);
-  pageHashes[pageName] = contentHash(pageContent);
   generated.push(pageName);
   okCount++;
   console.log(`✓ (${(html.length / 1024).toFixed(0)}K)`);
   sleep(FETCH_DELAY);
 }
-console.log(`\n   Result: ${okCount} generated, ${failCount} failed\n`);
+console.log(`\n   Result: ${okCount} generated, ${failCount} failed (${keptCount} kept from the last build)\n`);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 7b: Orphan sweep — delete root .html files this build did not generate
@@ -1117,12 +1247,12 @@ console.log('7c. Generating site-index.html...');
 ${rows}
   </ul>
 </section>`;
+  pageHashes['site-index.html'] = contentHash(rows);
   const html = buildPage('site-index.html', body, {
     title: `Complete Page Index | FAA HIMS Program Information`,
     description: `Full directory of all ${generated.length - 1} pages on himsprogram.info covering FAA HIMS program requirements, pilot rights, legal cases, and reform advocacy.`
-  });
+  }, lastmodFor('site-index.html'));
   fs.writeFileSync('site-index.html', html);
-  pageHashes['site-index.html'] = contentHash(rows);
   generated.push('site-index.html');
   console.log(`   OK site-index.html (${generated.length - 1} links)\n`);
 }
@@ -1140,6 +1270,7 @@ const notFoundContent = `
     This page doesn't exist on this mirror. Try the
     <a href="${SOURCE_URL}">main Pilots for HIMS Reform site</a>.
   </p>
+  <p id="nf-source" style="font-size:1rem;margin:0 auto 10px;"></p>
   <div style="margin-top:30px;">
     <a href="/" style="display:inline-block;padding:14px 28px;background:#1a3a5c;color:#fff;border-radius:6px;text-decoration:none;margin:8px;font-weight:600;">← Home</a>
     <a href="${SOURCE_URL}" style="display:inline-block;padding:14px 28px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;margin:8px;font-weight:600;">Visit Main Site →</a>
@@ -1155,7 +1286,17 @@ const notFoundContent = `
       <a href="/news.html">News</a>
     </p>
   </div>
-</section>`;
+</section>
+<script>
+(function () {
+  var el = document.getElementById('nf-source');
+  if (!el || location.pathname === '/404.html') return;
+  var a = document.createElement('a');
+  a.href = '${SOURCE_URL}' + location.pathname + location.search + location.hash;
+  a.textContent = 'Try this address on ${SOURCE_DOMAIN}';
+  el.appendChild(a);
+})();
+</script>`;
 const nfHtml = buildPage('404.html', notFoundContent, {
   title: 'Page Not Found | FAA HIMS Program Information',
   description: 'The requested page was not found.'
@@ -1169,24 +1310,7 @@ console.log('   ✓ 404.html\n');
 // ═══════════════════════════════════════════════════════════════════════════
 
 console.log('9. Generating sitemap.xml...');
-const today = BUILD_TIME.split('T')[0];
-
-// Per-page lastmod from content hashes: a page's lastmod only advances when
-// its mirrored CONTENT changes (hashes are taken before the shell is added,
-// so per-build stamps like dateModified cannot churn them). Previous state
-// lives in sitemap-state.json; absent/corrupt state degrades to today for
-// every page, which is exactly the old behavior.
-const STATE_FILE = 'sitemap-state.json';
-let smState = {};
-try { smState = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8')); } catch (e) { smState = {}; }
-const newState = {};
-const lastmodFor = (p) => {
-  const h = pageHashes[p] || '';
-  const prev = smState[p];
-  const m = (prev && prev.h === h && /^\d{4}-\d{2}-\d{2}$/.test(prev.m)) ? prev.m : today;
-  newState[p] = { h, m };
-  return m;
-};
+// Dates come from lastmodFor() (see "Page dates" above step 6).
 
 const smPages = generated.filter(p => p !== '404.html');
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -1223,7 +1347,6 @@ console.log('');
 console.log('10. Generating robots.txt...');
 fs.writeFileSync('robots.txt',
 `# ${MIRROR_DOMAIN} — Pilots for HIMS Reform network
-# Generated: ${BUILD_TIME}
 
 User-agent: *
 Allow: /
@@ -1260,6 +1383,84 @@ console.log(`11. CNAME → ${MIRROR_DOMAIN}`);
 // IndexNow verification key file
 fs.writeFileSync('79cfaa07ffd0a57d6d8add4207f5d8bd.txt', '79cfaa07ffd0a57d6d8add4207f5d8bd\n');
 console.log('    IndexNow key file written\n');
+
+// ═══════════════════════════════════════════════════════════════════════════
+// STEP 12: Point links to anything the mirror does not carry at the main site
+// ═══════════════════════════════════════════════════════════════════════════
+// Mirrored pages link to main-site pages that are never mirrored (donate.html
+// and the standalone articles), to media under /files/ and /documents/, and to
+// the main site's own stylesheets. On this domain each of those was a 404. This
+// pass runs last, once every file of this build exists, checks each internal
+// href, src, poster, action and data-src target, and points the ones that are
+// missing here at the main site, which serves all of them.
+console.log('12. Pointing missing targets at the main site...');
+{
+  const REF_RE = /(\s(?:href|src|poster|action|data-src)\s*=\s*)(["'])([^"'<>]*)\2/gi;
+  const JSNAV_RE = /(window\.location\.href\s*=\s*')([^'<>]*)(')/g;
+  const seen = new Map();
+  const localExists = (absPath) => {
+    if (seen.has(absPath)) return seen.get(absPath);
+    let p;
+    try { p = decodeURIComponent(absPath); } catch (e) { p = absPath; }
+    const rel = p.replace(/^\/+/, '');
+    let ok;
+    if (rel === '' || rel.split('/').includes('..')) ok = true;   // root, or odd: leave alone
+    else if (p.endsWith('/')) ok = fs.existsSync(path.join(rel, 'index.html'));
+    else ok = (fs.existsSync(rel) && fs.statSync(rel).isFile()) || fs.existsSync(path.join(rel, 'index.html'));
+    seen.set(absPath, ok);
+    return ok;
+  };
+  const toSource = (value, fromPage) => {
+    const v = value.trim();
+    if (!v || v.startsWith('#') || v.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(v) || v.includes('${')) return null;
+    const m = v.match(/^([^?#]*)([\s\S]*)$/);
+    let p = m[1];
+    const tail = m[2];
+    if (!p) return null;
+    if (!p.startsWith('/')) p = path.posix.join('/', path.posix.dirname(fromPage), p);
+    if (localExists(p)) return null;
+    if (/\.html?$/i.test(p) && !tail.startsWith('?')) {
+      let name;
+      try { name = decodeURIComponent(p.slice(1)); } catch (e) { name = p.slice(1); }
+      return sourceUrlFor(name) + tail;
+    }
+    return SOURCE_URL + p + tail;
+  };
+  // Pages kept from an earlier build still carry what older versions of this
+  // script wrote: the footer build stamp, the trailing build comment and the
+  // raw NUL byte. Clean those too.
+  const legacyCleanup = (html) => html
+    .replace(/\s*<p style="font-size:0\.64rem;color:#445;margin:0;font-family:monospace;">\s*Build #\d+ \| [^<]*UTC\s*<\/p>/g, '')
+    .replace(/\n?<!-- Build #\d+ \| [^>]* -->\s*$/, '\n')
+    .split('[\u0000- ]').join('[\\u0000-\\u0020]');
+  const counts = new Map();
+  let refs = 0, filesChanged = 0;
+  const leftovers = [];
+  for (const page of new Set(generated)) {
+    let html;
+    try { html = fs.readFileSync(page, 'utf-8'); } catch (e) { continue; }
+    const before = html;
+    html = legacyCleanup(stripGoogleTag(html));
+    const swap = (val) => {
+      const to = toSource(val, page);
+      if (to) { refs++; counts.set(val, (counts.get(val) || 0) + 1); }
+      return to;
+    };
+    html = html.replace(REF_RE, (whole, pre, q, val) => { const to = swap(val); return to ? pre + q + to + q : whole; });
+    html = html.replace(JSNAV_RE, (whole, pre, val, post) => { const to = swap(val); return to ? pre + to + post : whole; });
+    if (/googletagmanager\.com|\bgtag\s*\(/.test(html)) leftovers.push(page);
+    if (html.includes('\u0000')) leftovers.push(`${page} (NUL byte)`);
+    if (html !== before) { fs.writeFileSync(page, html); filesChanged++; }
+  }
+  console.log(`   ${refs} reference(s) in ${filesChanged} file(s) now point at ${SOURCE_DOMAIN}`);
+  [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)
+    .forEach(([v, n]) => console.log(`     ${String(n).padStart(4)}  ${v}`));
+  if (leftovers.length) {
+    console.log(`   ! still present after cleanup (Google tag or NUL byte): ${leftovers.length} file(s)`);
+    leftovers.slice(0, 10).forEach(p => console.log(`     - ${p}`));
+  }
+  console.log('');
+}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // DONE

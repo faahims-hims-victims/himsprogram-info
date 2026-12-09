@@ -184,15 +184,34 @@ function buildRelatedArticles(pageName) {
   return `\n<nav class="related-articles" aria-label="Related articles">\n  <h2>Related Articles</h2>\n  <ul>\n${items.join('\n')}\n  </ul>\n</nav>\n`;
 }
 
+// ─── Repeated removal ───────────────────────────────────────────────────────
+// Removes every match of re, again and again, until the text stops changing.
+// A single pass can leave a new match behind when one sits inside another
+// (for example "<scr<script></script>ipt>"); repeating cannot. CodeQL's
+// "incomplete multi-character sanitization" check recommends this form.
+function removeAll(text, re) {
+  let out = text;
+  let previous;
+  do {
+    previous = out;
+    out = out.replace(re, '');
+  } while (out !== previous);
+  return out;
+}
+
 // ─── Google tag removal ─────────────────────────────────────────────────────
 // Removes the gtag.js loader, its standard inline config block and the
 // "Google tag" comment. Step 12 reports any gtag call that survives.
+const GOOGLE_TAG_PATTERNS = [
+  /<!--\s*Google tag \(gtag\.js\)\s*-->\s*/gi,
+  /<script\b[^>]*\bsrc=["'][^"']*googletagmanager\.com[^"']*["'][^>]*>\s*<\/script>\s*/gi,
+  /<script\b[^>]*>\s*window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];?(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi,
+  /<noscript>(?:(?!<\/noscript>)[\s\S])*?googletagmanager\.com(?:(?!<\/noscript>)[\s\S])*?<\/noscript>\s*/gi,
+];
 function stripGoogleTag(html) {
-  return html
-    .replace(/<!--\s*Google tag \(gtag\.js\)\s*-->\s*/gi, '')
-    .replace(/<script\b[^>]*\bsrc=["'][^"']*googletagmanager\.com[^"']*["'][^>]*>\s*<\/script>\s*/gi, '')
-    .replace(/<script\b[^>]*>\s*window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];?(?:(?!<\/script>)[\s\S])*?<\/script>\s*/gi, '')
-    .replace(/<noscript>(?:(?!<\/noscript>)[\s\S])*?googletagmanager\.com(?:(?!<\/noscript>)[\s\S])*?<\/noscript>\s*/gi, '');
+  let out = html;
+  for (const re of GOOGLE_TAG_PATTERNS) out = removeAll(out, re);
+  return out;
 }
 
 // ─── Source footer boilerplate removal ──────────────────────────────────────
@@ -303,7 +322,7 @@ function cleanPageContent(raw, pageName) {
   // be skipped by the early return below — leaving GA reinjected and the
   // source footer intact on every fragment page.
   content = stripGoogleTag(content);
-  content = content.replace(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi, '');
+  content = removeAll(content, /<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi);
   content = content.replace(/<footer[\s\S]*?<\/footer>/gi, '');
   content = content.replace(P_COPYRIGHT, '');
   content = content.replace(P_DISCLAIMER, '');
@@ -528,7 +547,7 @@ function rewriteLinks(html) {
   let r = html;
 
   // Nav links: ?page=X.html and /?page=X.html → /X.html
-  r = r.replace(/href="\/?\?page=([^"]+)"/g, 'href="/$1"');
+  r = r.replace(/href="\/?\?page=\/*([^"]+)"/g, 'href="/$1"');
 
   // Remove SPA onclick handlers (href already works for navigation)
   r = r.replace(/ onclick="loadPage\('[^']+'\);\s*window\.history\.pushState\(\{\},\s*'',\s*'\?page=[^']+'\);\s*return false;"/g, '');
@@ -546,19 +565,19 @@ function rewriteLinks(html) {
   r = r.replace(/href="files\//g, `href="${SOURCE_URL}/files/`);
 
   // Remaining loadPage JS calls → direct navigation
-  r = r.replace(/loadPage\('([^']+)'\)/g, "window.location.href='/$1'");
+  r = r.replace(/loadPage\('\/*([^']+)'\)/g, "window.location.href='/$1'");
 
   // onclick ?page= → direct
-  r = r.replace(/window\.location\.href='\?page=([^']*)'/g, "window.location.href='/$1'");
+  r = r.replace(/window\.location\.href='\?page=\/*([^']*)'/g, "window.location.href='/$1'");
 
   // Any remaining href="?page=X" or "/?page=X" in content
-  r = r.replace(/href="\/?\?page=([^"]+)"/g, 'href="/$1"');
+  r = r.replace(/href="\/?\?page=\/*([^"]+)"/g, 'href="/$1"');
 
   // The main site's search box (site-search.js and site-search.css) loads
   // /search-index.json from whatever site it runs on. The mirror does not
   // carry that index, so here the script could only fail.
   r = r.replace(/<link\b[^>]*\bhref=["']\/?site-search\.css[^"']*["'][^>]*>\s*/gi, '');
-  r = r.replace(/<script\b[^>]*\bsrc=["']\/?site-search\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi, '');
+  r = removeAll(r, /<script\b[^>]*\bsrc=["']\/?site-search\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi);
 
   return r;
 }
@@ -589,8 +608,8 @@ shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:image"
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:type"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:locale"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
-shellBefore = shellBefore.replace(/<script type="application\/ld\+json">\s*\{[^}]*"@type"\s*:\s*"Organization"[\s\S]*?<\/script>/g, '');
-shellBefore = shellBefore.replace(/<script type="application\/ld\+json">\s*\{[^}]*"@type"\s*:\s*"WebSite"[\s\S]*?<\/script>/g, '');
+shellBefore = removeAll(shellBefore, /<script type="application\/ld\+json">\s*\{[^}]*"@type"\s*:\s*"Organization"[\s\S]*?<\/script>/g);
+shellBefore = removeAll(shellBefore, /<script type="application\/ld\+json">\s*\{[^}]*"@type"\s*:\s*"WebSite"[\s\S]*?<\/script>/g);
 shellBefore = shellBefore.replace(/<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+name="application-name"\s+content="[^"]*"\s*\/?>/g, '<meta name="application-name" content="FAA HIMS Program Information">');
 
@@ -906,7 +925,7 @@ document.addEventListener('click', function(e) {
 });
 
 // Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + p; }; }
+if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');

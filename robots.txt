@@ -1,5 +1,4 @@
 # himsprogram.info — Pilots for HIMS Reform network
-# Generated: 2026-12-09T04:03:36.731Z
 
 User-agent: *
 Allow: /

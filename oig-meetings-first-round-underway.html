@@ -18,12 +18,12 @@
     <meta property="og:site_name" content="FAA HIMS Program Information"/>
     <meta property="og:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
     <meta name="twitter:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
-    <meta property="og:updated_time" content="2026-12-09T04:03:36.731Z"/>
+    <meta property="og:updated_time" content="2026-08-27"/>
     <meta name="twitter:card" content="summary"/>
     <meta name="twitter:title" content="DOT OIG Meetings: First Round Underway | P4HR"/>
     <meta name="twitter:description" content="Coalition members met directly with the DOT OIG audit team reviewing the HIMS program - a first, and a meaningful step toward independent oversight."/>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"DOT OIG Meetings: First Round Underway | P4HR","description":"Coalition members met directly with the DOT OIG audit team reviewing the HIMS program - a first, and a meaningful step toward independent oversight.","url":"https://himsprogram.info/oig-meetings-first-round-underway.html","dateModified":"2026-12-09T04:03:36.731Z","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":"DOT OIG Meetings: First Round Underway | P4HR","description":"Coalition members met directly with the DOT OIG audit team reviewing the HIMS program - a first, and a meaningful step toward independent oversight.","url":"https://himsprogram.info/oig-meetings-first-round-underway.html","dateModified":"2026-08-27","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"FAA HIMS Program Information","alternateName":["HIMS Program Info","FAA HIMS Program","himsprogram.info"],"url":"https://himsprogram.info"}
@@ -34,15 +34,6 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"https://himsprogram.info","logo":"https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"https://pilotsforhimsreform.org"}}
     </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MIRROR-DISABLED"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-MIRROR-DISABLED');
-</script>
 <!-- Open Graph Meta Tags for Social Sharing -->
 
 
@@ -66,8 +57,7 @@
 <meta name="apple-mobile-web-app-title" content="P4HR">
 <meta name="application-name" content="FAA HIMS Program Information">
 <meta name="theme-color" content="#001934">
-<link rel="stylesheet" href="/site-search.css?v=2" data-p4hr-search-style>
-<link rel="stylesheet" href="/article-hero-sizing.css?v=1" data-p4hr-article-hero-style>
+<link rel="stylesheet" href="https://pilotsforhimsreform.org/article-hero-sizing.css?v=1" data-p4hr-article-hero-style>
 
 <style>
         /* Global Styles */
@@ -1056,7 +1046,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/jim-jordan-airport-advocacy.html">Bringing HIMS Reform to Congress</a></li>
     <li><a href="/oig-accountability-guide.html">Why the OIG Stands Apart: An Accountability Guide</a></li>
     <li><a href="/medical-professionals-continue-coming-forward-hims-concerns.html">Medical Voices Speak Out on HIMS</a></li>
-    <li><a href="/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
+    <li><a href="https://pilotsforhimsreform.org/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
   </ul>
 </nav>
 
@@ -1106,17 +1096,14 @@ nav.related-articles li{margin:.35rem 0}
     <div style="text-align:center;padding-top:16px;margin-top:16px;border-top:1px solid #2a3f55;">
       <p style="font-size:0.75rem;color:#778;margin:0 0 4px;">
         &copy; 2026 Pilots for HIMS Reform. All rights reserved. |
-        <a href="https://pilotsforhimsreform.org/?page=terms.html" style="color:#4a90d9;">Terms</a> |
+        <a href="https://pilotsforhimsreform.org/terms.html" style="color:#4a90d9;">Terms</a> |
         <a href="https://pilotsforhimsreform.org/?page=privacy.html" style="color:#4a90d9;">Privacy</a>
       </p>
       <p style="font-size:0.72rem;margin:0 0 4px;">
         <a href="/site-index.html" style="color:#4a90d9;">Complete page index</a>
       </p>
-      <p style="font-size:0.68rem;color:#556;margin:0 0 4px;">
+      <p style="font-size:0.68rem;color:#556;margin:0;">
         Not affiliated with the FAA or official HIMS Program.
-      </p>
-      <p style="font-size:0.64rem;color:#445;margin:0;font-family:monospace;">
-        Build #1090 | 12/9/2026, 04:03:36 UTC
       </p>
     </div>
   </div>
@@ -1264,8 +1251,11 @@ document.addEventListener('click', function(e) {
   var href = link.getAttribute('href');
   // Checking javascript: alone left data: and vbscript: through — both also
   // execute script. Leading whitespace and control characters are stripped by
-  // the URL parser, so the test tolerates them too.
-  if (href && href !== '#' && !/^[ - ]*(?:javascript|data|vbscript):/i.test(href)) {
+  // the URL parser, so the test tolerates them too. The backslashes are
+  // doubled because this script sits inside a JavaScript template literal:
+  // single ones wrote a raw NUL byte into every page, and every browser then
+  // rejected this whole script block as an invalid regular expression.
+  if (href && href !== '#' && !/^[\u0000-\u0020]*(?:javascript|data|vbscript):/i.test(href)) {
     var aside = document.querySelector('aside');
     if (aside && aside.classList.contains('active')) {
       aside.classList.remove('active');
@@ -1301,4 +1291,3 @@ document.addEventListener('DOMContentLoaded', function() {
 
 </body>
 </html>
-<!-- Build #1090 | himsprogram.info | 2026-12-09T04:03:36.731Z -->

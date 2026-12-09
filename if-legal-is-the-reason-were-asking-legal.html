@@ -2683,7 +2683,7 @@ document.addEventListener('click', function(e) {
 });
 
 // Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + p; }; }
+if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');

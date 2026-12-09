@@ -981,8 +981,8 @@ nav.related-articles li{margin:.35rem 0}
     📄 Read the Full Contract (PDF)
 </a>
 </li>
-<li><a class="text-blue-600 underline" href="#" onclick="window.location.href='//aeropath.html'; return false;">📚 Learn About AEROPath – Our Alternative Oversight Proposal</a></li>
-<li><a class="text-blue-600 underline" href="#" onclick="window.location.href='//stories.html'; return false;">📝 Submit Your Story</a> | <a class="text-blue-600 underline" href="#" onclick="window.location.href='//contact.html'; return false;">Contact Us</a> | <a class="text-blue-600 underline" href="#" onclick="window.location.href='//subscribe.html'; return false;">Join Our Reform Mailing List</a></li>
+<li><a class="text-blue-600 underline" href="#" onclick="window.location.href='/aeropath.html'; return false;">📚 Learn About AEROPath – Our Alternative Oversight Proposal</a></li>
+<li><a class="text-blue-600 underline" href="#" onclick="window.location.href='/stories.html'; return false;">📝 Submit Your Story</a> | <a class="text-blue-600 underline" href="#" onclick="window.location.href='/contact.html'; return false;">Contact Us</a> | <a class="text-blue-600 underline" href="#" onclick="window.location.href='/subscribe.html'; return false;">Join Our Reform Mailing List</a></li>
 </ul>
 <p style="margin-top: 2rem; font-weight: bold;">Let’s bring oversight, fairness, and transparency back to pilot health. Because recovery shouldn’t mean surrendering your rights.</p>
 </div>
@@ -1218,7 +1218,7 @@ document.addEventListener('click', function(e) {
 });
 
 // Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + p; }; }
+if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');

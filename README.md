@@ -24,7 +24,7 @@ The FAA HIMS program governs psychiatric oversight and medical certification for
 
 The HIMS program has long claimed an 85% long-term abstinence rate and a 9-to-1 return on investment — figures that have been cited in congressional testimony and used to justify the program's expansion into mental health oversight. **These claims have never been independently verified.**
 
-When Congress mandated an independent review under the FAA Reauthorization Act of 2018, the **National Academies of Sciences, Engineering, and Medicine** found **"no solid evidence to support HIMS's claims of success"** ([full report](https://nap.nationalacademies.org/catalog/26880)) — because the FAA and ALPA declined to provide the requested outcome data. The program's self-reported success rates remain unsubstantiated, yet they continue to be used to shape policy affecting tens of thousands of aviation professionals.
+When Congress mandated an independent review under the FAA Reauthorization Act of 2018, the **National Academies of Sciences, Engineering, and Medicine** reported that claims HIMS and the FAA make about the program's success **"could not be substantiated by the committee"** ([full report](https://nap.nationalacademies.org/catalog/26880)). ALPA's HIMS Advisory Board denied the committee's request for data from the FAA-funded HIMS database, and a request to the FAA to compel HIMS to provide the data was also denied. The program's self-reported success rates remain unsubstantiated, yet they continue to be used to shape policy affecting tens of thousands of aviation professionals.
 
 > *"[HIMS] doesn't look that great, and it certainly doesn't look like something you want everybody to emulate."*
 > — **Dr. Richard Frank**, Director of the Brookings Institution Center on Health Policy and lead of the National Academies study ([New York Times Magazine](https://www.nytimes.com/2025/03/18/magazine/airline-pilots-mental-health-faa.html))
@@ -38,7 +38,7 @@ The FAA's own **Mental Health Aviation Rulemaking Committee** acknowledged in it
 
 Key findings from independent reviews:
 
-- **Unsubstantiated effectiveness claims** — HIMS's self-reported 85% success rate and 9:1 ROI have never been validated by any independent body. The National Academies concluded there is "no solid evidence" to support them ([NAS, 2023](https://nap.nationalacademies.org/catalog/26880))
+- **Unsubstantiated effectiveness claims** — HIMS's self-reported 85% success rate and 9:1 ROI have never been validated by any independent body. The National Academies committee wrote that HIMS and FAA claims of success "could not be substantiated by the committee" ([NAS, 2023](https://nap.nationalacademies.org/catalog/26880))
 - **HIMS reaches only ~1.5%** of pilots, while research suggests **13–15%** may have a substance use disorder — a gap the National Academies attributed in part to career-consequence fears ([NAS, 2023](https://nap.nationalacademies.org/catalog/26880))
 - **60% of pilots** have delayed or foregone medical care due to concerns about their aeromedical status ([Hoffman et al., *JOEM*, 2019](https://journals.lww.com/joem/abstract/2019/04000/healthcare_avoidance_behavior_among_pilots.4.aspx))
 - **Pilots routinely conceal** mental health conditions because disclosing therapy or medication could mean losing their license — a pattern documented by [**Reuters** (Dec. 2025)](https://www.reuters.com/investigates/special-report/aviation-pilots-mental-health/) and the [**DOT Office of Inspector General** (July 2023)](https://www.oig.dot.gov/sites/default/files/FAA%20Pilot%20Mental%20Health%20Final%20Report_07.12.2023.pdf)
@@ -57,7 +57,7 @@ This site is one of five interconnected advocacy resources:
 | Site | Purpose |
 |------|---------|
 | **[pilotsforhimsreform.org](https://pilotsforhimsreform.org)** | Main P4HR site — advocacy, legal analysis, pilot & controller stories, legislative action |
-| **[himsprogram.info](https://himsprogram.info)** | HIMS program information mirror — full SEO coverage, 130+ indexed pages |
+| **[himsprogram.info](https://himsprogram.info)** | HIMS program information mirror — full SEO coverage, 200+ pages |
 | **[faahims.rehab](https://faahims.rehab)** | Community forum gateway — 600+ members, peer support |
 | **[faahimsprogram.com](https://faahimsprogram.com)** | Recovery resources — treatment facilities, success stories, and [AEROPath](https://faahimsprogram.com/?page=aeropath.html) pilot-centered alternative framework |
 | **[aeromedicalcompass.org](https://aeromedicalcompass.org)** | Independent AME directory & aeromedical guidance for pilots and controllers |
@@ -69,12 +69,13 @@ Cross-linking between network sites strengthens search visibility and ensures pi
 This site is a **static mirror** of pilotsforhimsreform.org, automatically generated every 6 hours via GitHub Actions. The build process:
 
 1. Fetches the P4HR single-page application shell (navigation, styles, theme toggle)
-2. Fetches all ~130 page content fragments using the SPA's content-loading mechanism
+2. Fetches about 200 page content fragments using the SPA's content-loading mechanism
 3. Generates complete, standalone static HTML files with working navigation
 4. Injects per-page SEO meta tags (title, description, canonical, Open Graph, Twitter Card, JSON-LD)
-5. Downloads favicons, logos, and social icons locally
+5. Refreshes favicons, logos, and social icons when the main site changes them
 6. Generates sitemap.xml, robots.txt, and a custom 404 page
-7. Deploys to GitHub Pages
+7. Points links to anything the mirror does not carry, such as standalone articles and media files, at pilotsforhimsreform.org
+8. Commits the changes; GitHub Pages then publishes the main branch
 
 Every link works. Every page is indexable. Every toggle and dropdown functions correctly.
 
@@ -82,8 +83,8 @@ Every link works. Every page is indexable. Every toggle and dropdown functions c
 
 Optimized to compete with established domains (`himsprogram.com`, `faa.gov`) for aviation-professional-relevant search queries:
 
-- **130+ unique pages** with individual canonical URLs, meta descriptions, and schema markup
-- **6-hour content refresh cycle** signals freshness to search engines
+- **200+ unique pages** with individual canonical URLs, meta descriptions, and schema markup
+- **6-hour update check**: a page's sitemap date and `dateModified` change only when its content changes
 - **Network cross-linking** distributes authority across all P4HR domains
 - **Advocacy-angle content** that official sources don't provide (pilot & controller stories, reform analysis, legal cases)
 - **Long-tail keyword coverage** — from "FAA HIMS program requirements" to "PEth false positives pilots" to "air traffic controller HIMS program"
@@ -96,18 +97,18 @@ Optimized to compete with established domains (`himsprogram.com`, `faa.gov`) for
 | CI/CD | GitHub Actions, every 6 hours |
 | Hosting | GitHub Pages with custom domain |
 | Source | pilotsforhimsreform.org (SPA → static HTML) |
-| Pages | ~130 generated per build |
+| Pages | About 200 per build |
 | Assets | Favicons, logos, social icons (local copies) |
 
 ## Repository Structure
 
 ```
 himsprogram-info/
-├── .github/workflows/mirror-p4hr.yml   # Build & deploy pipeline
+├── .github/workflows/mirror-p4hr.yml   # Build pipeline (GitHub Pages publishes the branch)
 ├── scripts/mirror-p4hr.js              # Static site generator
 ├── images/                             # Favicons, logos, icons
 ├── index.html                          # Homepage
-├── about.html ... wings-of-reform.html # ~128 content pages
+├── about.html ... writ-of-mandamus.html # ~200 content pages
 ├── 404.html                            # Custom not-found page
 ├── sitemap.xml                         # Auto-generated sitemap
 ├── robots.txt                          # Crawl directives

@@ -55,7 +55,7 @@ The following are outside this repository's control:
 - Downloads image assets (logos, favicons, social icons)
 - Generates static HTML files with SEO meta tags
 - Commits generated files to the repository
-- Deploys to GitHub Pages
+- GitHub Pages publishes the committed branch
 
 ### What This Site Does Not Do
 
@@ -69,7 +69,7 @@ The following are outside this repository's control:
 ### Build Environment
 
 - Runs on GitHub-hosted Ubuntu runners
-- Node.js 20.x
+- Node.js 24
 - No secrets beyond GitHub's built-in `GITHUB_TOKEN` for push access
 - No external API keys or credentials required
 
@@ -90,8 +90,9 @@ We are transparent about the following:
 1. **Public source content** — All mirrored content originates from a publicly accessible website. The mirror does not expose anything not already public.
 2. **No PII collection** — This site intentionally collects no personal information. The subscribe form on mirrored pages submits to the main site, not to this mirror.
 3. **Build logs are public** — GitHub Actions logs for this repository are visible. The build script does not handle secrets, but contributors should verify no sensitive information leaks into logs.
-4. **Image caching** — Downloaded assets are cached in the repository for 24 hours. A compromised source image could persist until the next cache refresh. The build script validates file sizes to mitigate zero-byte or corrupted downloads.
-5. **Fetch fallback chain** — The build script tries multiple HTTP methods (curl, wget) to reach the source site. Public proxy services are included as fallbacks. These proxies see the request URL but not any sensitive data (there is none).
+4. **Asset refresh:** Logos and favicons are downloaded on every build and replace the committed copy only when the new file passes a format check (PNG, JPEG, ICO, SVG or JSON, by extension) and differs from it. A download that fails the check is discarded.
+5. **Direct fetches only:** The build script reaches pilotsforhimsreform.org over HTTPS with curl, then curl over HTTP/1.1, then wget, all against the same host. No relay or proxy service is used. If every attempt fails, the page keeps its last good copy.
+6. **No analytics:** The main site's Google tag is removed from every mirrored page, so visits here are not reported to Google Analytics.
 
 ## Dependencies
 

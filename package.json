@@ -1,14 +1,13 @@
 {
   "name": "himsprogram-info",
   "version": "1.0.0",
+  "private": true,
   "description": "Comprehensive FAA HIMS program information, requirements, advocacy, and reform resources. Static mirror of Pilots for HIMS Reform optimized for maximum Google SERP coverage.",
-  "main": "index.js",
+  "main": "scripts/mirror-p4hr.js",
   "scripts": {
     "mirror": "node scripts/mirror-p4hr.js",
-    "seo": "node scripts/generate-seo.js",
-    "favicon": "node scripts/fetch-favicon.js",
-    "build": "npm run favicon && npm run mirror && npm run seo",
-    "test": "echo \"Build complete\""
+    "build": "node scripts/mirror-p4hr.js",
+    "test": "node --check scripts/mirror-p4hr.js"
   },
   "keywords": [
     "FAA",

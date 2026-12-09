@@ -1,8 +1,13 @@
-name: Generate P4HR Mirror & Deploy
+name: Generate P4HR Mirror
+
+# Builds the mirror and commits it. GitHub Pages publishes the main branch by
+# itself (Settings > Pages > "Deploy from a branch"), so this workflow does not
+# deploy. It used to deploy as well, and that second deploy failed from time to
+# time with "No artifacts named github-pages were found".
 
 on:
   schedule:
-    - cron: '30 0,6,12,18 * * *'  # Every 6 hours at :30
+    - cron: '30 0,6,12,18 * * *'  # Every 6 hours at :30 UTC
   workflow_dispatch:  # Manual trigger
   push:
     branches: [ main ]
@@ -11,41 +16,39 @@ on:
       - '.github/workflows/**'
       - 'page-notes.json'
 
+permissions: {}
+
 concurrency:
   group: mirror-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false  # a running build finishes its push; the next one waits
 
 jobs:
-  generate-and-deploy:
+  generate:
+    name: Build and commit the mirror
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+    timeout-minutes: 30
     permissions:
-      contents: write
-      pages: write
-      id-token: write
-      actions: read
+      contents: write  # commit and push the generated pages
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       with:
-        fetch-depth: 0
+        fetch-depth: 1
+        persist-credentials: false  # the token reaches git only in the push step
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
       with:
         node-version: '24'
+        package-manager-cache: false  # no dependencies, nothing to cache
 
     - name: Generate mirror site
       env:
         MIRROR_DOMAIN: himsprogram.info
         SOURCE_DOMAIN: pilotsforhimsreform.org
       run: |
-        echo "🚀 Generating mirror for himsprogram.info..."
+        echo "Generating mirror for himsprogram.info..."
         node scripts/mirror-p4hr.js
 
     - name: Verify critical pages
@@ -72,7 +75,10 @@ jobs:
           exit 1
         fi
 
-    - name: Commit generated content
+    - name: Commit and push generated content
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        RUN_NUMBER: ${{ github.run_number }}
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "P4HR Mirror Bot"
@@ -82,24 +88,28 @@ jobs:
 
         if git diff --staged --quiet; then
           echo "No content changes detected"
-        else
-          PAGES=$(ls -1 *.html 2>/dev/null | wc -l)
-          git commit -m "Mirror update #${{ github.run_number }} — ${PAGES} pages — $(date -u '+%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push && break
-            echo "push attempt $i failed, retrying"
-            sleep 5
-          done
+          exit 0
         fi
 
-    - name: Setup GitHub Pages
-      uses: actions/configure-pages@v4
+        PAGES=$(ls -1 *.html 2>/dev/null | wc -l)
+        git commit -m "Mirror update #${RUN_NUMBER} — ${PAGES} pages — $(date -u '+%Y-%m-%d %H:%M UTC')"
 
-    - name: Upload Pages artifact
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: '.'
-
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v4
+        # The token goes to git as a request header for these commands only.
+        # It is never written to .git/config.
+        BASIC=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+        echo "::add-mask::${BASIC}"
+        # If main moved while this build ran (another build, or an upload),
+        # rebase onto it. "-X theirs" keeps this build's files wherever both
+        # sides changed the same generated file; they are rebuilt every run.
+        for i in 1 2 3; do
+          if git -c http.extraheader="AUTHORIZATION: basic ${BASIC}" pull --rebase --autostash -X theirs origin main \
+             && git -c http.extraheader="AUTHORIZATION: basic ${BASIC}" push origin HEAD:main; then
+            echo "Pushed."
+            exit 0
+          fi
+          git rebase --abort 2>/dev/null || true
+          echo "push attempt $i failed, retrying"
+          sleep 5
+        done
+        echo "::error::Could not push the mirror update after 3 attempts."
+        exit 1

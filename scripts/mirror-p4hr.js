@@ -199,6 +199,46 @@ function removeAll(text, re) {
   return out;
 }
 
+// ─── Title and description for pages outside page-meta.json ────────────────
+// A standalone page carries its own <title> and meta description. A fragment
+// has neither, so its first heading and first real paragraph stand in. The
+// result is plain text; buildPage() escapes it.
+const NAMED_ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '\u2014', ndash: '\u2013',
+  rsquo: '\u2019', lsquo: '\u2018', rdquo: '\u201d', ldquo: '\u201c', hellip: '\u2026',
+};
+function plainText(html) {
+  return String(html)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+      if (e[0] === '#') {
+        const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+      }
+      const k = e.toLowerCase();
+      return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, k) ? NAMED_ENTITIES[k] : m;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function metaFromDocument(raw, pageName) {
+  const pick = (re) => { const m = raw.match(re); return m ? plainText(m[1]) : ''; };
+  let title = pick(/<title[^>]*>([\s\S]*?)<\/title>/i) || pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  title = title.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '');
+  if (!title) title = pageName.replace(/\.html$/, '').replace(/[-_]+/g, ' ');
+  if (!title.includes('|')) title += ' | Pilots for HIMS Reform';
+  let desc = pick(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)
+          || pick(/<meta\s+content=["']([^"']*)["']\s+name=["']description["']/i);
+  if (!desc) {
+    for (const m of raw.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const text = plainText(m[1]);
+      if (text.length >= 60) { desc = text; break; }
+    }
+  }
+  if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026';
+  return { title, description: desc || `FAA HIMS program information: ${title.split('|')[0].trim()}.` };
+}
+
 // ─── Google tag removal ─────────────────────────────────────────────────────
 // Removes the gtag.js loader, its standard inline config block and the
 // "Google tag" comment. Step 12 reports any gtag call that survives.
@@ -324,6 +364,11 @@ function cleanPageContent(raw, pageName) {
   content = stripGoogleTag(content);
   content = removeAll(content, /<script>\s*window\.dataLayer[\s\S]*?<\/script>/gi);
   content = content.replace(/<footer[\s\S]*?<\/footer>/gi, '');
+  // Pages that bring their own footer fill in its year from a script. With
+  // the footer gone that lookup finds nothing and the script throws, so let
+  // it tolerate a missing element.
+  content = content.replace(/document\.getElementById\((['"])([\w-]+)\1\)\.textContent\s*=\s*new Date\(\)\.getFullYear\(\)/g,
+    "(document.getElementById('$2') || {}).textContent = new Date().getFullYear()");
   content = content.replace(P_COPYRIGHT, '');
   content = content.replace(P_DISCLAIMER, '');
 
@@ -496,8 +541,58 @@ Object.keys(pageMeta).forEach(p => allPages.add(p));
   'bio-mike-danford.html', 'bio-maurice-macewen.html', 'bio-diego-garcia.html'
 ].forEach(p => allPages.add(p));
 
+// The main site's sitemap lists SPA pages as /?page=X.html and standalone
+// pages as /X.html. Links back to the main site use the form it lists. A page
+// it does not list gets /X.html, which the main site serves directly or
+// redirects to /?page=X.html, so that form works for both kinds.
+const SOURCE_SPA = new Set();
+const SOURCE_STANDALONE = new Set();
+{
+  const sm = fetchText(`${SOURCE_URL}/sitemap.xml`) || '';
+  const root = `${SOURCE_URL}/`;
+  let listed = 0;
+  for (const m of sm.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    listed++;
+    const loc = m[1].replace(/&amp;/g, '&');
+    if (!loc.startsWith(root)) continue;
+    const rest = loc.slice(root.length);
+    try {
+      if (rest.startsWith('?page=')) SOURCE_SPA.add(decodeURIComponent(rest.slice(6)));
+      else if (/^[^?#]+\.html$/i.test(rest)) SOURCE_STANDALONE.add(decodeURIComponent(rest));
+    } catch (e) { /* skip a malformed entry */ }
+  }
+  console.log(`   Main-site sitemap: ${listed} URLs, ${SOURCE_SPA.size} SPA pages, ${SOURCE_STANDALONE.size} standalone pages`);
+}
+function sourceUrlFor(pageName) {
+  return SOURCE_SPA.has(pageName)
+    ? `${SOURCE_URL}/?page=${encodeURIComponent(pageName)}`
+    : `${SOURCE_URL}/${encodeURI(pageName)}`;
+}
+
+// The main site now publishes most new articles as standalone pages, which
+// never appear in page-meta.json. The mirror takes them from the sitemap
+// instead. Pages that only work on, or belong to, the main site stay there:
+// donations, the two submission forms, the Evaluator Transparency Compass
+// pages, and the terms and privacy notices. A standalone page that turns out
+// to contain a form is left on the main site as well (step 7).
+const SOURCE_ONLY = new Set([
+  'donate.html', 'share-your-experience.html', 'submit-concern.html',
+  'compass.html', 'browse-providers.html', 'do-not-fly.html',
+  'evaluator-transparency.html', 'methodology.html',
+  'terms.html', 'p4hr-privacy-anonymity-polished.html',
+]);
+const FROM_SITEMAP = new Set([...SOURCE_STANDALONE].filter(p => !SOURCE_ONLY.has(p) && !allPages.has(p)));
+FROM_SITEMAP.forEach(p => allPages.add(p));
+
+// Pages the main site serves but lists nowhere, though mirrored pages link to
+// them (stories.html links the first two).
+['to-ask-for-help-is-brave.html', 'harley-lowe-story.html', 'mission.html',
+  'vision.html', 'president-trump-letter.html'
+].forEach(p => allPages.add(p));
+
 // Remove externals and special pages
 ['donate.html'].forEach(p => allPages.delete(p));
+SOURCE_ONLY.forEach(p => allPages.delete(p));
 [...allPages].filter(p => p.includes('://')).forEach(p => allPages.delete(p));
 
 // Drop anything that could break out of the fetch command or escape the repo
@@ -509,29 +604,6 @@ if (rejected.length) {
 }
 
 console.log(`   ✓ ${allPages.size} pages to generate\n`);
-
-// The main site's sitemap lists SPA pages as /?page=X.html and standalone
-// pages as /X.html. Links back to the main site use the form it lists. A page
-// it does not list gets /X.html, which the main site serves directly or
-// redirects to /?page=X.html, so that form works for both kinds.
-const SOURCE_SPA = new Set();
-{
-  const sm = fetchText(`${SOURCE_URL}/sitemap.xml`) || '';
-  const prefix = `${SOURCE_URL}/?page=`;
-  let listed = 0;
-  for (const m of sm.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
-    listed++;
-    const loc = m[1].replace(/&amp;/g, '&');
-    if (!loc.startsWith(prefix)) continue;
-    try { SOURCE_SPA.add(decodeURIComponent(loc.slice(prefix.length))); } catch (e) { /* skip */ }
-  }
-  console.log(`   Main-site sitemap: ${listed} URLs, ${SOURCE_SPA.size} SPA pages\n`);
-}
-function sourceUrlFor(pageName) {
-  return SOURCE_SPA.has(pageName)
-    ? `${SOURCE_URL}/?page=${encodeURIComponent(pageName)}`
-    : `${SOURCE_URL}/${encodeURI(pageName)}`;
-}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 5: Prepare the shell template
@@ -944,6 +1016,32 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 </script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
+</script>
 
 </body>
 </html>`;
@@ -1154,7 +1252,7 @@ console.log(`   ✓ index.html (${(indexHtml.length / 1024).toFixed(0)}K)\n`);
 // ═══════════════════════════════════════════════════════════════════════════
 
 console.log(`7. Generating ${allPages.size} content pages...\n`);
-let okCount = 0, failCount = 0, keptCount = 0;
+let okCount = 0, failCount = 0, keptCount = 0, skippedCount = 0;
 const generated = ['index.html'];
 const sortedPages = [...allPages].sort();
 
@@ -1187,13 +1285,19 @@ for (let i = 0; i < sortedPages.length; i++) {
     sleep(FETCH_DELAY); continue;
   }
 
+  // A standalone page picked up from the sitemap that contains a form only
+  // works on the main site, where the form posts. Leave it there.
+  if (FROM_SITEMAP.has(pageName) && /<form\b/i.test(content)) {
+    console.log('· contains a form, left on the main site');
+    skippedCount++; sleep(FETCH_DELAY); continue;
+  }
+
   const pageContent = cleanPageContent(content, pageName);
 
-  // Get SEO meta (from P4HR's PAGE_META or generate fallback)
-  const meta = pageMeta[pageName] || {
-    title: `${pageName.replace(/[-_]/g, ' ').replace('.html', '')} | FAA HIMS Program Information`,
-    description: `FAA HIMS program information — ${pageName.replace('.html', '')}.`
-  };
+  // Get SEO meta: page-meta.json first. Pages outside it (the standalone
+  // articles and the few unlisted pages) carry their own title and summary.
+  const meta = pageMeta[pageName] || metaFromDocument(content, pageName);
+  if (!pageMeta[pageName]) pageMeta[pageName] = meta;
 
   pageHashes[pageName] = contentHash(pageContent);
   const html = buildPage(pageName, pageContent, meta, lastmodFor(pageName));
@@ -1207,7 +1311,7 @@ for (let i = 0; i < sortedPages.length; i++) {
   console.log(`✓ (${(html.length / 1024).toFixed(0)}K)`);
   sleep(FETCH_DELAY);
 }
-console.log(`\n   Result: ${okCount} generated, ${failCount} failed (${keptCount} kept from the last build)\n`);
+console.log(`\n   Result: ${okCount} generated, ${failCount} failed (${keptCount} kept from the last build), ${skippedCount} left on the main site\n`);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 7b: Orphan sweep — delete root .html files this build did not generate

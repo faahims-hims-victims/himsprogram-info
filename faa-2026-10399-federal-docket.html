@@ -2245,7 +2245,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/avweb-reports-faa-accepts-hims-reform-petition.html">AVweb Reports on FAA Acceptance of P4HR HIMS Reform Petition</a></li>
     <li><a href="/p4hr-takes-hims-reform-to-capitol-hill-2026.html">P4HR Takes HIMS Reform to Capitol Hill</a></li>
     <li><a href="/faa-no-set-formula-checklist-recovery-six-unrestricted-certifications.html">FAA: No Set Formula or Checklist for Recovery</a></li>
-    <li><a href="https://pilotsforhimsreform.org/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
+    <li><a href="/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
     <li><a href="/when-the-regulator-becomes-the-adversary.html">When the Regulator Becomes the Adversary</a></li>
   </ul>
 </nav>
@@ -2487,6 +2487,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

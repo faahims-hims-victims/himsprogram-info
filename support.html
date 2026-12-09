@@ -984,8 +984,8 @@ nav.related-articles li{margin:.35rem 0}
 <h2 style="font-size: 1.75rem; margin-top: 3rem;">📚 Shared Stories, Real Impact</h2>
 <p>If you're wondering whether you're the only one — you're not. These articles reflect what many are going through:</p>
 <ul class="benefit-list">
-  <li><a href="https://pilotsforhimsreform.org/diagnosed-without-consent.html" class="pjax-link">🧠 Diagnosed Without Consent</a></li>
-  <li><a href="https://pilotsforhimsreform.org/faa-va-crosscheck-fraud.html" class="pjax-link">📄 Cross-Referenced and Cornered</a></li>
+  <li><a href="/diagnosed-without-consent.html" class="pjax-link">🧠 Diagnosed Without Consent</a></li>
+  <li><a href="/faa-va-crosscheck-fraud.html" class="pjax-link">📄 Cross-Referenced and Cornered</a></li>
   <li><a href="/congressional-inquiry-guide.html" class="pjax-link">🗳️ Filing a Congressional Inquiry</a></li>
 </ul>
 
@@ -1240,6 +1240,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

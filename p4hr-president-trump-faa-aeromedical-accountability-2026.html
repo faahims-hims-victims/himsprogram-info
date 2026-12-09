@@ -1106,7 +1106,7 @@ nav.related-articles li{margin:.35rem 0}
   <div style="background:#f7f9fb;border:1px solid #d9e1e8;border-radius:10px;padding:20px;margin:32px 0">
     <strong style="display:block;margin-bottom:10px">Read the primary documents</strong>
     <ul style="margin:0;padding-left:19px;line-height:1.8">
-      <li><a href="https://pilotsforhimsreform.org/president-trump-letter.html">Letter to President Donald J. Trump and supporting record</a></li>
+      <li><a href="/president-trump-letter.html">Letter to President Donald J. Trump and supporting record</a></li>
       <li><a href="https://pilotsforhimsreform.org/documents/P4HR%20FAA%20Part%2011%20Petition%202026_Redacted.pdf" target="_blank" rel="noopener">P4HR FAA Part 11 Petition</a></li>
       <li><a href="https://pilotsforhimsreform.org/documents/P4HR%20Act%20of%202026.pdf" target="_blank" rel="noopener">Pilots for HIMS Reform Act of 2026</a></li>
       <li><a href="https://www.regulations.gov/docket/FAA-2026-10399" target="_blank" rel="noopener">FAA Docket FAA-2026-10399</a></li>
@@ -1394,6 +1394,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

@@ -1005,7 +1005,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/hims-seminar-wrapup.html">HIMS Seminar 2025: Where Is the Data?</a></li>
     <li><a href="/hims-seminars-institutional-control.html">HIMS Seminars: Institutional Control</a></li>
     <li><a href="/hims-step-down-no-exit.html">HIMS Step-Down Plan: No Real Exit</a></li>
-    <li><a href="https://pilotsforhimsreform.org/legislative-briefing.html">P4HR — Legislative Briefing 2026</a></li>
+    <li><a href="/legislative-briefing.html">P4HR — Legislative Briefing 2026</a></li>
   </ul>
 </nav>
 
@@ -1246,6 +1246,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

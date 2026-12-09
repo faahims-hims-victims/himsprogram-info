@@ -1010,7 +1010,7 @@ nav.related-articles li{margin:.35rem 0}
 </section>
 <section style="margin-top: 3rem;">
 <h2 style="font-size: 1.75rem;">🚪 How Pilots Enter the Program</h2>
-<p style="font-size: 1.05rem;">Entry is far easier than most pilots realize. A single alcohol-related driving event reported on a medical application, a disputed or positive test result, a self-disclosure made in good faith, an employer or union referral, or even a remark during a routine medical exam can each begin the process. So can a report from someone else entirely: an ex-spouse in a divorce or custody dispute, an angry manager, a workplace grievance repurposed as a medical concern, or an employee of a layover hotel the airline itself pays for. The process can begin without the pilot’s side of the story ever being heard. Once it begins, the pilot is typically asked to sign broad agreements and medical releases early, under time pressure and with a career in the balance, before the full scope of the commitment is clear. That is why we urge every airman to <a href="https://pilotsforhimsreform.org/think-before-you-sign.html" class="pjax-link">understand what the paperwork actually commits them to</a> before signing anything.</p>
+<p style="font-size: 1.05rem;">Entry is far easier than most pilots realize. A single alcohol-related driving event reported on a medical application, a disputed or positive test result, a self-disclosure made in good faith, an employer or union referral, or even a remark during a routine medical exam can each begin the process. So can a report from someone else entirely: an ex-spouse in a divorce or custody dispute, an angry manager, a workplace grievance repurposed as a medical concern, or an employee of a layover hotel the airline itself pays for. The process can begin without the pilot’s side of the story ever being heard. Once it begins, the pilot is typically asked to sign broad agreements and medical releases early, under time pressure and with a career in the balance, before the full scope of the commitment is clear. That is why we urge every airman to <a href="/think-before-you-sign.html" class="pjax-link">understand what the paperwork actually commits them to</a> before signing anything.</p>
 </section>
 <section style="margin-top: 3rem;">
 <h2 style="font-size: 1.75rem;">💸 What It Costs Pilots</h2>
@@ -1273,6 +1273,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

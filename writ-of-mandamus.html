@@ -1011,7 +1011,7 @@ In April 2024, veteran airline pilot Michael E. Braun filed a Petition for Writ 
     <li><a href="/faa-mental-health-arc-who-was-at-the-table.html">FAA Mental Health ARC: Who Was at the Table</a></li>
     <li><a href="/p4hr-returns-hims-basic-education-seminar-2026.html">P4HR Returns to the HIMS Basic Education</a></li>
     <li><a href="/faa-unwritten-rule-blocks-unrestricted-medical.html">Special Issuance: The Unwritten FAA Rule</a></li>
-    <li><a href="https://pilotsforhimsreform.org/military-disability-faa.html">From Service to Scrutiny: How Military Disability Can Haunt Veterans in Civilian Aviation</a></li>
+    <li><a href="/military-disability-faa.html">From Service to Scrutiny: How Military Disability Can Haunt Veterans in Civilian Aviation</a></li>
   </ul>
 </nav>
 
@@ -1252,6 +1252,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

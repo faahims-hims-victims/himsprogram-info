@@ -1318,7 +1318,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/avweb-reports-faa-accepts-hims-reform-petition.html">AVweb Reports on FAA Acceptance of P4HR HIMS Reform Petition</a></li>
     <li><a href="/faa-2026-10399-federal-docket.html">It's Official: HIMS Reform Is on the Federal Docket</a></li>
     <li><a href="/p4hr-act-2026.html">Pilots for HIMS Reform Act of 2026 — Full Bill Text</a></li>
-    <li><a href="https://pilotsforhimsreform.org/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
+    <li><a href="/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
     <li><a href="/when-the-regulator-becomes-the-adversary.html">When the Regulator Becomes the Adversary</a></li>
   </ul>
 </nav>
@@ -1560,6 +1560,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

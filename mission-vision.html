@@ -1082,7 +1082,7 @@ nav.related-articles li{margin:.35rem 0}
 <p>📰 Learn more from stories that shaped our mission:</p>
 <ul>
   <li><a href="/betrayed-veterans-faa-va.html" class="pjax-link">⚠️ Betrayed Twice: How the FAA and VA Are Failing Our Veterans</a></li>
-  <li><a href="https://pilotsforhimsreform.org/diagnosed-without-consent.html" class="pjax-link">🧠 Diagnosed Without Consent: The Hidden Mental Health Labels</a></li>
+  <li><a href="/diagnosed-without-consent.html" class="pjax-link">🧠 Diagnosed Without Consent: The Hidden Mental Health Labels</a></li>
   <li><a href="/dsm5-dependency-trap.html" class="pjax-link">⚠️ The DSM-5 Trap: Addiction Diagnosis Gone Too Far</a></li>
 </ul>
 
@@ -1338,6 +1338,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

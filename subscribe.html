@@ -4,15 +4,15 @@
 <head>
 <meta charset="utf-8"/>
     <!-- Mirror SEO: himsprogram.info -->
-    <title>subscribe | FAA HIMS Program Information</title>
-    <meta name="description" content="FAA HIMS program information — subscribe."/>
+    <title>Subscribe | Pilots for HIMS Reform</title>
+    <meta name="description" content="Stay informed on FAA HIMS program reform. Join our coalition of pilots, families, and advocates fighting for transparent psychiatric oversight in aviation."/>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
     <link rel="canonical" href="https://himsprogram.info/subscribe.html"/>
     <link rel="alternate" hreflang="en" href="https://himsprogram.info/subscribe.html"/>
     <link rel="alternate" hreflang="x-default" href="https://himsprogram.info/subscribe.html"/>
     <link rel="preload" as="image" href="/images/P4HR-Newest-Logo-Medium.png" fetchpriority="high"/>
-    <meta property="og:title" content="subscribe | FAA HIMS Program Information"/>
-    <meta property="og:description" content="FAA HIMS program information — subscribe."/>
+    <meta property="og:title" content="Subscribe | Pilots for HIMS Reform"/>
+    <meta property="og:description" content="Stay informed on FAA HIMS program reform. Join our coalition of pilots, families, and advocates fighting for transparent psychiatric oversight in aviation."/>
     <meta property="og:type" content="website"/>
     <meta property="og:url" content="https://himsprogram.info/subscribe.html"/>
     <meta property="og:site_name" content="FAA HIMS Program Information"/>
@@ -20,16 +20,16 @@
     <meta name="twitter:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
     <meta property="og:updated_time" content="2026-08-27"/>
     <meta name="twitter:card" content="summary"/>
-    <meta name="twitter:title" content="subscribe | FAA HIMS Program Information"/>
-    <meta name="twitter:description" content="FAA HIMS program information — subscribe."/>
+    <meta name="twitter:title" content="Subscribe | Pilots for HIMS Reform"/>
+    <meta name="twitter:description" content="Stay informed on FAA HIMS program reform. Join our coalition of pilots, families, and advocates fighting for transparent psychiatric oversight in aviation."/>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"subscribe | FAA HIMS Program Information","description":"FAA HIMS program information — subscribe.","url":"https://himsprogram.info/subscribe.html","dateModified":"2026-08-27","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":"Subscribe | Pilots for HIMS Reform","description":"Stay informed on FAA HIMS program reform. Join our coalition of pilots, families, and advocates fighting for transparent psychiatric oversight in aviation.","url":"https://himsprogram.info/subscribe.html","dateModified":"2026-08-27","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"FAA HIMS Program Information","alternateName":["HIMS Program Info","FAA HIMS Program","himsprogram.info"],"url":"https://himsprogram.info"}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://himsprogram.info/"},{"@type":"ListItem","position":2,"name":"subscribe","item":"https://himsprogram.info/subscribe.html"}]}
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://himsprogram.info/"},{"@type":"ListItem","position":2,"name":"Subscribe","item":"https://himsprogram.info/subscribe.html"}]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"https://himsprogram.info","logo":"https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"https://pilotsforhimsreform.org"}}
@@ -1269,6 +1269,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

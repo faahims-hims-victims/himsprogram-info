@@ -2133,7 +2133,7 @@ nav.related-articles li{margin:.35rem 0}
   <ul>
     <li><a href="/faa-2026-10399-federal-docket.html">It's Official: HIMS Reform Is on the Federal Docket</a></li>
     <li><a href="/ntsb-orders-faa-disclose-recovery-criteria-oshkosh-2026.html">NTSB Orders FAA to Disclose Recovery Criteria</a></li>
-    <li><a href="https://pilotsforhimsreform.org/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
+    <li><a href="/faa-non-exhaustive-recovery-criteria-response-challenged.html">FAA Put on Notice: “Non-Exhaustive” Recovery Criteria Response Challenged as Incomplete</a></li>
     <li><a href="/faa-recovery-standards.html">FAA HIMS Recovery Standards: Undefined</a></li>
   </ul>
 </nav>
@@ -2375,6 +2375,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

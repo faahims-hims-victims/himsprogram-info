@@ -1246,7 +1246,7 @@ When recovery has already been demonstrated, regulation should not mean lifelong
     <li><a href="/faa-aeromedical-decision-making-pattern.html">When Evidence Is Overruled: FAA Aeromedical</a></li>
     <li><a href="/faa-2024-hims-update.html">FAA Reauthorization 2024: HIMS Impact</a></li>
     <li><a href="/movement-growth-update.html">HIMS Reform: A Growing Coalition</a></li>
-    <li><a href="https://pilotsforhimsreform.org/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
+    <li><a href="/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
   </ul>
 </nav>
 
@@ -1487,6 +1487,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

@@ -993,7 +993,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/dr-stafford-henry-court-records.html">Dr. Stafford Henry: What Court Records Show</a></li>
     <li><a href="/dumsdorf-admission.html">HIMS Doctor Admits: No Diagnosis Needed</a></li>
     <li><a href="/dumstorf-removal-news.html">Remove FAA HIMS Official: Coalition</a></li>
-    <li><a href="https://pilotsforhimsreform.org/ipaac2025.html">Pilots for HIMS Reform — IPAAC Montreal 2025</a></li>
+    <li><a href="/ipaac2025.html">Pilots for HIMS Reform — IPAAC Montreal 2025</a></li>
   </ul>
 </nav>
 
@@ -1234,6 +1234,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

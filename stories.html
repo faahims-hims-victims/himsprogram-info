@@ -951,14 +951,14 @@ nav.related-articles li{margin:.35rem 0}
   <li style="margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.6;">
     <strong>“To Ask for Help Is Brave” — An Anonymous Pilot’s Story</strong><br/>
     This pilot entered HIMS voluntarily while trying to achieve sobriety and says the program helped provide tools that changed their life. But nearly two years out of work, high costs, financial strain, and the lack of a clear path out left a lasting impact on the pilot and family.
-    <a class="pjax-link" href="https://pilotsforhimsreform.org/to-ask-for-help-is-brave.html">Read full story</a>.
+    <a class="pjax-link" href="/to-ask-for-help-is-brave.html">Read full story</a>.
     <p><em>– Anonymous Pilot</em></p>
   </li>
 
   <li style="margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.6;">
     <strong>“Where Is the Finish Line? — Harley Lowe’s Story”</strong><br/>
     “What exactly do I have to do to get to the finish line, and when do I get there?” After years of testing, evaluations, travel, AA, expense, and conflicting guidance, Harley Lowe describes why transparency—not a lower safety bar—is at the center of the reform conversation.
-    <a class="pjax-link" href="https://pilotsforhimsreform.org/harley-lowe-story.html">Read full story</a>.
+    <a class="pjax-link" href="/harley-lowe-story.html">Read full story</a>.
     <p><em>– Harley Lowe</em></p>
   </li>
 
@@ -1322,6 +1322,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

@@ -1015,14 +1015,14 @@ nav.related-articles li{margin:.35rem 0}
 </li>
 
   <li style="font-size: 1.05rem; margin-bottom: 0.5rem;">
-  <a class="pjax-link" href="https://pilotsforhimsreform.org/think-before-you-sign.html">
+  <a class="pjax-link" href="/think-before-you-sign.html">
     Think Before You Sign – Your Guide to Alternatives Before Entering HIMS
   </a>
 </li>
   <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/documentation-guide.html"> Documenting Everything – Your Guide to Protecting Yourself</a></li>
 <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a href="#veteran-pilots-va-records">VA section for veteran-specific FAA medical guidance</a></li>
   <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a download="" href="https://pilotsforhimsreform.org/files/NTSB_Appeal_Process_Guide_Updated.pdf">NTSB Appeal Process Guide</a></li><li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/congressional-inquiry-guide.html">Step-by-Step: Filing a Congressional Inquiry</a></li>
-  <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/dsm5-dependency-trap.html">Understanding DSM-5: When Diagnoses Overreach</a></li><li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="https://pilotsforhimsreform.org/diagnosed-without-consent.html">What to Do If You're Diagnosed Without Consent</a></li>
+  <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/dsm5-dependency-trap.html">Understanding DSM-5: When Diagnoses Overreach</a></li><li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/diagnosed-without-consent.html">What to Do If You're Diagnosed Without Consent</a></li>
   <li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/support-anonymously.html">Supporting P4HR Anonymously – How-To Guide</a></li><li style="font-size: 1.05rem; margin-bottom: 0.5rem;"><a class="pjax-link" href="/entering-hims.html">First-Time Guide for Entering the HIMS Program</a></li></ul>
   <h2 style="font-size: 1.75rem; margin-top: 3rem;">Medical Prep &amp; Monitoring Tools</h2><p style="font-size: 1.1rem; margin-top: 0.5rem; margin-bottom: 1.5rem;">Checklists, survival tools, and documentation resources for AME exams, food and substance avoidance, and retaliation concerns.</p>
   <ul class="benefit-list">
@@ -1310,6 +1310,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

@@ -1017,8 +1017,8 @@ nav.related-articles li{margin:.35rem 0}
 <section style="margin-top: 3rem; text-align: center;">
 <p style="font-size: 1.1rem;">Ready to learn more or get involved?</p>
 <p>
-<a href="#" onclick="window.location.href='https://pilotsforhimsreform.org/mission.html'; return false;">Read Our Mission</a> |
-        <a href="#" onclick="window.location.href='https://pilotsforhimsreform.org/vision.html'; return false;">Vision</a> |
+<a href="#" onclick="window.location.href='/mission.html'; return false;">Read Our Mission</a> |
+        <a href="#" onclick="window.location.href='/vision.html'; return false;">Vision</a> |
         <a href="#" onclick="window.location.href='/subscribe.html'; return false;">Subscribe</a>
 </p>
 </section>
@@ -1276,6 +1276,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

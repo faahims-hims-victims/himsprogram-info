@@ -1038,7 +1038,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/hims-legislation-gap-analysis.html">HIMS Bills Analysis: H.R. 9243 &amp; 2591</a></li>
     <li><a href="/hims-medical-allies-message.html">HIMS Doctors: A Message from P4HR</a></li>
     <li><a href="/hims-seminar-proposal-submission.html">P4HR Proposes HIMS Seminar Session</a></li>
-    <li><a href="https://pilotsforhimsreform.org/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
+    <li><a href="/diagnosed-without-consent.html">Diagnosed Without Consent: When Medical Records Become a Weapon</a></li>
   </ul>
 </nav>
 
@@ -1279,6 +1279,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

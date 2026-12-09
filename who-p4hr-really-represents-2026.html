@@ -1080,7 +1080,7 @@ nav.related-articles li{margin:.35rem 0}
     <li><a href="/what-we-heard-in-denver-hims-roundtable-2026.html">What We Heard in Denver — and What P4HR Changed Because of It</a></li>
     <li><a href="/who-defines-satisfactory-federal-air-surgeon-discretion-2026.html">Who Defines “Satisfactory” in FAA Aeromedical Certification?</a></li>
     <li><a href="/faa-2026-10399-federal-docket.html">It's Official: HIMS Reform Is on the Federal Docket</a></li>
-    <li><a href="/hims-voices-project.html">hims-voices-project.html</a></li>
+    <li><a href="/hims-voices-project.html">HIMS Voices 2.0 – Confidential Pilot Experience Survey</a></li>
   </ul>
 </nav>
 
@@ -1321,6 +1321,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+</script>
+<script>
+// Collapse any grid in the content column that does not fit it into a single
+// column. Only grids that overflow are touched.
+(function () {
+  function fit() {
+    var mc = document.getElementById('main-content');
+    if (!mc) return;
+    var limit = mc.getBoundingClientRect().right + 2;
+    mc.querySelectorAll('div, section, article, aside, figure, ul, ol, main').forEach(function (el) {
+      if (el.getAttribute('data-mirror-collapsed')) return;
+      var d = getComputedStyle(el).display;
+      if (d !== 'grid' && d !== 'inline-grid') return;
+      var over = el.scrollWidth > el.clientWidth + 2;
+      for (var i = 0; !over && i < el.children.length; i++) {
+        if (el.children[i].getBoundingClientRect().right > limit) over = true;
+      }
+      if (over) {
+        el.style.gridTemplateColumns = '1fr';
+        el.setAttribute('data-mirror-collapsed', '1');
+      }
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
 </script>
 
 </body>

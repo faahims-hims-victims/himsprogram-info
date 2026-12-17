@@ -199,6 +199,88 @@ function removeAll(text, re) {
   return out;
 }
 
+// ─── Element boundaries ─────────────────────────────────────────────────────
+// The main site's markup is plain hand-written HTML, so finding where one
+// element ends needs no parser: count the start and end tags of its name and
+// step over comments and <script> and <style> bodies, whose text is not
+// markup. Tag names match in any letter case.
+function tagAt(html, pos, name) {
+  if (html.substr(pos, name.length).toLowerCase() !== name) return false;
+  const c = html.charAt(pos + name.length);
+  return c === '' || c === '>' || c === '/' || /\s/.test(c);
+}
+
+// For a comment, <script> or <style> that starts at i (a "<"): where its body
+// starts, where its end tag starts and the index just past it. null otherwise.
+function opaqueAt(html, i) {
+  if (html.startsWith('<!--', i)) {
+    const e = html.indexOf('-->', i + 4);
+    const close = e < 0 ? html.length : e;
+    return { bodyStart: i + 4, closeStart: close, end: e < 0 ? html.length : e + 3 };
+  }
+  for (const name of ['script', 'style']) {
+    if (!tagAt(html, i + 1, name)) continue;
+    const gt = html.indexOf('>', i);
+    if (gt < 0) return { bodyStart: html.length, closeStart: html.length, end: html.length };
+    let j = gt + 1;
+    while ((j = html.indexOf('</', j)) !== -1) {
+      if (tagAt(html, j + 2, name)) {
+        const endGt = html.indexOf('>', j);
+        return { bodyStart: gt + 1, closeStart: j, end: endGt < 0 ? html.length : endGt + 1 };
+      }
+      j += 2;
+    }
+    return { bodyStart: gt + 1, closeStart: html.length, end: html.length };
+  }
+  return null;
+}
+
+// Index of the "<" of the end tag that closes the element whose start tag
+// ends at `from`, or -1 when it never closes.
+function closingTagIndex(html, tagName, from) {
+  const name = tagName.toLowerCase();
+  let depth = 1;
+  let i = from;
+  while ((i = html.indexOf('<', i)) !== -1) {
+    const opaque = opaqueAt(html, i);
+    if (opaque) { i = opaque.end; continue; }
+    const closing = html.charAt(i + 1) === '/';
+    const at = i + (closing ? 2 : 1);
+    if (!tagAt(html, at, name)) { i++; continue; }
+    const gt = html.indexOf('>', at);
+    if (gt < 0) return -1;
+    if (closing) {
+      if (--depth === 0) return i;
+    } else if (html.charAt(gt - 1) !== '/') {
+      depth++;
+    }
+    i = gt + 1;
+  }
+  return -1;
+}
+
+// Splits markup into its <script> elements and everything else.
+function takeScripts(html) {
+  const scripts = [];
+  let markup = '';
+  let last = 0;
+  let i = 0;
+  while ((i = html.indexOf('<', i)) !== -1) {
+    const opaque = opaqueAt(html, i);
+    if (!opaque) { i++; continue; }
+    if (tagAt(html, i + 1, 'script')) {
+      scripts.push({
+        open: html.slice(i, opaque.bodyStart),
+        body: html.slice(opaque.bodyStart, opaque.closeStart),
+      });
+      markup += html.slice(last, i);
+      last = opaque.end;
+    }
+    i = opaque.end;
+  }
+  return { markup: markup + html.slice(last), scripts };
+}
+
 // ─── Title and description for pages outside page-meta.json ────────────────
 // A standalone page carries its own <title> and meta description. A fragment
 // has neither, so its first heading and first real paragraph stand in. The
@@ -353,6 +435,18 @@ function scopePageStyles(content) {
  */
 function cleanPageContent(raw, pageName) {
   let content = raw;
+
+  // Standalone pages (articles the main site also publishes as complete
+  // documents) mark their article body with data-p4hr-main-fragment. The main
+  // site shows only that element's content inside its own layout, and so does
+  // the mirror. The rest of such a document is the standalone page's own
+  // header bar and footer, which earlier builds carried into 31 pages here.
+  const fragment = /<([a-z][a-z0-9-]*)\b[^>]*\sdata-p4hr-main-fragment\b[^>]*>/i.exec(content);
+  if (fragment) {
+    const start = fragment.index + fragment[0].length;
+    const end = closingTagIndex(content, fragment[1], start);
+    if (end !== -1) content = content.substring(start, end);
+  }
 
   // Strip sticky-subscribe button — renders unstyled after CSS stripping
   content = content.replace(/<a class="sticky-subscribe"[\s\S]*?<\/a>/gi, '');
@@ -654,11 +748,19 @@ function rewriteLinks(html) {
   return r;
 }
 
-// Split shell at the main-content boundary
-const MC_TAG = '<div id="main-content">';
-const mcIdx = shell.indexOf(MC_TAG);
-if (mcIdx === -1) { console.error('FATAL: No main-content div found in shell'); process.exit(1); }
-const mcEnd = mcIdx + MC_TAG.length;
+// Split shell at the main-content boundary. Since the main site's redesign on
+// 2026-12-16 the tag carries role and aria-label attributes, and the exact
+// string '<div id="main-content">' this used to look for no longer occurs, so
+// every build from #1103 on stopped here. Match the id, whatever else the tag
+// carries, and find the element's real end by counting tags: the homepage
+// content and the shell's closing part are cut there.
+const MC_OPEN_RE = /<div\s(?:[^>]*?\s)?id\s*=\s*(["'])main-content\1[^>]*>/i;
+const mcMatch = MC_OPEN_RE.exec(shell);
+if (!mcMatch) { console.error('FATAL: No main-content div found in shell'); process.exit(1); }
+const mcIdx = mcMatch.index;
+const mcEnd = mcIdx + mcMatch[0].length;
+const mcClose = closingTagIndex(shell, 'div', mcEnd);
+if (mcClose === -1) { console.error('FATAL: main-content div never closes in the shell'); process.exit(1); }
 
 // Shell BEFORE main-content: <html><head>...<body><nav>...<div id="main-content">
 let shellBefore = rewriteLinks(shell.substring(0, mcEnd));
@@ -677,6 +779,10 @@ shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+name="keywords"\s*\
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+name="author"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+name="twitter:[^"]*"\s+content="[^"]*"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:image"\s*\/?>/g, '');
+// Width, height, type and alt text of the main site's sharing image. Each page
+// here names its own og:image, which these would misdescribe.
+shellBefore = shellBefore.replace(/<meta\s+property="og:image:[a-z]+"\s+content="[^"]*"\s*\/?>/g, '');
+shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:image:[a-z]+"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:type"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+content="[^"]*"\s+property="og:locale"\s*\/?>/g, '');
 shellBefore = shellBefore.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
@@ -860,6 +966,12 @@ const mirrorCSS = `
   .faq-question:hover { background: #f0f4f8; }
   .faq-answer { display: none; padding: 16px 20px; background: #f9f9f9; border-top: 1px solid #eee; line-height: 1.6; }
 
+  /* The main site's sticky Subscribe and Donate buttons sit at the bottom
+     right, under the fixed panel; on wide screens move them left of it. */
+  @media (min-width: 1081px) {
+    .sticky-subscribe, .sticky-donate { right: 340px !important; }
+  }
+
   /* Mobile: hide panel entirely (nav sidebar takes priority) */
   @media (max-width: 768px) {
     #mirror-resource-network {
@@ -872,21 +984,65 @@ shellBefore = shellBefore.replace('</head>', mirrorCSS + '\n</head>');
 // Shell AFTER content: extract real P4HR scripts + add network footer
 const YEAR = new Date().getFullYear();
 
-// Extract the actual P4HR JavaScript functions from the shell
-// These include: toggleSection, toggleExpandCollapse, toggleThemeSwitch, openMenu, closeMenu
-let p4hrScripts = '';
-const scriptBlockMatch = shell.match(/function toggleSection[\s\S]*?<\/script>/);
-if (scriptBlockMatch) {
-  p4hrScripts = '<script>\n' + scriptBlockMatch[0];
-  console.log('   ✓ Extracted P4HR scripts (toggleSection, toggleExpandCollapse, toggleThemeSwitch, openMenu, closeMenu)');
-} else {
-  console.warn('   ⚠ Could not extract P4HR scripts — toggles/dropdowns may not work');
+// Everything the main site puts after main-content: the sticky Subscribe and
+// Donate buttons with their styles, the menu button styles, and its scripts.
+// The markup comes along as it is. Each script is carried whole, chosen by
+// what it does. Earlier builds cut the menu script from its toggleSection()
+// onward, and since the redesign toggleSection() calls helpers defined above
+// it in the same block, so every menu click would have thrown.
+const bodyCloseIdx = shell.lastIndexOf('</body>');
+const shellTail = takeScripts(shell.substring(mcClose + '</div>'.length,
+  bodyCloseIdx > mcClose ? bodyCloseIdx : shell.length));
+const tailMarkup = rewriteLinks(stripGoogleTag(shellTail.markup)).trim();
+
+// The main site's navigation script reads the page name from ?page=X.html and
+// marks the matching /?page= link in the menu; on the mirror each page is its
+// own file. p4MirrorPage() and p4MirrorLinkPage() (defined in shellAfter)
+// give it the same answers here. Its three standard footer links go to the
+// main site, which carries those pages.
+function mirrorNavScript(body) {
+  const swaps = [
+    ["new URLSearchParams(location.search).get('page')", 'p4MirrorPage()'],
+    ["new URL(a.href,location.href).searchParams.get('page')", 'p4MirrorLinkPage(a.href)'],
+    ['a[href^="/?page="]', 'a[href$=".html"]'],
+    ["'/?page=", `'${SOURCE_URL}/?page=`],
+  ];
+  let out = body;
+  for (const [from, to] of swaps) {
+    if (out.includes(from)) out = out.split(from).join(to);
+    else console.warn(`   ⚠ navigation script no longer contains ${from}`);
+  }
+  return out;
 }
 
-// Also extract the bindTocToggle function if present
-const tocMatch = shell.match(/function bindTocToggle[\s\S]*?<\/script>/);
-if (tocMatch) {
-  p4hrScripts += '\n<script>\n' + tocMatch[0];
+let p4hrScripts = '';
+const carried = [];
+const leftBehind = [];
+for (const s of shellTail.scripts) {
+  const srcAttr = s.open.match(/\ssrc\s*=\s*["']?([^"'\s>]+)/i);
+  if (srcAttr) { leftBehind.push(srcAttr[1]); continue; }      // site-search.js
+  const body = s.body;
+  if (/function\s+toggleSection\b/.test(body)) {
+    p4hrScripts += `<script>${body}</script>\n`;
+    carried.push('menus and appearance');
+  } else if (/function\s+bindTocToggle\b/.test(body)) {
+    p4hrScripts += `<script>${body}</script>\n`;
+    carried.push('table of contents');
+  } else if (/function\s+(syncNavigation|p4DecoratePage)\b/.test(body)) {
+    p4hrScripts += `<script>${mirrorNavScript(body)}</script>\n`;
+    carried.push('page styling and menu highlight');
+  } else if (/function\s+loadPage\b/.test(body)) {
+    leftBehind.push('page loader (loadPage)');                // in-page navigation
+  } else if (/script\.google\.com|FORM_ENDPOINT/.test(body)) {
+    leftBehind.push('form submission');                        // forms stay on the main site
+  } else {
+    leftBehind.push(`unrecognized script (${body.trim().slice(0, 40).replace(/\s+/g, ' ')}…)`);
+  }
+}
+console.log(`   ✓ Scripts carried: ${carried.join(', ') || 'none'}`);
+if (leftBehind.length) console.log(`   · Scripts left on the main site: ${leftBehind.join('; ')}`);
+if (!carried.includes('menus and appearance')) {
+  console.warn('   ⚠ No menu script found in the shell: the menus will not open');
 }
 
 const shellAfter = `
@@ -948,14 +1104,43 @@ const shellAfter = `
   </div>
 </div>
 
-${p4hrScripts}
+${tailMarkup}
 
 <script>
-// Fix hamburger position below banner
-var hb = document.getElementById('hamburger-toggle');
-if (hb) hb.style.top = '52px';
-var cb = document.getElementById('close-menu-toggle');
-if (cb) cb.style.top = '52px';
+// Page names for the main site's navigation script (see mirrorNavScript in
+// scripts/mirror-p4hr.js): here a page is its own file, /about.html, where the
+// main site uses /?page=about.html.
+function p4MirrorPage() {
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) return q;
+  var f = location.pathname.replace(/^[/]+/, '');
+  try { f = decodeURIComponent(f); } catch (e) { /* keep it encoded */ }
+  return f && f !== 'index.html' ? f : null;
+}
+function p4MirrorLinkPage(href) {
+  try {
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var f = decodeURIComponent(u.pathname.replace(/^[/]+/, ''));
+    return f && f !== 'index.html' ? f : null;
+  } catch (e) { return null; }
+}
+</script>
+${p4hrScripts}
+<script>
+// Keep the menu buttons below the banner, which wraps to two lines on
+// phones. The main site's stylesheet pins their position with !important,
+// so it is set the same way here.
+function placeMenuButtons() {
+  var banner = document.getElementById('mirror-banner');
+  var top = (banner ? banner.offsetHeight : 44) + 8;
+  ['hamburger-toggle', 'close-menu-toggle'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.style.setProperty('top', top + 'px', 'important');
+  });
+}
+placeMenuButtons();
+window.addEventListener('resize', placeMenuButtons);
 
 // Fix TOC button and sidebar position below banner
 var tocBtn = document.getElementById('toc-toggle');
@@ -996,8 +1181,9 @@ document.addEventListener('click', function(e) {
   }
 });
 
-// Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
+// The main site's page loader is not carried (static mirror: each page is a
+// file). Any loadPage() call left in page content navigates instead.
+window.loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); };
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');
@@ -1046,52 +1232,11 @@ document.addEventListener('DOMContentLoaded', function() {
 </body>
 </html>`;
 
-// Extract homepage content from the shell
-// The shell structure: <div id="main-content">[homepage content]</div>[scripts]</body>
-const bodyCloseIdx = shell.lastIndexOf('</body>');
-const betweenMcAndBody = shell.substring(mcEnd, bodyCloseIdx);
-
-// Find where homepage content ends and page-level scripts begin
-let contentEndOffset = betweenMcAndBody.length;
-const scriptRe = /\n<script>/g;
-let scriptMatch;
-while ((scriptMatch = scriptRe.exec(betweenMcAndBody)) !== null) {
-  const context = betweenMcAndBody.substring(Math.max(0, scriptMatch.index - 200), scriptMatch.index);
-  if (context.match(/<\/div>/g)?.length >= 2) {
-    const lastDiv = betweenMcAndBody.lastIndexOf('</div>', scriptMatch.index);
-    if (lastDiv > 0) { contentEndOffset = lastDiv + '</div>'.length; break; }
-  }
-}
-let homepageContent = rewriteLinks(betweenMcAndBody.substring(0, contentEndOffset));
-
-// Fix network stats pulled from main site
-homepageContent = homepageContent.replace(
-  /<strong[^>]*>4<\/strong> Interconnected Sites/,
-  '<strong style="color:#4a90d9;">5</strong> Interconnected Sites'
-);
-homepageContent = homepageContent.replace(
-  /<strong[^>]*>600\+<\/strong> Active Pilots/,
-  '<strong style="color:#4a90d9;">600+</strong> Active Members'
-);
-homepageContent = homepageContent.replace(
-  /Information Access/,
-  'Real-Time Intelligence'
-);
-homepageContent = homepageContent.replace(
-  /Fresh content every 6 hours[^<]*/,
-  'Real-time legal case tracking | Active airline monitoring | Exposed HIMS program data | Community-driven intelligence'
-);
-
-// Inject Aeromedical Compass into the main-site network grid
-homepageContent = homepageContent.replace(
-  /<a[^>]*href="https:\/\/pilotsforhimsreform\.org"[^>]*>\s*<[^>]*>★ Reform Advocacy/,
-  `<a href="https://aeromedicalcompass.org" style="display:block;background:#162332;padding:18px;border-radius:8px;text-decoration:none;color:#fff;border:1px solid #2a3f55;">
-        <strong style="display:block;margin-bottom:6px;">Aeromedical Compass</strong>
-        <small style="color:#8899aa;">Independent AME directory and aeromedical guidance for pilots and controllers</small>
-      </a>
-      <a href="https://pilotsforhimsreform.org" style="display:block;background:#162332;padding:18px;border-radius:8px;text-decoration:none;color:#fff;border:1px solid #4a90d9;">
-        <strong style="display:block;margin-bottom:6px;color:#7cb9ff;">★ Reform Advocacy`
-);
+// Homepage content: everything inside main-content, which ends at mcClose.
+// (The earlier cut-off guessed the end from where scripts began, and took the
+// shell's scripts into the homepage a second time. The edits that followed it
+// rewrote the old homepage's network grid, which the redesign removed.)
+const homepageContent = rewriteLinks(shell.substring(mcEnd, mcClose));
 
 console.log(`   ✓ Template ready`);
 console.log(`     Shell before: ${shellBefore.length} bytes`);
@@ -1115,6 +1260,13 @@ function buildPage(pageName, content, meta, modified) {
   if (modified) webPage.dateModified = modified;
   webPage.isPartOf = { '@type': 'WebSite', name: 'FAA HIMS Program Information', url: MIRROR_URL, alternateName: 'HIMS Program Info' };
 
+  // The main site's script puts an article's publication date under its
+  // title, from page-meta.json. Only this page's date is needed, so it is
+  // written into the page rather than fetched.
+  const pageDates = {};
+  const pm = pageMeta[pageName];
+  if (pm && /^\d{4}-\d{2}-\d{2}$/.test(pm.datePublished || '')) pageDates[pageName] = { datePublished: pm.datePublished };
+
   // SEO meta block
   // FAQPage schema for FAQ page — rich results eligibility
   let faqSchema = '';
@@ -1125,7 +1277,7 @@ function buildPage(pageName, content, meta, modified) {
     const questions = []; const answers = [];
     let qm, am;
     while ((qm = qRe.exec(content)) !== null) questions.push(qm[1].trim());
-    while ((am = aRe.exec(content)) !== null) answers.push(am[1].replace(/<[^>]*>/g, '').trim().substring(0, 300));
+    while ((am = aRe.exec(content)) !== null) answers.push(removeAll(am[1], /<[^>]*>/g).trim().substring(0, 300));
     for (let fi = 0; fi < Math.min(questions.length, answers.length); fi++) {
       faqPairs.push({"@type":"Question","name":questions[fi],"acceptedAnswer":{"@type":"Answer","text":answers[fi]}});
     }
@@ -1163,7 +1315,8 @@ function buildPage(pageName, content, meta, modified) {
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"${MIRROR_URL}","logo":"${MIRROR_URL}/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"${SOURCE_URL}"}}
-    </script>${faqSchema}`;
+    </script>${faqSchema}
+    <script>var PAGE_META = ${ldJson(pageDates)}; var METetaReady = Promise.resolve(PAGE_META);</script>`;
   
   // Mirror identification banner
   const banner = `<div id="mirror-banner" style="background:linear-gradient(135deg,#1a3a5c,#2563eb);color:#fff;text-align:center;padding:8px 16px;font-size:0.82rem;font-family:'Arimo',sans-serif;position:sticky;top:0;z-index:10000;box-shadow:0 2px 4px rgba(0,0,0,0.2);">
@@ -1175,6 +1328,12 @@ function buildPage(pageName, content, meta, modified) {
   
   // Start with the shell (head + nav)
   let head = shellBefore;
+
+  // The main site's stylesheet styles some pages by the name its script puts
+  // on main-content (data-p4hr-page). Write the name into the page as well,
+  // so those rules apply before any script runs.
+  const pageKey = pageName === 'index.html' ? 'home' : pageName;
+  head = head.replace(MC_OPEN_RE, (tag) => tag.replace(/\s*>$/, ` data-p4hr-page="${esc(pageKey)}">`));
 
   // Strip original meta tags that we're replacing
   head = head.replace(/<title>[^<]*<\/title>/g, '');
@@ -1256,6 +1415,39 @@ let okCount = 0, failCount = 0, keptCount = 0, skippedCount = 0;
 const generated = ['index.html'];
 const sortedPages = [...allPages].sort();
 
+// The main site links new articles from its news and library pages before
+// they reach its sitemap or page-meta.json (two of them on 2026-12-17). A page
+// linked from a listed page is mirrored too, one level deep, so the mirror
+// does not trail the main site until its lists catch up. Such a page that
+// cannot be fetched is skipped without counting as a failure: a broken link
+// on the main site must not hold up the orphan sweep (step 7b) for good.
+const DISCOVERED = new Set();
+const MAX_DISCOVERED = 60;
+const listedCount = sortedPages.length;
+function linkedPageNames(html, fromPage) {
+  const names = [];
+  for (const m of html.matchAll(/\shref\s*=\s*(["'])([^"'<>]*)\1/gi)) {
+    let u;
+    try { u = new URL(m[2].replace(/&amp;/g, '&'), `${SOURCE_URL}/${fromPage}`); } catch (e) { continue; }
+    if (u.origin !== SOURCE_URL) continue;
+    let name = u.searchParams.get('page');
+    if (!name) {
+      try { name = decodeURIComponent(u.pathname.replace(/^\/+/, '')); } catch (e) { continue; }
+    }
+    if (/\.html$/i.test(name)) names.push(name);
+  }
+  return names;
+}
+function discoverFrom(html, fromPage) {
+  for (const name of linkedPageNames(html, fromPage)) {
+    if (DISCOVERED.size >= MAX_DISCOVERED) return;
+    if (allPages.has(name) || SOURCE_ONLY.has(name) || name === 'index.html' || !isSafePageName(name)) continue;
+    allPages.add(name);
+    DISCOVERED.add(name);
+    sortedPages.push(name);
+  }
+}
+
 for (let i = 0; i < sortedPages.length; i++) {
   const pageName = sortedPages[i];
   if (pageName === 'index.html') continue;
@@ -1271,7 +1463,18 @@ for (let i = 0; i < sortedPages.length; i++) {
   let failure = '';
   if (!content || content.length < 50) failure = 'empty';
   else if (content.includes('404: Page not found') && content.length < 500) failure = '404';
-  else if (content.includes(MC_TAG)) failure = 'site shell returned instead of the page';
+  else if (MC_OPEN_RE.test(content)) failure = 'site shell returned instead of the page';
+  if (failure && DISCOVERED.has(pageName)) {
+    if (fs.existsSync(pageName)) {
+      generated.push(pageName);
+      pageHashes[pageName] = (smState[pageName] && smState[pageName].h) || '';
+      keptCount++;
+      console.log(`· ${failure}, found only through a link (kept last good copy)`);
+    } else {
+      console.log(`· ${failure}, found only through a link (skipped)`);
+    }
+    sleep(FETCH_DELAY); continue;
+  }
   if (failure) {
     failCount++;
     if (fs.existsSync(pageName)) {
@@ -1287,10 +1490,12 @@ for (let i = 0; i < sortedPages.length; i++) {
 
   // A standalone page picked up from the sitemap that contains a form only
   // works on the main site, where the form posts. Leave it there.
-  if (FROM_SITEMAP.has(pageName) && /<form\b/i.test(content)) {
+  if ((FROM_SITEMAP.has(pageName) || DISCOVERED.has(pageName)) && /<form\b/i.test(content)) {
     console.log('· contains a form, left on the main site');
     skippedCount++; sleep(FETCH_DELAY); continue;
   }
+
+  if (i < listedCount) discoverFrom(content, pageName);
 
   const pageContent = cleanPageContent(content, pageName);
 
@@ -1311,7 +1516,12 @@ for (let i = 0; i < sortedPages.length; i++) {
   console.log(`✓ (${(html.length / 1024).toFixed(0)}K)`);
   sleep(FETCH_DELAY);
 }
-console.log(`\n   Result: ${okCount} generated, ${failCount} failed (${keptCount} kept from the last build), ${skippedCount} left on the main site\n`);
+console.log(`\n   Result: ${okCount} generated, ${failCount} failed (${keptCount} kept from the last build), ${skippedCount} left on the main site`);
+if (DISCOVERED.size) {
+  console.log(`   ${DISCOVERED.size} page(s) found only through links from listed pages${DISCOVERED.size >= MAX_DISCOVERED ? ' (limit reached)' : ''}:`);
+  [...DISCOVERED].sort().forEach(p => console.log(`     + ${p}`));
+}
+console.log('');
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 7b: Orphan sweep — delete root .html files this build did not generate

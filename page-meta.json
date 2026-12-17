@@ -21,7 +21,7 @@
   },
   "about.html": {
     "title": "About Us: FAA HIMS Program Reform | Pilots for HIMS Reform",
-    "description": "Pilots for HIMS Reform is a grassroots coalition of airmen, legal experts, and healthcare professionals demanding transparency and accountability in FAA",
+    "description": "Meet Pilots for HIMS Reform, an independent coalition of pilots, medical professionals, legal experts and families advocating for fair FAA medical certification.",
     "datePublished": "2026-02-01"
   },
   "aeropath-revival.html": {
@@ -32,7 +32,10 @@
   "aeropath.html": {
     "title": "AEROPath: HIMS Alternative for Pilots | P4HR",
     "description": "AEROPath is a science-based alternative to the traditional HIMS program. Designed for all pilots under FAA psychiatric oversight — alcohol, SSRI.",
-    "datePublished": "2026-03-23"
+    "datePublished": "2026-03-23",
+    "image": "https://pilotsforhimsreform.org/images/og-aeropath.png",
+    "imageAlt": "AEROPath: HIMS Alternative for Pilots",
+    "dateModified": "2026-12-15"
   },
   "alpa-contract.html": {
     "title": "ALPA HIMS Contract: FAA Funding | Pilots for HIMS Reform",
@@ -127,7 +130,10 @@
   "emergency-toolkit.html": {
     "title": "HIMS Emergency Toolkit: Pilot Rights | P4HR",
     "description": "Being told to sign, comply, or waive rights immediately? This FAA HIMS emergency toolkit covers your rights, coercion tactics to watch for, and what to do.",
-    "datePublished": "2026-02-01"
+    "datePublished": "2026-02-01",
+    "image": "https://pilotsforhimsreform.org/images/og-emergency-toolkit.png",
+    "imageAlt": "HIMS Emergency Toolkit: Pilot Rights",
+    "dateModified": "2026-12-15"
   },
   "entering-hims.html": {
     "title": "Entering the HIMS Program: Pilot Guide | P4HR",
@@ -210,9 +216,12 @@
     "datePublished": "2026-01-22"
   },
   "foia-docs.html": {
-    "title": "HIMS FOIA Documents: FAA Records | Pilots for HIMS Reform",
-    "description": "P4HR is using FOIA to force disclosure of the FAA HIMS Program’s hidden criteria, outcome data, and oversight records. Released documents are posted here.",
-    "datePublished": "2026-01-22"
+    "title": "FOIA & Government Transparency Center | Pilots for HIMS Reform",
+    "description": "Explore original FAA records, FOIA releases, request histories and independent investigative reporting on aviation medical policy and HIMS.",
+    "datePublished": "2026-01-22",
+    "image": "https://pilotsforhimsreform.org/images/og-foia-transparency.png",
+    "imageAlt": "HIMS FOIA Documents: FAA Records",
+    "dateModified": "2026-12-15"
   },
   "hims-1-million-funding-questions.html": {
     "title": "HIMS $1M Funding: Pilots Deserve Clarity | P4HR",
@@ -417,7 +426,10 @@
   "policy-reform.html": {
     "title": "HIMS Policy Reform: Legislative Action | P4HR",
     "description": "Working with lawmakers and aviation leaders to build a science-based FAA medical certification system that replaces the outdated HIMS oversight model.",
-    "datePublished": "2026-02-26"
+    "datePublished": "2026-02-26",
+    "image": "https://pilotsforhimsreform.org/images/og-p4hr-act.png",
+    "imageAlt": "HIMS Policy Reform: Legislative Action",
+    "dateModified": "2026-12-15"
   },
   "privacy.html": {
     "title": "Privacy Policy | HIMS Reform Site | Pilots for HIMS Reform",
@@ -472,7 +484,10 @@
   "stories.html": {
     "title": "Pilot Stories: Real HIMS Experiences | P4HR",
     "description": "First-hand accounts from pilots impacted by the FAA HIMS program. Stories of coercion, financial ruin, career loss, and the fight for fair treatment.",
-    "datePublished": "2026-02-01"
+    "datePublished": "2026-02-01",
+    "image": "https://pilotsforhimsreform.org/images/og-stories.png",
+    "imageAlt": "Pilot Stories: Real HIMS Experiences",
+    "dateModified": "2026-12-15"
   },
   "submit-faa-complaint-dot-oig.html": {
     "title": "File FAA HIMS Complaint: DOT OIG | Pilots for HIMS Reform",
@@ -502,7 +517,10 @@
   "testimonials.html": {
     "title": "HIMS Program Testimonials from Pilots | P4HR",
     "description": "Direct testimonials from pilots who lived through the FAA HIMS program. Their words expose patterns of coercion, oversight failures, and systemic harm.",
-    "datePublished": "2026-03-02"
+    "datePublished": "2026-03-02",
+    "image": "https://pilotsforhimsreform.org/images/og-stories.png",
+    "imageAlt": "HIMS Program Testimonials from Pilots",
+    "dateModified": "2026-12-15"
   },
   "the-silence-ends-here.html": {
     "title": "HIMS Pilot Cases: Support Them Now | Pilots for HIMS Reform",
@@ -515,9 +533,12 @@
     "datePublished": "2026-01-22"
   },
   "toolkit.html": {
-    "title": "HIMS Survival Toolkit for Pilots | Pilots for HIMS Reform",
-    "description": "Tools and templates for pilots facing FAA psychiatric oversight. Protect yourself in the HIMS program, SSRI monitoring, or any FAA mental health review.",
-    "datePublished": "2026-02-01"
+    "title": "FAA Oversight Survival Toolkit | Pilots for HIMS Reform",
+    "description": "Practical guidance for FAA medical records, HIMS monitoring, appeals, due process, Huddle, HIPAA and FOIA requests.",
+    "datePublished": "2026-02-01",
+    "image": "https://pilotsforhimsreform.org/images/og-toolkit.png",
+    "imageAlt": "FAA Oversight Survival Toolkit",
+    "dateModified": "2026-12-15"
   },
   "truth-and-transparency-in-reform.html": {
     "title": "HIMS Truth vs Disrespect: Our Response | P4HR",
@@ -662,7 +683,10 @@
   "p4hr-act-2026-new-safeguards.html": {
     "title": "P4HR Act of 2026: New Safeguards | Pilots for HIMS Reform",
     "description": "Four new safeguards added to the P4HR Act of 2026 address clinical independence, regulatory influence, and transparency in aeromedical oversight.",
-    "datePublished": "2026-04-16"
+    "datePublished": "2026-04-16",
+    "image": "https://pilotsforhimsreform.org/images/og-p4hr-act.png",
+    "imageAlt": "P4HR Act of 2026: New Safeguards",
+    "dateModified": "2026-12-15"
   },
   "psychiatry-predictive-validity-aviation.html": {
     "title": "Predictive Psychiatry in Aviation | Pilots for HIMS Reform",
@@ -840,13 +864,15 @@
     "title": "FAA HIMS Contract FOIA Release Raises Data Transparency Questions | P4HR",
     "description": "A new FAA FOIA release shows the agency funded and retained broad rights over the HIMS tracking database even as National Academies reviewers later reported they could not obtain the data needed to independently evaluate HIMS.",
     "canonical": "https://pilotsforhimsreform.org/?page=foia-hims-contract-data-access-congressional-review.html",
-    "image": "https://pilotsforhimsreform.org/images/P4HR%20Round%20Logo%20-%20OG.png"
+    "image": "https://pilotsforhimsreform.org/images/og-default.png",
+    "imageAlt": "Pilots for HIMS Reform — independent aviation advocacy"
   },
   "hims-pilots-needed-tallon-united-case.html": {
     "title": "Attorney Seeks HIMS Pilots for Tallon v. United Airlines | P4HR",
     "description": "Attorney Michael C. Lueder is seeking current and former pilots with firsthand HIMS experience—especially United pilots and pilots evaluated by Dr. Stafford Henry or Dr. Robert Noven—to help develop the factual record in Tallon v. United Airlines.",
     "canonical": "https://pilotsforhimsreform.org/?page=hims-pilots-needed-tallon-united-case.html",
-    "image": "https://pilotsforhimsreform.org/images/P4HR Round Logo - OG.png"
+    "image": "https://pilotsforhimsreform.org/images/og-default.png",
+    "imageAlt": "Pilots for HIMS Reform — independent aviation advocacy"
   },
   "oig-hims-audit-written-testimony-update.html": {
     "title": "OIG HIMS Audit: How to Submit Written Testimony | P4HR",
@@ -1025,7 +1051,7 @@
   "when-the-diagnosis-becomes-the-default.html": {
     "title": "When the Diagnosis Becomes the Default | P4HR",
     "description": "What the disputed Rosenhan experiment can teach us about how the FAA weighs disputed diagnoses, new evidence, and continued HIMS monitoring.",
-    "canonical": "https://pilotsforhimsreform.org/when-the-diagnosis-becomes-the-default.html",
+    "canonical": "https://pilotsforhimsreform.org/?page=when-the-diagnosis-becomes-the-default.html",
     "image": "https://pilotsforhimsreform.org/images/p4hr-when-the-diagnosis-becomes-the-default-hero.webp"
   },
   "government-must-answer-faa-accountability-2026.html": {
@@ -1038,6 +1064,111 @@
   "podcast.html": {
     "title": "P4HR Podcast — Coming Soon | Pilots for HIMS Reform",
     "description": "The P4HR Podcast is coming soon. Join upcoming conversations on pilot experiences, medical evidence, FAA aeromedical certification, and HIMS reform.",
-    "datePublished": "2026-12-01"
+    "datePublished": "2026-12-01",
+    "image": "https://pilotsforhimsreform.org/images/og-podcast.png",
+    "imageAlt": "P4HR Podcast — Coming Soon",
+    "dateModified": "2026-12-15"
+  },
+  "faa-blue-ribbon-medical-file.html": {
+    "title": "FAA Medical Records & Blue Ribbon File | P4HR Toolkit",
+    "description": "Request a certified Blue Ribbon File, Applicant Notes and Huddle digital delivery.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-blue-ribbon-file.png",
+    "imageAlt": "FAA Medical Records & Blue Ribbon File",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-provider-records.html": {
+    "title": "Medical Provider Records & HIPAA | P4HR Toolkit",
+    "description": "Request provider records, understand access rights and address a refusal.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-provider-records.png",
+    "imageAlt": "Medical Provider Records & HIPAA",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-government-foia.html": {
+    "title": "Government Records & FOIA Requests | P4HR Toolkit",
+    "description": "File a focused FOIA request for agency records, contracts and statistics.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-government-foia.png",
+    "imageAlt": "Government Records & FOIA Requests",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-entering-hims.html": {
+    "title": "Entering & Navigating HIMS | P4HR Toolkit",
+    "description": "Understand the referral, your options and what to ask before signing.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-entering-hims.png",
+    "imageAlt": "Entering & Navigating HIMS",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-medical-preparation.html": {
+    "title": "Medical Exam & Evaluation Preparation | P4HR Toolkit",
+    "description": "Prepare records, questions and required evaluations for your appointment.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-medical-preparation.png",
+    "imageAlt": "Medical Exam & Evaluation Preparation",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-compliance-tracking.html": {
+    "title": "Documentation & Compliance Tracking | P4HR Toolkit",
+    "description": "Track tests, deadlines, authorizations and communications.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-compliance-tracking.png",
+    "imageAlt": "Documentation & Compliance Tracking",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-monitoring-step-down.html": {
+    "title": "Reducing or Ending FAA Monitoring | P4HR Toolkit",
+    "description": "Review applicable criteria and request an individualized decision.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-monitoring-step-down.png",
+    "imageAlt": "Reducing or Ending FAA Monitoring",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-appeals.html": {
+    "title": "Appealing FAA Medical Decisions | P4HR Toolkit",
+    "description": "Identify the action and preserve the applicable appeal deadline.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-appeals.png",
+    "imageAlt": "Appealing FAA Medical Decisions",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-retaliation-accountability.html": {
+    "title": "Retaliation, Complaints & Accountability | P4HR Toolkit",
+    "description": "Document the facts and identify the correct complaint or oversight process.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-retaliation-accountability.png",
+    "imageAlt": "Retaliation, Complaints & Accountability",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-veteran-records.html": {
+    "title": "Veteran Pilots & VA Records | P4HR Toolkit",
+    "description": "Obtain and review VA records and request correction of factual errors.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-veteran-records.png",
+    "imageAlt": "Veteran Pilots & VA Records",
+    "dateModified": "2026-12-15"
+  },
+  "toolkit-legal-references.html": {
+    "title": "Legal Precedents & Reference Materials | P4HR Toolkit",
+    "description": "Find decisions, FAA memoranda and research to understand your case.",
+    "datePublished": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-legal-references.png",
+    "imageAlt": "Legal Precedents & Reference Materials",
+    "dateModified": "2026-12-15"
+  },
+  "media-credits.html": {
+    "title": "Media & Image Credits | Pilots for HIMS Reform",
+    "description": "Attribution and licensing information for third-party photographs and media used by Pilots for HIMS Reform.",
+    "datePublished": "2026-12-15"
+  },
+  "p4hr-act-2026.html": {
+    "title": "Pilots for HIMS Reform Act of 2026 | Full Bill Text | P4HR",
+    "description": "Full text of the Pilots for HIMS Reform Act of 2026: proposed federal reform of FAA aeromedical certification, HIMS oversight, and pilot due process rights.",
+    "canonical": "https://pilotsforhimsreform.org/p4hr-act-2026.html",
+    "datePublished": "2026-08-21",
+    "dateModified": "2026-12-15",
+    "image": "https://pilotsforhimsreform.org/images/og-p4hr-act.png",
+    "imageAlt": "The P4HR Act of 2026"
   }
 }

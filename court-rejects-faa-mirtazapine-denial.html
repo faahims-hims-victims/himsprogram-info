@@ -34,10 +34,21 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"https://himsprogram.info","logo":"https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"https://pilotsforhimsreform.org"}}
     </script>
+    <script>var PAGE_META = {"court-rejects-faa-mirtazapine-denial.html":{"datePublished":"2026-01-22"}}; var METetaReady = Promise.resolve(PAGE_META);</script>
+<script>
+(function(){try{var p=localStorage.getItem('p4hr-appearance');if(!['light','dark','auto'].includes(p))p='auto';var d=p==='dark'||(p==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.p4Appearance=p;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();
+</script>
+
 <!-- Open Graph Meta Tags for Social Sharing -->
 
 
 
+
+
+
+
+
+<meta property="og:locale" content="en_US"/>
 
 
 
@@ -551,6 +562,8 @@
 
 
 
+
+
 <style>
 nav.related-articles{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(128,128,128,.35)}
 nav.related-articles h2{font-size:1.15rem;margin:0 0 .6rem}
@@ -558,6 +571,10 @@ nav.related-articles ul{margin:0;padding-left:1.2rem}
 nav.related-articles li{margin:.35rem 0}
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://pilotsforhimsreform.org/p4hr-design.css?v=6">
 
 <style id="mirror-enhancements">
   /* FIX 1: Hamburger + close buttons — hidden on desktop, positioned on mobile */
@@ -732,6 +749,12 @@ nav.related-articles li{margin:.35rem 0}
   .faq-question:hover { background: #f0f4f8; }
   .faq-answer { display: none; padding: 16px 20px; background: #f9f9f9; border-top: 1px solid #eee; line-height: 1.6; }
 
+  /* The main site's sticky Subscribe and Donate buttons sit at the bottom
+     right, under the fixed panel; on wide screens move them left of it. */
+  @media (min-width: 1081px) {
+    .sticky-subscribe, .sticky-donate { right: 340px !important; }
+  }
+
   /* Mobile: hide panel entirely (nav sidebar takes priority) */
   @media (max-width: 768px) {
     #mirror-resource-network {
@@ -763,16 +786,17 @@ nav.related-articles li{margin:.35rem 0}
 <div class="container">
 <!-- Sidebar -->
 <aside>
-<a href="https://www.pilotsforhimsreform.org" onclick="">
+<a class="p4-brand" href="/" aria-label="Pilots for HIMS Reform home">
 <img alt="Pilots for HIMS Reform Logo" class="menu-logo" src="https://pilotsforhimsreform.org/images/P4HR Newest Logo - Medium.png"/>
-</a>
+<span class="p4-brand-name">Pilots for HIMS Reform</span><span class="p4-brand-tag">Independent aviation advocacy</span></a>
+<div class="p4-nav-label">Explore P4HR</div>
 <nav>
 <ul>
 <!-- Core Pages -->
 <li>
 <a href="#" onclick="toggleSection('core'); return false;">
 <strong>Core Pages</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="core">
 <a href="/about.html">About</a>
@@ -786,35 +810,52 @@ nav.related-articles li{margin:.35rem 0}
 <li>
 <a href="#" onclick="toggleSection('overview'); return false;">
 <strong>Program Overview</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="overview">
 <a href="/entering-hims.html">New Pilot Guide</a>
 <a href="/faa-hims-program.html">FAA HIMS Overview</a>
 <a href="/resources.html">Resources</a>
-<a href="/toolkit.html">Toolkit</a>
 <a href="/mental-health.html">Mental Health &amp; Your Medical</a>
+</ul>
+</li>
+<!-- FAA Oversight Survival Toolkit -->
+<li>
+<a href="#" onclick="toggleSection('toolkit-menu'); return false;" aria-controls="toolkit-menu"><strong>FAA Oversight Survival Toolkit</strong><span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+<ul class="dropdown-section" id="toolkit-menu" style="display:none;">
+<a href="/toolkit.html">Toolkit Home — Start Here</a>
+<a href="/faa-blue-ribbon-medical-file.html">FAA Medical Records &amp; Blue Ribbon File</a>
+<a href="/toolkit-provider-records.html">Medical Provider Records &amp; HIPAA</a>
+<a href="/toolkit-government-foia.html">Government Records &amp; FOIA Requests</a>
+<a href="/toolkit-entering-hims.html">Entering &amp; Navigating HIMS</a>
+<a href="/toolkit-medical-preparation.html">Medical Exam &amp; Evaluation Preparation</a>
+<a href="/toolkit-compliance-tracking.html">Documentation &amp; Compliance Tracking</a>
+<a href="/toolkit-monitoring-step-down.html">Reducing or Ending FAA Monitoring</a>
+<a href="/toolkit-appeals.html">Appealing FAA Medical Decisions</a>
+<a href="/toolkit-retaliation-accountability.html">Retaliation, Complaints &amp; Accountability</a>
+<a href="/toolkit-veteran-records.html">Veteran Pilots &amp; VA Records</a>
+<a href="/toolkit-legal-references.html">Legal Precedents &amp; Reference Materials</a>
 </ul>
 </li>
 <!-- Advocacy & Reform -->
 <li class="advocacy-menu">
 <a href="#" onclick="toggleSection('advocacy'); return false;">
 <strong>Advocacy &amp; Reform</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="advocacy">
 <a href="/legal.html">Legal and Regulatory Advocacy</a>
 <a href="/policy-reform.html">Policy Reform Efforts</a>
 <a href="/program-accountability.html">Program Accountability</a>
 <a href="/aeropath.html">AEROPath – Pilot-Centered Alternative</a>
-<a href="/p4hr-act-2025.html">📜 P4HR Act of 2025</a>
+<a href="/p4hr-act-2025.html">P4HR Act of 2025</a>
 </ul>
 </li>
 <!-- Support & Community -->
 <li>
 <a href="#" onclick="toggleSection('support'); return false;">
 <strong>Support &amp; Community</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="support">
 <a href="/support-our-members.html">Support Our Members</a>
@@ -833,7 +874,7 @@ nav.related-articles li{margin:.35rem 0}
 <li>
 <a href="#" onclick="toggleSection('tools'); return false;">
 <strong>Accountability Tools</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="tools">
 <a href="https://www.aeromedicalcompass.org" target="_blank" rel="noopener">Aeromedical Compass</a>
@@ -845,13 +886,13 @@ nav.related-articles li{margin:.35rem 0}
 <!-- P4HR Podcast -->
 <li>
 <a href="/podcast.html" aria-label="P4HR Podcast — Coming Soon">
-<strong>🎙️ Podcast <span style="font-size:.7em;font-weight:600;opacity:.75;">COMING SOON</span></strong>
+<strong>Podcast <span style="font-size:.7em;font-weight:600;opacity:.75;">COMING SOON</span></strong>
 </a>
 </li>
 <li>
 <a href="#" onclick="toggleSection('library'); return false;">
 <strong>Library</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="library" style="display: none;">
 <a href="/hims-articles-library.html">P4HR Articles</a>
@@ -865,31 +906,16 @@ nav.related-articles li{margin:.35rem 0}
 </li>
 </ul>
 </nav>
-<!-- Expand/Collapse Toggle Switch -->
-<div class="expand-collapse-wrapper" style="margin-top: 1rem; text-align: center;">
-<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
-<span style="font-size: 1.2rem;" title="Collapse All">➖</span>
-<label class="expand-switch" style="display: inline-flex; align-items: center; cursor: pointer;">
-<input id="expandCollapseToggle" onchange="toggleExpandCollapse(this)" type="checkbox"/>
-<span class="slider"></span>
-</label>
-<span style="font-size: 1.2rem;" title="Expand All">➕</span>
+<div class="p4-side-actions"><a href="https://pilotsforhimsreform.org/donate.html" target="_blank" rel="noopener">Donate</a><button type="button" class="ml-onclick-form" onclick="ml('show', 'kFNGQh', true)">Subscribe</button></div>
+<!-- Navigation and appearance preferences -->
+<div class="p4-sidebar-preferences">
+<button type="button" class="p4-expand-all" id="p4-expand-all" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5-5 5 5M7 14l5 5 5-5"/></svg><span id="p4-expand-label">Expand all menus</span></button>
+<fieldset class="p4-appearance"><legend>Appearance</legend><div class="p4-theme-options">
+<button type="button" data-p4-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Light</span></button>
+<button type="button" data-p4-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg><span>Dark</span></button>
+<button type="button" data-p4-theme="auto" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Auto</span></button>
+</div></fieldset>
 </div>
-</div>
-<!-- Light/Dark Toggle -->
-<div class="theme-toggle-wrapper">
-<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
-<span class="theme-icon" title="Light Mode">🌞</span>
-<label class="theme-switch">
-<input id="themeToggle" onclick="toggleThemeSwitch(this)" type="checkbox"/>
-<span class="slider"></span>
-</label>
-<span class="theme-icon" title="Dark Mode">🌙</span>
-</div>
-</div>
-<br/>
-<br/>
-<br/>
 <!-- Social Media Links -->
 <div style="padding-top: 2rem; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; width: 100%; box-sizing: border-box;">
 <a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61574852578652" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
@@ -938,7 +964,7 @@ nav.related-articles li{margin:.35rem 0}
 </div>
 </aside>
 <!-- Main Content -->
-<div id="main-content">
+<div id="main-content" role="main" aria-label="P4HR content" data-p4hr-page="court-rejects-faa-mirtazapine-denial.html">
 <article style="max-width:700px; margin:0 auto; font-family:sans-serif; line-height:1.6;">
   <h1 style="color:#333;">Appeals Court Slams FAA’s Psychiatric Certification Practices as “Arbitrary and Capricious”</h1>
   <p><strong>A major legal victory underscores the FAA’s continued failure to justify its medical certification policies—and highlights exactly why pilots and air traffic controllers must demand transparency and reform.</strong></p>
@@ -1064,57 +1090,207 @@ nav.related-articles li{margin:.35rem 0}
   </div>
 </div>
 
+<style>
+  .sticky-subscribe {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 32px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 32px 0 rgba(221,36,118,0.35), 0 2px 8px 0 rgba(0,0,0,0.10);
+  z-index: 999;
+  border: 2px solid #fff;
+  outline: none;
+  cursor: pointer;
+  letter-spacing: 0.7px;
+  animation: pulse 2.5s infinite;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s,
+    filter 0.2s,
+    border-color 0.3s;
+}
+
+.sticky-subscribe:hover, .sticky-subscribe:focus {
+  background: linear-gradient(90deg, #ff512f 10%, #ff6f61 90%);
+  box-shadow: 0 12px 36px 0 rgba(221,36,118,0.45), 0 4px 16px 0 rgba(0,0,0,0.15), 0 0 12px 2px #ffb199;
+  transform: translateY(-4px) scale(1.07);
+  filter: brightness(1.12);
+  border-color: #ffb199;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,81,47,0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(255,81,47,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,81,47,0); }
+}
+
+.sticky-subscribe .icon {
+  display: inline-block;
+  transition: transform 0.2s;
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+.sticky-subscribe:hover .icon {
+  transform: rotate(-10deg) scale(1.18);
+}
+.sticky-donate {
+  position: fixed;
+  bottom: 80px; /* Place above the subscribe button */
+  right: 20px;
+  background: linear-gradient(90deg, #003366 0%, #00509e 100%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 32px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 32px 0 rgba(0,51,102,0.35), 0 2px 8px 0 rgba(0,0,0,0.10);
+  z-index: 999;
+  border: 2px solid #fff;
+  outline: none;
+  cursor: pointer;
+  letter-spacing: 0.7px;
+  animation: pulse 2.5s infinite;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.2s,
+    filter 0.2s,
+    border-color 0.3s;
+}
+.sticky-donate:hover, .sticky-donate:focus {
+  background: linear-gradient(90deg, #00509e 10%, #003366 90%);
+  box-shadow: 0 12px 36px 0 rgba(0,51,102,0.45), 0 4px 16px 0 rgba(0,0,0,0.15), 0 0 12px 2px #b3c6e6;
+  transform: translateY(-4px) scale(1.07);
+  filter: brightness(1.12);
+  border-color: #b3c6e6;
+}
+.sticky-donate .icon {
+  display: inline-block;
+  transition: transform 0.2s;
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+.sticky-donate:hover .icon {
+  transform: rotate(-10deg) scale(1.18);
+}
+</style>
+
+
+
+
+
+
+<div class="ml-embedded" data-form="kFNGQh" style="display:none;"></div>
+<button class="sticky-subscribe ml-onclick-form" type="button" onclick="ml('show', 'kFNGQh', true)">
+  Subscribe
+</button><button class="sticky-donate" type="button" onclick="window.open('https://pilotsforhimsreform.org/donate.html', '_blank')">
+  Donate
+</button>
+<style>
+.hamburger-btn, .close-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 2100;
+  background: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0;
+}
+
+.hamburger-btn:hover, .close-btn:hover {
+  background: #00509e;
+}
+
+.hamburger-btn svg {
+  display: block;
+}
+</style>
+
 <script>
-function toggleSection(id) {
-    const allSections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    allSections.forEach(sectionId => {
-      const section = document.getElementById(sectionId);
-      const arrow = document.querySelector(`a[onclick*='${sectionId}'] span.dropdown-arrow`);
-      const parentLi = document.querySelector(`a[onclick*='${sectionId}']`).parentElement;
-
-      if (sectionId === id) {
-        const isOpen = section.style.display === 'block';
-        parentLi.classList.toggle('active-section', !isOpen);
-        section.style.display = isOpen ? 'none' : 'block';
-        if (arrow) arrow.classList.toggle('rotated', !isOpen);
-      } else {
-        section.style.display = 'none';
-        if (arrow) arrow.classList.remove('rotated');
-        parentLi.classList.remove('active-section');
-      }
+// Page names for the main site's navigation script (see mirrorNavScript in
+// scripts/mirror-p4hr.js): here a page is its own file, /about.html, where the
+// main site uses /?page=about.html.
+function p4MirrorPage() {
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) return q;
+  var f = location.pathname.replace(/^[/]+/, '');
+  try { f = decodeURIComponent(f); } catch (e) { /* keep it encoded */ }
+  return f && f !== 'index.html' ? f : null;
+}
+function p4MirrorLinkPage(href) {
+  try {
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var f = decodeURIComponent(u.pathname.replace(/^[/]+/, ''));
+    return f && f !== 'index.html' ? f : null;
+  } catch (e) { return null; }
+}
+</script>
+<script>
+  function p4MenuGroups(){return Array.from(document.querySelectorAll('.container > aside .dropdown-section'));}
+  function p4SetMenuGroup(group,open){
+    if(!group)return;
+    const parent=group.parentElement, control=parent.querySelector(':scope > a');
+    group.style.display=open?'block':'none';
+    parent.classList.toggle('active-section',open);
+    control?.querySelector('.dropdown-arrow')?.classList.toggle('rotated',open);
+    control?.setAttribute('aria-expanded',String(open));
+  }
+  function p4UpdateExpandButton(){
+    const groups=p4MenuGroups(), all=groups.length>0&&groups.every(g=>g.style.display==='block');
+    document.getElementById('p4-expand-all')?.setAttribute('aria-pressed',String(all));
+    const label=document.getElementById('p4-expand-label');
+    if(label)label.textContent=all?'Collapse all menus':'Expand all menus';
+  }
+  function toggleSection(id){
+    const group=document.getElementById(id);
+    p4SetMenuGroup(group,group?.style.display!=='block');
+    p4UpdateExpandButton();
+  }
+  function toggleExpandCollapse(checkbox){
+    p4MenuGroups().forEach(g=>p4SetMenuGroup(g,Boolean(checkbox.checked)));
+    p4UpdateExpandButton();
+  }
+  function p4ApplyAppearance(preference,save){
+    if(!['light','dark','auto'].includes(preference))preference='auto';
+    const dark=preference==='dark'||(preference==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    document.documentElement.dataset.p4Appearance=preference;
+    document.documentElement.style.colorScheme=dark?'dark':'light';
+    document.querySelectorAll('[data-p4-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p4Theme===preference)));
+    if(save)try{localStorage.setItem('p4hr-appearance',preference);}catch(e){}
+  }
+  function toggleThemeSwitch(checkbox){p4ApplyAppearance(checkbox.checked?'dark':'light',true);}
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('p4-expand-all')?.addEventListener('click',()=>{
+      const all=p4MenuGroups().every(g=>g.style.display==='block');
+      toggleExpandCollapse({checked:!all});
     });
-  }
-
-  function toggleExpandCollapse(checkbox) {
-    const sections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    sections.forEach(id => {
-      const section = document.getElementById(id);
-      const arrow = document.querySelector(`a[onclick*='${id}'] span.dropdown-arrow`);
-      const li = document.querySelector(`a[onclick*='${id}']`).parentElement;
-      if (checkbox.checked) {
-        section.style.display = 'block';
-        arrow?.classList.add('rotated');
-        li?.classList.add('active-section');
-      } else {
-        section.style.display = 'none';
-        arrow?.classList.remove('rotated');
-        li?.classList.remove('active-section');
-      }
-    });
-  }
-
-  function toggleThemeSwitch(checkbox) {
-    const html = document.documentElement;
-    const theme = checkbox.checked ? "dark" : "light";
-    html.setAttribute("data-theme", theme);
-
-    const mainContent = document.querySelector('main');
-    if (mainContent) {
-      mainContent.style.background = getComputedStyle(html).getPropertyValue('--bg-color');
-      mainContent.style.color = getComputedStyle(html).getPropertyValue('--text-color');
-    }
-  }
-
+    document.querySelectorAll('[data-p4-theme]').forEach(b=>b.addEventListener('click',()=>p4ApplyAppearance(b.dataset.p4Theme,true)));
+    p4ApplyAppearance(document.documentElement.dataset.p4Appearance||'auto',false);
+    const media=window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange=()=>{if(document.documentElement.dataset.p4Appearance==='auto')p4ApplyAppearance('auto',false);};
+    if(media.addEventListener)media.addEventListener('change',onSystemChange);else if(media.addListener)media.addListener(onSystemChange);
+    p4UpdateExpandButton();
+  });
+  
   document.addEventListener("DOMContentLoaded", function () {
     const hamburgerToggle = document.getElementById("hamburger-toggle");
     const closeMenuToggle = document.getElementById("close-menu-toggle");
@@ -1139,7 +1315,7 @@ function toggleSection(id) {
       hamburgerToggle.addEventListener("click", openMenu);
       closeMenuToggle.addEventListener("click", closeMenu);
 
-      const navLinks = document.querySelectorAll("aside nav ul li ul a");
+      const navLinks = document.querySelectorAll("aside nav a[href^='/?page=']");
       navLinks.forEach(link => {
         link.addEventListener("click", () => {
           if (window.innerWidth <= 768) closeMenu();
@@ -1176,13 +1352,187 @@ function bindTocToggle() {
   });
 }
 </script>
+<script>
+(function(){
+  function filterLibrary(main){
+    const lib=main.querySelector('.hh-articles-lib,.p4hr-wp-lib');
+    if(!lib||lib.querySelector('.p4-library-filter'))return;
+    const items=[...lib.querySelectorAll('.hh-articles-item,.p4hr-wp-item')];
+    if(!items.length)return;
+    const groups=[...lib.querySelectorAll('.hh-articles-year,.p4hr-wp-year,.p4hr-wp-section')];
+    const originals=new Map(groups.map(g=>[g,g.open]));
+    const filter=document.createElement('div');
+    filter.className='p4-library-filter';
+    filter.innerHTML='<label for="p4-library-query">Find in this collection</label><input type="search" id="p4-library-query" placeholder="Search title, topic or date"><output aria-live="polite"></output>';
+    const input=filter.querySelector('input'),out=filter.querySelector('output');
+    out.textContent=items.length+' resources';
+    const intro=lib.querySelector('.hh-articles-hero,.p4hr-wp-hero');
+    if(intro)intro.after(filter);else lib.prepend(filter);
+    input.addEventListener('input',()=>{
+      const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let count=0;
+      items.forEach(item=>{const text=item.textContent.toLowerCase();item.hidden=!terms.every(t=>text.includes(t));if(!item.hidden)count++;});
+      groups.forEach(g=>{g.hidden=terms.length>0&&![...g.querySelectorAll('.hh-articles-item,.p4hr-wp-item')].some(i=>!i.hidden);if(g.tagName==='DETAILS')g.open=terms.length>0?!g.hidden:originals.get(g);});
+      out.textContent=count+' of '+items.length+' resources';
+    });
+  }
+  function p4ClassifyPage(page,main){
+    if(!page||page==='index.html')return 'home';
+    if(/^(toolkit(?:-|\.)|faa-blue-ribbon-medical-file|hipaa-records-request|emergency-toolkit|documentation-guide|congressional-inquiry-guide)/.test(page))return 'guide';
+    if(page==='foia-docs.html')return 'transparency';
+    if(/^(hims-articles-library|white-papers-library|contracts|training-slides|ntsb-cases|seminar-archives|news)\.html$/.test(page))return 'library';
+    if(/^(about|our-team|mission-vision|support|support-anonymously|support-our-members|contact|media-credits|podcast|testimonials|stories|letters)\.html$/.test(page))return 'organization';
+    if(/^(legal|policy-reform|program-accountability|faa-hims-program|aeropath|entering-hims|mental-health|resources|faq)\.html$/.test(page))return 'advocacy';
+    if(/^(p4hr-act-|donate\.|subscribe\.|share-your-experience\.|submit-concern\.|hims-voices-project\.|browse-providers\.|compass\.|survey\.|terms\.|privacy\.|do-not-fly\.)/.test(page))return 'special';
+    if(main.querySelector('form,iframe[src*="survey"],.bill-masthead'))return 'special';
+    return 'article';
+  }
+  function p4PrepareFooter(main,kind){
+    if(kind==='home'||kind==='special')return;
+    const footer=[...main.querySelectorAll('footer')].filter(f=>!f.closest('article')).pop();
+    const f=footer||document.createElement('footer');
+    if(f.classList.contains('p4-standard-footer'))return;
+    f.classList.add('p4-standard-footer');
+    if(!footer){
+      const copyright=document.createElement('p');copyright.textContent='© 2026 Pilots for HIMS Reform. All rights reserved.';
+      const notice=document.createElement('p');notice.textContent='Pilots for HIMS Reform is an independent advocacy organization, not affiliated with the FAA or the official HIMS Program. Information is educational and is not legal, medical or professional advice.';
+      f.append(copyright,notice);main.append(f);
+    }
+    const links=[['https://pilotsforhimsreform.org/?page=terms.html','Terms of Use'],['https://pilotsforhimsreform.org/?page=privacy.html','Privacy Policy'],['https://pilotsforhimsreform.org/?page=media-credits.html','Media Credits']];
+    const row=document.createElement('div');row.className='p4-footer-links';
+    for(const [href,label] of links){
+      if([...f.querySelectorAll('a')].some(a=>a.textContent.trim()===label||a.getAttribute('href')===href))continue;
+      const a=document.createElement('a');a.href=href;a.textContent=label;row.append(a);
+    }
+    if(row.children.length)f.append(row);
+  }
+  function p4PrepareArticle(main,page){
+    if(main.querySelector('.p4-article-meta'))return;
+    const h=main.querySelector('section.content h1,article h1');if(!h)return;
+    const article=h.closest('article,section.content')||main;
+    const text=article.innerText.slice(0,1200);
+    // Keep original bylines and dates; supplement only when metadata is available and an existing byline is absent.
+    if(/(?:By |Published:|Published on|Posted on)\s*[^\n]{3,}/i.test(text.slice(0,300)))return;
+    if(typeof METetaReady==='undefined')return;
+    METetaReady.then(()=>{
+      if(!h.isConnected||main.dataset.p4hrPage!==page||main.querySelector('.p4-article-meta'))return;
+      const meta=PAGE_META[page]||{};
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(meta.datePublished||''))return;
+      const bar=document.createElement('div');bar.className='p4-article-meta';
+      const date=document.createElement('span');date.textContent=new Date(meta.datePublished+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+      const read=document.createElement('span');read.textContent=Math.max(1,Math.ceil(article.innerText.trim().split(/\s+/).length/230))+' min read';
+      bar.append(date,read);h.after(bar);
+    });
+  }
+  // Remove legacy decorative emoji from UI labels without rewriting article text, quotes or status indicators.
+  function p4PolishIcons(root){
+    // Scope to labels; never strip icons from quoted testimony, code, or article prose.
+    const marker=/(?:[✈⚖☎☀☁☂★☆✉✍✏✒⚙⚒⚔⚓]|[\u{1F300}-\u{1F3FA}\u{1F400}-\u{1F6FF}\u{1F900}-\u{1FAFF}])(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?(?:\u200D(?:[\u{1F300}-\u{1FAFF}]|⚖|✈)(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?)*/gu;
+    const status=/^\s*(✅|✔️?|❌|✖️?|⚠️?|🛑|🚨)\s*/u;
+    const protectedStatus=/[🔴🟢🟡🔵🟠🟣]/u;
+    const paths={
+      check:'<path d="m5 12 4 4L19 6"/>',
+      cross:'<path d="m6 6 12 12M18 6 6 18"/>',
+      alert:'<path d="M10.3 4.5a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3l8-14ZM12 9v4m0 4h.01"/>',
+      stop:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>'
+    };
+    function makeIcon(type,label){
+      const icon=document.createElement('span');icon.className='p4-ui-icon p4-status-'+type;
+      icon.setAttribute('role','img');icon.setAttribute('aria-label',label);
+      icon.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[type]+'</svg>';
+      return icon;
+    }
+    // Legacy cards often put an emoji in its own div or span instead of in a heading.
+    // Remove only explicitly decorative icon elements or emoji-only elements with an icon class.
+    // Leave functional controls, legend colors, quotations, embedded widgets, and data alone.
+    const emojiOnly=/^(?:(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?(?:\u200D(?:\p{Extended_Pictographic})(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?)*\s*)+$/u;
+    root.querySelectorAll('div,span,i,p,b,strong').forEach(el=>{
+      if(!el.isConnected||el.children.length||el.closest('a,button,summary,label,input,select,textarea,blockquote,pre,code,figcaption,svg,script,style,table,[role="button"],[role="img"],[tabindex],[contenteditable],[data-p4-preserve-icons],.p4hr-search-modal,.p4-ui-icon'))return;
+      const txt=el.textContent.trim();
+      if(!txt||!emojiOnly.test(txt))return;
+      if(protectedStatus.test(txt)||status.test(txt))return;
+      const iconClass=typeof el.className==='string'&&/(?:^|[\s_-])(?:icon|emoji|glyph|pictogram)(?:$|[\s_-])/i.test(el.className);
+      const decorative=el.getAttribute('aria-hidden')==='true'||iconClass;
+      const cardHeading=el.nextElementSibling?.matches('h1,h2,h3,h4,h5,h6');
+      if(decorative||cardHeading)el.remove();
+    });
+    root.querySelectorAll('h1,h2,h3,h4,h5,h6,a,button,summary,li').forEach(el=>{
+      if(el.closest('blockquote,pre,code,figcaption,svg,[data-p4-preserve-icons],.p4hr-search-modal')||el.matches('li')&&el.querySelector('ul,ol'))return;
+      if(el.querySelector('.p4-ui-icon'))return;
+      if(el.matches('a,button')&&!el.textContent.replace(marker,'').trim())return;
+      const heading=/^H[1-6]$/.test(el.tagName);
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,first=true;
+      const nodes=[];while((node=walker.nextNode()))nodes.push(node);
+      for(const node of nodes){
+        if(node.parentElement?.closest('svg,blockquote,code,pre,figcaption,script,style,.p4-ui-icon')||!node.nodeValue.trim())continue;
+        const value=node.nodeValue;
+        if(heading){
+          node.nodeValue=value.replace(marker,m=>protectedStatus.test(m)?m:'').replace(/^\s*(?:⚠️?|✅|❌|✔️?)\s*/u,'').replace(/[ \t]{2,}/g,' ');
+        }else if(first){
+          const match=value.match(status);
+          if(match&&(value.slice(match[0].length).trim()||el.textContent.trim()!==value.trim())){
+            const symbol=match[1];const type=/[✅✔]/u.test(symbol)?'check':/[❌✖]/u.test(symbol)?'cross':/🛑/u.test(symbol)?'stop':'alert';
+            node.nodeValue=value.slice(match[0].length);
+            node.parentNode.insertBefore(makeIcon(type,type==='check'?'Check':type==='cross'?'No':type==='stop'?'Important':'Warning'),node);
+          }else{
+            const leading=value.match(/^\s*\S+/u);
+            if(leading){const token=leading[0];const cleaned=token.replace(marker,m=>protectedStatus.test(m)?m:'');if(!cleaned.trim()&&cleaned!==token)node.nodeValue=value.slice(token.length).replace(/^\s+/,'');}
+          }
+        }
+        first=false;
+      }
+    });
+  }
+  function p4DecoratePage(main,page){
+    const kind=p4ClassifyPage(page,main);main.dataset.p4Kind=kind;
+    if(kind!=='special')p4PolishIcons(main);
+    if(kind==='home'||kind==='special')return;
+    p4PrepareFooter(main,kind);
+    if(kind==='article')p4PrepareArticle(main,page);
+    if(kind==='article'||kind==='transparency')main.querySelectorAll('table').forEach(table=>{
+      if(table.closest('.p4-table-scroll'))return;
+      const parent=table.parentElement;if(!parent||parent.tagName==='TD')return;
+      const wrap=document.createElement('div');wrap.className='p4-table-scroll';table.before(wrap);wrap.append(table);
+    });
+  }
+  function syncNavigation() {
+    const page=p4MirrorPage();
+    const main=document.getElementById('main-content');
+    if(main){main.dataset.p4hrPage=page||'home';filterLibrary(main);p4DecoratePage(main,page);}
+    document.querySelectorAll('.container > aside nav a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+    const links=[...document.querySelectorAll('.container > aside nav a[href$=".html"]')];
+    const active=links.find(a=>p4MirrorLinkPage(a.href)===page);
+    const changed=main?.dataset.p4ActiveRoute!==String(page);if(main)main.dataset.p4ActiveRoute=String(page);
+    if(active){active.setAttribute('aria-current','page');const group=active.closest('.dropdown-section');if(group&&changed)p4SetMenuGroup(group,true);}
+    document.querySelectorAll('.container > aside .dropdown-section').forEach(g=>{const control=g.parentElement.querySelector(':scope > a');if(control){control.setAttribute('aria-controls',g.id);control.setAttribute('aria-expanded',String(g.style.display==='block'));}});
+    p4UpdateExpandButton();
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    syncNavigation();
+    const nav=document.querySelector('.container > aside nav');
+    nav?.addEventListener('click',()=>queueMicrotask(()=>{document.querySelectorAll('.container > aside .dropdown-section').forEach(g=>g.parentElement.querySelector(':scope > a')?.setAttribute('aria-expanded',String(g.style.display==='block')));}));
+    const main=document.getElementById('main-content');
+    if(main)new MutationObserver(syncNavigation).observe(main,{childList:true});
+    window.addEventListener('popstate',syncNavigation);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))document.getElementById('close-menu-toggle')?.click();});
+  });
+})();
+</script>
 
 <script>
-// Fix hamburger position below banner
-var hb = document.getElementById('hamburger-toggle');
-if (hb) hb.style.top = '52px';
-var cb = document.getElementById('close-menu-toggle');
-if (cb) cb.style.top = '52px';
+// Keep the menu buttons below the banner, which wraps to two lines on
+// phones. The main site's stylesheet pins their position with !important,
+// so it is set the same way here.
+function placeMenuButtons() {
+  var banner = document.getElementById('mirror-banner');
+  var top = (banner ? banner.offsetHeight : 44) + 8;
+  ['hamburger-toggle', 'close-menu-toggle'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.style.setProperty('top', top + 'px', 'important');
+  });
+}
+placeMenuButtons();
+window.addEventListener('resize', placeMenuButtons);
 
 // Fix TOC button and sidebar position below banner
 var tocBtn = document.getElementById('toc-toggle');
@@ -1223,8 +1573,9 @@ document.addEventListener('click', function(e) {
   }
 });
 
-// Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
+// The main site's page loader is not carried (static mirror: each page is a
+// file). Any loadPage() call left in page content navigates instead.
+window.loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); };
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');

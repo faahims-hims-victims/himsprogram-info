@@ -18,12 +18,12 @@
     <meta property="og:site_name" content="FAA HIMS Program Information"/>
     <meta property="og:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
     <meta name="twitter:image" content="https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png"/>
-    <meta property="og:updated_time" content="2026-12-09"/>
+    <meta property="og:updated_time" content="2026-12-17"/>
     <meta name="twitter:card" content="summary"/>
     <meta name="twitter:title" content="FAA HIMS Program Information &amp; Reform | Pilot Advocacy Resource 2026"/>
     <meta name="twitter:description" content="Independent FAA HIMS program information center. Pilot medical certification, HIMS requirements, reform advocacy. A Pilots for HIMS Reform network resource."/>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"FAA HIMS Program Information \u0026 Reform | Pilot Advocacy Resource 2026","description":"Independent FAA HIMS program information center. Pilot medical certification, HIMS requirements, reform advocacy. A Pilots for HIMS Reform network resource.","url":"https://himsprogram.info/","dateModified":"2026-12-09","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
+    {"@context":"https://schema.org","@type":"WebPage","name":"FAA HIMS Program Information \u0026 Reform | Pilot Advocacy Resource 2026","description":"Independent FAA HIMS program information center. Pilot medical certification, HIMS requirements, reform advocacy. A Pilots for HIMS Reform network resource.","url":"https://himsprogram.info/","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","name":"FAA HIMS Program Information","url":"https://himsprogram.info","alternateName":"HIMS Program Info"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"FAA HIMS Program Information","alternateName":["HIMS Program Info","FAA HIMS Program","himsprogram.info"],"url":"https://himsprogram.info"}
@@ -34,10 +34,21 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"FAA HIMS Program Information","url":"https://himsprogram.info","logo":"https://himsprogram.info/images/P4HR-Newest-Logo-Medium.png","parentOrganization":{"@type":"Organization","name":"Pilots for HIMS Reform","url":"https://pilotsforhimsreform.org"}}
     </script>
+    <script>var PAGE_META = {}; var METetaReady = Promise.resolve(PAGE_META);</script>
+<script>
+(function(){try{var p=localStorage.getItem('p4hr-appearance');if(!['light','dark','auto'].includes(p))p='auto';var d=p==='dark'||(p==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.p4Appearance=p;document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();
+</script>
+
 <!-- Open Graph Meta Tags for Social Sharing -->
 
 
 
+
+
+
+
+
+<meta property="og:locale" content="en_US"/>
 
 
 
@@ -551,6 +562,8 @@
 
 
 
+
+
 <style>
 nav.related-articles{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(128,128,128,.35)}
 nav.related-articles h2{font-size:1.15rem;margin:0 0 .6rem}
@@ -558,6 +571,10 @@ nav.related-articles ul{margin:0;padding-left:1.2rem}
 nav.related-articles li{margin:.35rem 0}
 </style>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://pilotsforhimsreform.org/p4hr-design.css?v=6">
 
 <style id="mirror-enhancements">
   /* FIX 1: Hamburger + close buttons — hidden on desktop, positioned on mobile */
@@ -732,6 +749,12 @@ nav.related-articles li{margin:.35rem 0}
   .faq-question:hover { background: #f0f4f8; }
   .faq-answer { display: none; padding: 16px 20px; background: #f9f9f9; border-top: 1px solid #eee; line-height: 1.6; }
 
+  /* The main site's sticky Subscribe and Donate buttons sit at the bottom
+     right, under the fixed panel; on wide screens move them left of it. */
+  @media (min-width: 1081px) {
+    .sticky-subscribe, .sticky-donate { right: 340px !important; }
+  }
+
   /* Mobile: hide panel entirely (nav sidebar takes priority) */
   @media (max-width: 768px) {
     #mirror-resource-network {
@@ -763,16 +786,17 @@ nav.related-articles li{margin:.35rem 0}
 <div class="container">
 <!-- Sidebar -->
 <aside>
-<a href="https://www.pilotsforhimsreform.org" onclick="">
+<a class="p4-brand" href="/" aria-label="Pilots for HIMS Reform home">
 <img alt="Pilots for HIMS Reform Logo" class="menu-logo" src="https://pilotsforhimsreform.org/images/P4HR Newest Logo - Medium.png"/>
-</a>
+<span class="p4-brand-name">Pilots for HIMS Reform</span><span class="p4-brand-tag">Independent aviation advocacy</span></a>
+<div class="p4-nav-label">Explore P4HR</div>
 <nav>
 <ul>
 <!-- Core Pages -->
 <li>
 <a href="#" onclick="toggleSection('core'); return false;">
 <strong>Core Pages</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="core">
 <a href="/about.html">About</a>
@@ -786,35 +810,52 @@ nav.related-articles li{margin:.35rem 0}
 <li>
 <a href="#" onclick="toggleSection('overview'); return false;">
 <strong>Program Overview</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="overview">
 <a href="/entering-hims.html">New Pilot Guide</a>
 <a href="/faa-hims-program.html">FAA HIMS Overview</a>
 <a href="/resources.html">Resources</a>
-<a href="/toolkit.html">Toolkit</a>
 <a href="/mental-health.html">Mental Health &amp; Your Medical</a>
+</ul>
+</li>
+<!-- FAA Oversight Survival Toolkit -->
+<li>
+<a href="#" onclick="toggleSection('toolkit-menu'); return false;" aria-controls="toolkit-menu"><strong>FAA Oversight Survival Toolkit</strong><span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+<ul class="dropdown-section" id="toolkit-menu" style="display:none;">
+<a href="/toolkit.html">Toolkit Home — Start Here</a>
+<a href="/faa-blue-ribbon-medical-file.html">FAA Medical Records &amp; Blue Ribbon File</a>
+<a href="/toolkit-provider-records.html">Medical Provider Records &amp; HIPAA</a>
+<a href="/toolkit-government-foia.html">Government Records &amp; FOIA Requests</a>
+<a href="/toolkit-entering-hims.html">Entering &amp; Navigating HIMS</a>
+<a href="/toolkit-medical-preparation.html">Medical Exam &amp; Evaluation Preparation</a>
+<a href="/toolkit-compliance-tracking.html">Documentation &amp; Compliance Tracking</a>
+<a href="/toolkit-monitoring-step-down.html">Reducing or Ending FAA Monitoring</a>
+<a href="/toolkit-appeals.html">Appealing FAA Medical Decisions</a>
+<a href="/toolkit-retaliation-accountability.html">Retaliation, Complaints &amp; Accountability</a>
+<a href="/toolkit-veteran-records.html">Veteran Pilots &amp; VA Records</a>
+<a href="/toolkit-legal-references.html">Legal Precedents &amp; Reference Materials</a>
 </ul>
 </li>
 <!-- Advocacy & Reform -->
 <li class="advocacy-menu">
 <a href="#" onclick="toggleSection('advocacy'); return false;">
 <strong>Advocacy &amp; Reform</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="advocacy">
 <a href="/legal.html">Legal and Regulatory Advocacy</a>
 <a href="/policy-reform.html">Policy Reform Efforts</a>
 <a href="/program-accountability.html">Program Accountability</a>
 <a href="/aeropath.html">AEROPath – Pilot-Centered Alternative</a>
-<a href="/p4hr-act-2025.html">📜 P4HR Act of 2025</a>
+<a href="/p4hr-act-2025.html">P4HR Act of 2025</a>
 </ul>
 </li>
 <!-- Support & Community -->
 <li>
 <a href="#" onclick="toggleSection('support'); return false;">
 <strong>Support &amp; Community</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="support">
 <a href="/support-our-members.html">Support Our Members</a>
@@ -833,7 +874,7 @@ nav.related-articles li{margin:.35rem 0}
 <li>
 <a href="#" onclick="toggleSection('tools'); return false;">
 <strong>Accountability Tools</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="tools">
 <a href="https://www.aeromedicalcompass.org" target="_blank" rel="noopener">Aeromedical Compass</a>
@@ -845,13 +886,13 @@ nav.related-articles li{margin:.35rem 0}
 <!-- P4HR Podcast -->
 <li>
 <a href="/podcast.html" aria-label="P4HR Podcast — Coming Soon">
-<strong>🎙️ Podcast <span style="font-size:.7em;font-weight:600;opacity:.75;">COMING SOON</span></strong>
+<strong>Podcast <span style="font-size:.7em;font-weight:600;opacity:.75;">COMING SOON</span></strong>
 </a>
 </li>
 <li>
 <a href="#" onclick="toggleSection('library'); return false;">
 <strong>Library</strong>
-<span class="dropdown-arrow">▾</span>
+<span class="dropdown-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
 </a>
 <ul class="dropdown-section" id="library" style="display: none;">
 <a href="/hims-articles-library.html">P4HR Articles</a>
@@ -865,31 +906,16 @@ nav.related-articles li{margin:.35rem 0}
 </li>
 </ul>
 </nav>
-<!-- Expand/Collapse Toggle Switch -->
-<div class="expand-collapse-wrapper" style="margin-top: 1rem; text-align: center;">
-<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
-<span style="font-size: 1.2rem;" title="Collapse All">➖</span>
-<label class="expand-switch" style="display: inline-flex; align-items: center; cursor: pointer;">
-<input id="expandCollapseToggle" onchange="toggleExpandCollapse(this)" type="checkbox"/>
-<span class="slider"></span>
-</label>
-<span style="font-size: 1.2rem;" title="Expand All">➕</span>
+<div class="p4-side-actions"><a href="https://pilotsforhimsreform.org/donate.html" target="_blank" rel="noopener">Donate</a><button type="button" class="ml-onclick-form" onclick="ml('show', 'kFNGQh', true)">Subscribe</button></div>
+<!-- Navigation and appearance preferences -->
+<div class="p4-sidebar-preferences">
+<button type="button" class="p4-expand-all" id="p4-expand-all" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5-5 5 5M7 14l5 5 5-5"/></svg><span id="p4-expand-label">Expand all menus</span></button>
+<fieldset class="p4-appearance"><legend>Appearance</legend><div class="p4-theme-options">
+<button type="button" data-p4-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Light</span></button>
+<button type="button" data-p4-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg><span>Dark</span></button>
+<button type="button" data-p4-theme="auto" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Auto</span></button>
+</div></fieldset>
 </div>
-</div>
-<!-- Light/Dark Toggle -->
-<div class="theme-toggle-wrapper">
-<div style="display: inline-flex; align-items: center; gap: 10px; justify-content: center;">
-<span class="theme-icon" title="Light Mode">🌞</span>
-<label class="theme-switch">
-<input id="themeToggle" onclick="toggleThemeSwitch(this)" type="checkbox"/>
-<span class="slider"></span>
-</label>
-<span class="theme-icon" title="Dark Mode">🌙</span>
-</div>
-</div>
-<br/>
-<br/>
-<br/>
 <!-- Social Media Links -->
 <div style="padding-top: 2rem; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; width: 100%; box-sizing: border-box;">
 <a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61574852578652" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; width:24px; height:24px;">
@@ -938,278 +964,107 @@ nav.related-articles li{margin:.35rem 0}
 </div>
 </aside>
 <!-- Main Content -->
-<div id="main-content">
+<div id="main-content" role="main" aria-label="P4HR content" data-p4hr-page="home">
 
-
-  <!-- TOP ROW: Breaking News + Emergency Toolkit -->
-  <section class="fade-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; background-color: #fff8e6; padding: 16px 12px; margin: 0;">
-    <div style="flex: 1 1 400px; background-color: #ffeaea; border-radius: 8px; padding: 16px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
-  <div>
-    <h2 style="color: #b20000; font-size: 1.8rem; margin: 0 0 0.5rem 0; text-align: center;">📰 Breaking News</h2>
-    <p style="font-size: 1.05rem; text-align: center; margin: 0 0 1rem 0;">
-      Stay informed with the latest developments and policy actions impacting pilots nationwide.
-    </p>
-    <div style="text-align: center;">
-      <a class="cta-button pjax-link" href="/news.html" style="margin-top: 0.5rem;">View All News</a>
-    </div>
-  </div>
-
-  <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(0,0,0,0.12);">
-    <h3 style="color: #003366; font-size: 1.4rem; margin: 0 0 0.5rem 0; text-align: center;">📜 Legislative Action</h3>
-    <p style="font-size: 1rem; text-align: center; margin: 0;">
-      The <strong>Pilots for HIMS Reform Act of 2026</strong> is under plans to be formally introduced to Congress, proposing a transparent, evidence-based alternative to the current FAA HIMS framework.
-    </p>
-    <div style="text-align: center; margin-top: 1rem;">
-      <a class="cta-button pjax-link" href="/p4hr-act-2026.html" style="margin: 6px;">Read the Bill</a>
-      <a class="cta-button" href="https://pilotsforhimsreform.org/files/P4HR Act of 2026.pdf" target="_blank" rel="noopener noreferrer" style="margin: 6px;">📄 View PDF</a>
-    </div>
-  </div>
+<div class="p4-home">
+<header class="p4-hero p4-editorial-hero">
+<div class="p4-hero-copy">
+<p class="p4-kicker"><span class="p4-kicker-rule"></span> Pilots for HIMS Reform</p>
+<h1>No pilot should fear <em>asking for help.</em></h1>
+<p class="p4-hero-lead">We know what is at stake when a pilot’s medical certificate is on the line.</p>
+<p>Founded by pilots with firsthand experience, P4HR is fighting for clear medical standards, individualized decisions, meaningful due process and a system that puts aviation safety and the wellbeing of pilots first.</p>
+<div class="p4-actions"><a class="p4-button p4-light pjax-link" href="/toolkit.html">I need help <span aria-hidden="true">→</span></a><a class="p4-button p4-outline pjax-link" href="/about.html">Why we exist</a></div>
 </div>
-<div style="flex: 1 1 400px;">
-  <div style="background-color: #ffeaea; border: 2px solid #b20000; border-radius: 8px; padding: 16px 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-    <h2 style="color: #b20000; font-size: 1.9rem; margin: 0 0 0.75rem 0; text-align: center;">
-      🚨 Are You Under Immediate Pressure?
-    </h2>
-    <p style="font-size: 1.12rem; text-align: center; font-weight: bold; margin: 0;">
-      Being told you must sign today? Threatened with termination or “voluntary” monitoring?
-    </p>
-    <p style="font-size: 1.02rem; text-align: center; margin: 0.6rem 0 0 0;">
-      Learn what to say, your rights under the law, and how to protect yourself from coercion.
-    </p>
-    <div style="text-align: center;">
-      <a class="cta-button pjax-link" href="/emergency-toolkit.html" style="background-color: #b20000; color: #fff; font-weight: 700; margin-top: 1rem;">
-        View Emergency Toolkit
-      </a>
-    </div>
-    <div style="text-align: center; margin-top: 1rem;">
-      <a href="tel:4238830721"
-         style="display: inline-block; background-color: #003366; color: #fff; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 8px; font-size: 1.1rem; text-decoration: none; margin-top: 0.5rem;">
-         📞 Call Now: (423) 883-0721
-      </a>
-      <div style="margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.9;">
-        Speak confidentially with our team
-      </div>
-    </div>
-  </div>
+<figure class="p4-hero-photo">
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Boeing_737_cockpit_during_flight.jpg/1280px-Boeing_737_cockpit_during_flight.jpg" alt="Two airline pilots on a Boeing 737 flight deck during flight" width="1280" height="853" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
 
-<div style="
-  margin-top: 10px;
-  width: 100%;
-  text-align: center;
-  background: #f4f6f9;
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #222;
-">
-  ✈️ Looking for a real alternative to HIMS?
-  <a href="/aeropath.html"
-     class="pjax-link"
-     style="
-       margin-left: 8px;
-       font-weight: 700;
-       color: #001934;
-       text-decoration: none;
-       border-bottom: 2px solid #001934;
-     ">
-     Explore AEROPath →
-  </a>
-</div>
-</div>
-  </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-<!-- HIMS VOICES PROJECT: Rounded tile with soft edge fade -->
-<section class="fade-in" style="padding: 18px 12px; margin: 0; background: transparent;">
-  <div style="
-    max-width: 980px;
-    margin: 0 auto;
-    border-radius: 18px;
-    padding: 26px 18px;
-    color: #ffffff;
-    position: relative;
-    overflow: hidden;
-
-    /* Solid authoritative base */
-    background-color: #003366;
-
-    /* Depth without shine */
-    box-shadow:
-      0 10px 26px rgba(0, 0, 0, 0.20),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.10);
-  ">
-
-    <!-- Edge fade overlay -->
-    <div style="
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      pointer-events: none;
-
-      /* Soft vignette / edge fade */
-      background:
-        radial-gradient(
-          ellipse at center,
-          rgba(255,255,255,0.00) 55%,
-          rgba(255,255,255,0.06) 72%,
-          rgba(255,255,255,0.12) 100%
-        );
-    "></div>
-
-    <div style="position: relative; text-align: center;">
-      <h2 style="font-size: 2.05rem; margin: 0 0 0.35rem 0;">
-        🎙️ HIMS Voices 2.0 — Now Live
-      </h2>
-
-      <p style="font-size: 1.05rem; font-style: italic; margin: 0 0 0.9rem 0; opacity: 0.95;">
-        A stronger, encrypted, outcomes-focused pilot experience survey
-      </p>
-
-      <p style="max-width: 860px; margin: 0 auto 0.95rem auto; font-size: 1.12rem; line-height: 1.6;">
-        HIMS Voices 2.0 was rebuilt to measure outcomes as well as experiences — including monitoring,
-        return-to-flight, testing, relapse or return-to-use context, due process, program effectiveness, and broad optional demographic and professional characteristics.
-        Positive, neutral, mixed, and negative firsthand experiences are all welcome.
-      </p>
-
-      <p style="font-size: 0.98rem; margin: 0 0 1.1rem 0; opacity: 0.95;">
-        ✔ Encrypted &nbsp; ✔ Firsthand responses &nbsp; ✔ Balanced methodology &nbsp; ✔ Demographic context &nbsp; ✔ Outcomes-focused
-      </p>
-
-      <a
-        class="cta-button"
-        href="https://pilotsforhimsreform.org/hims-voices-project.html"
-        target="_blank"
-        rel="noopener"
-        style="
-          background: #ffb612;
-          color: #003366;
-          font-weight: 900;
-          font-size: 1.08rem;
-          border-radius: 10px;
-          box-shadow: 0 6px 14px rgba(0,0,0,0.22);
-        ">
-        Take HIMS Voices 2.0
-      </a>
-
-      <div style="margin-top: 0.75rem; font-size: 0.95rem; opacity: 0.92;">
-        Participation does not publish your identity or responses publicly.
-      </div>
-    </div>
-  </div>
+</figure>
+</header>
+<section class="p4-urgent" aria-label="Immediate assistance">
+<div><h2>Under immediate pressure?</h2><p>Facing a demand to sign, a certification deadline or a threat to your employment? Find practical next steps or speak confidentially with our team.</p></div>
+<div class="p4-actions"><a class="p4-button pjax-link" href="/emergency-toolkit.html">Emergency Toolkit</a><a class="p4-link" href="tel:4238830721">Call (423) 883-0721</a></div>
 </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- P4HR Podcast — Coming Soon -->
-  <section class="fade-in" aria-label="P4HR Podcast announcement" style="padding:19px 16px;background:#eef4fb;border-bottom:1px solid #d2e0f0;">
-    <div style="max-width:950px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
-      <div style="flex:1 1 300px;">
-        <div style="font-size:1.26rem;font-weight:850;color:#003366;">🎙️ The P4HR Podcast <span style="display:inline-block;margin-left:7px;padding:4px 9px;border-radius:999px;background:#ffdc8a;color:#243750;font-size:.7rem;vertical-align:middle;">COMING SOON</span></div>
-        <p style="margin:5px 0 0;color:#294866;font-size:1rem;line-height:1.5;">Real voices, medical perspectives, and conversations about a fairer aeromedical system.</p>
-      </div>
-      <a href="/podcast.html" style="display:inline-block;border-radius:9px;padding:11px 18px;background:#003366;color:#fff;text-decoration:none;font-weight:750;">Explore the Podcast</a>
-    </div>
-  </section>
-
-  <!-- HERO -->
-  <section class="hero fade-in" style="background-color: #fefefe; text-align: center; padding: 18px 12px; margin: 0;">
-    <h1 style="font-size: 2.35rem; margin: 0 0 0.75rem 0;">✈️ Pilots Deserve a Fair Path Forward</h1>
-    <p style="font-size: 1.08rem; max-width: 760px; margin: 0 auto 0.9rem auto; line-height: 1.6;">
-      We're a grassroots initiative advocating for all pilots impacted by FAA psychiatric monitoring—whether due to alcohol or drug use,
-      SSRI or other prescription medications, mental health history, or even unfounded suspicion without medical diagnosis.
-    </p>
-    <p style="font-size: 1.04rem; max-width: 760px; margin: 0 auto 1.1rem auto; line-height: 1.6;">
-      We believe in transparency, fairness, and support—not fear, coercion, or silence.
-    </p>
-    <a class="cta-button pjax-link" href="/about.html" style="margin-top: 0.6rem;">Learn More</a>
-  </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- WHAT WE OFFER -->
-  <section class="fade-in" style="background-color: #fff; padding: 18px 12px; margin: 0;">
-    <h2 style="text-align: center; margin: 0;">💡 What We Offer</h2>
-
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 1.4rem;">
-      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-        <h3 style="margin-top:0;">🗣️ Real Stories</h3>
-        <p style="margin:0;">
-          Anonymous pilot testimonials from all categories of FAA oversight—alcohol, drug history, prescription use, and mental health—
-          reveal the human cost of a broken system.
-        </p>
-      </div>
-
-      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-        <h3 style="margin-top:0;">⚖️ Legal Insights</h3>
-        <p style="margin:0;">Access deep analysis of legal, medical, and regulatory practices shaping pilot oversight.</p>
-      </div>
-
-      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-        <h3 style="margin-top:0;">📚 Tools &amp; Resources</h3>
-        <p style="margin:0;">Guides, toolkits, and referrals to help pilots understand and defend their rights.</p>
-      </div>
-
-      <div class="card" style="flex: 1 1 250px; background: #f9f9f9; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-        <h3 style="margin-top:0;">🛩️ AEROPath</h3>
-        <p style="margin:0;">A new science-based alternative to the HIMS Program—built around recovery, fairness, and data.</p>
-        <a class="cta-button pjax-link" href="/aeropath.html" style="margin-top: 1rem;">Explore AEROPath</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- HOW YOU CAN HELP -->
-  <section class="fade-in" style="background: #eaf3ff; text-align: center; padding: 18px 12px; margin: 0;">
-    <h2 style="margin:0 0 0.6rem 0;">🙌 How You Can Help</h2>
-    <p style="max-width: 760px; margin: 0 auto; line-height: 1.6;">
-      Whether you're a pilot, advocate, or policymaker, you can help fix this broken system.
-      Participate in the HIMS Voices survey, spread awareness, or subscribe for updates.
-    </p>
-    <a class="cta-button pjax-link" href="/subscribe.html" style="margin-top: 1rem;">Join the Movement</a>
-  </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- QUOTE -->
-  <section class="fade-in" style="background-color: #fff; padding: 18px 12px; margin: 0;">
-    <blockquote style="font-style: italic; max-width: 760px; margin: 0 auto; text-align: center; font-size: 1.18rem; border-left: 4px solid #ff6f61; padding-left: 1rem;">
-      “I followed every rule. I never relapsed. But they treated me like I had no voice. Reform is not optional—it’s overdue.”
-    </blockquote>
-    <p style="text-align: center; margin-top: 10px; font-weight: bold;">— Anonymous Pilot</p>
-  </section>
-
-  <!-- Divider (low whitespace) -->
-  <div style="height:1px; width:100%; background: rgba(0,0,0,0.10); margin:0;"></div>
-
-  <!-- STORIES CTA -->
-  <section class="fade-in" style="background-color: #f4f4f4; text-align: center; padding: 18px 12px; margin: 0;">
-    <h2 style="margin:0 0 0.5rem 0;">📰 Real Stories, Real Impact</h2>
-    <p style="margin:0 0 1rem 0;">Explore powerful firsthand accounts from pilots who’ve faced the FAA HIMS system head-on.</p>
-    <a class="cta-button pjax-link" href="/stories.html">Read Pilot Testimonials</a>
-  </section>
-<footer class="fade-in">
-<p style="font-size: 0.85em; text-align: center; padding: 20px 10px;">
-      © 2026 Pilots for HIMS Reform. All rights reserved. |
-      <a href="#" onclick="window.location.href='https://pilotsforhimsreform.org/terms.html'; return false;">Terms of Use</a> |
-      <a href="#" onclick="window.location.href='/privacy.html'; return false;">Privacy Policy</a>
-</p>
-<p style="font-size: 0.8em; text-align: center; color: #777; max-width: 800px; margin: 0 auto 20px;">
-      Disclaimer: Pilots for HIMS Reform is an independent advocacy group not affiliated with the Federal Aviation Administration (FAA) or the official HIMS Program. Information provided is for general educational purposes only and does not constitute legal, medical, or professional advice.
-</p>
-</footer>
+<section class="p4-home-section" aria-labelledby="how-help"><div class="p4-section-head"><div><p class="p4-kicker">For pilots. For reform.</p><h2 id="how-help">Where do you stand?</h2><p>Whether you need to protect your medical or help change the system, start here.</p></div></div>
+<div class="p4-grid">
+<a class="p4-tile pjax-link" href="/toolkit.html"><span class="p4-number">01 / PILOT RESOURCES</span><h3>FAA Oversight Survival Toolkit</h3><p>Step-by-step guides to medical records, HIMS, monitoring, appeals and protecting your rights.</p><span class="p4-link">Explore →</span></a>
+<a class="p4-tile pjax-link" href="/policy-reform.html"><span class="p4-number">02 / POLICY</span><h3>Advocacy &amp; legislative reform</h3><p>Explore our work toward evidence-based medical certification and meaningful due process.</p><span class="p4-link">Explore →</span></a>
+<a class="p4-tile pjax-link" href="/foia-docs.html"><span class="p4-number">03 / INVESTIGATIONS</span><h3>Government transparency</h3><p>Examine original FAA records, FOIA releases and our investigative work.</p><span class="p4-link">Explore →</span></a>
+<a class="p4-tile pjax-link" href="/support.html"><span class="p4-number">04 / COMMUNITY</span><h3>Support &amp; connection</h3><p>Find help, share your experience and connect with the P4HR community.</p><span class="p4-link">Explore →</span></a>
+</div></section>
+<section class="p4-home-section p4-research" aria-labelledby="latest-work"><div class="p4-section-head"><div><p class="p4-kicker">On the record</p><h2 id="latest-work">Follow the evidence.</h2><p>Original documents, investigative reporting and proposals for reform.</p></div><a class="p4-link pjax-link" href="/news.html">All news &amp; updates →</a></div>
+<div class="p4-grid">
+<article class="p4-tile"><p class="p4-kicker">Government transparency</p><h3>HIMS medical necessity &amp; ASAM waivers</h3><p>Investigative reporting on FAA treatment and oversight, supported by government records.</p><a class="p4-link pjax-link" href="/hims-medical-necessity-asam-waiver.html">Read the investigation →</a></article>
+<article class="p4-tile"><p class="p4-kicker">Legislative proposal</p><h3>Pilots for HIMS Reform Act of 2026</h3><p>Our proposed framework for transparent, evidence-based aeromedical reform, intended for congressional consideration.</p><div class="p4-actions"><a class="p4-link pjax-link" href="/p4hr-act-2026.html">Read the proposal →</a><a class="p4-link" href="https://pilotsforhimsreform.org/files/P4HR Act of 2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div></article>
+</div></section>
+<section class="p4-home-section" aria-labelledby="initiatives"><div class="p4-section-head"><div><p class="p4-kicker">Beyond advocacy</p><h2 id="initiatives">The work continues.</h2></div></div>
+<div class="p4-grid p4-grid-three">
+<article class="p4-tile"><p class="p4-kicker">Reform model</p><h3>AEROPath</h3><p>Explore a proposed pilot-centered, science-based alternative to the current HIMS framework.</p><a class="p4-link pjax-link" href="/aeropath.html">Explore AEROPath →</a></article>
+<article class="p4-tile"><p class="p4-kicker">Pilot experience survey</p><h3>HIMS Voices 2.0</h3><p>Share firsthand experience with monitoring, return-to-flight, testing, due process and program outcomes. Positive, neutral, mixed and negative experiences are welcome.</p><a class="p4-link" href="https://pilotsforhimsreform.org/hims-voices-project.html" target="_blank" rel="noopener">Participate in the survey →</a><p style="font-size:.8rem;margin-top:10px">Participation does not publish your identity or responses publicly.</p></article>
+<article class="p4-tile"><p class="p4-kicker">Coming soon</p><h3>P4HR Podcast</h3><p>Real voices, medical perspectives and conversations about a fairer aeromedical system.</p><a class="p4-link pjax-link" href="/podcast.html">Explore the podcast →</a></article>
+</div></section>
+<section class="p4-home-section" aria-labelledby="stories-title"><p class="p4-kicker">From the flight deck</p><h2 id="stories-title">Behind every file is a pilot.</h2><blockquote class="p4-home-quote">“I followed every rule. I never relapsed. But they treated me like I had no voice. Reform is not optional—it’s overdue.”<cite>— Anonymous pilot</cite></blockquote><a class="p4-link pjax-link" href="/stories.html">Read pilot testimonials →</a></section>
+<section class="p4-home-footer"><p class="p4-kicker" style="color:#e5c78e!important">Be part of the change</p><h2>Reform takes more than words.</h2><p>Help us investigate, educate and advocate for an aeromedical system that earns the trust of the people it serves.</p><div class="p4-actions"><a class="p4-button p4-light" href="https://pilotsforhimsreform.org/donate.html">Donate</a><a class="p4-button p4-outline pjax-link" href="/subscribe.html">Subscribe for updates</a><a class="p4-button p4-outline pjax-link" href="/contact.html">Contact us</a></div></section>
 </div>
+<footer><p style="font-size:.86rem;text-align:center;margin:0 auto 10px">© 2026 Pilots for HIMS Reform. All rights reserved. | <a class="p4-link pjax-link" href="https://pilotsforhimsreform.org/terms.html">Terms of Use</a> | <a class="p4-link pjax-link" href="/privacy.html">Privacy Policy</a> | <a class="p4-link pjax-link" href="/media-credits.html">Media Credits</a></p><p style="font-size:.8rem;text-align:center;max-width:800px;margin:0 auto">Pilots for HIMS Reform is an independent advocacy group not affiliated with the FAA or the official HIMS Program. Information provided is for educational purposes only and does not constitute legal, medical or professional advice.</p></footer>
 
+
+</div><!-- /main-content -->
+
+<!-- ═══ Fixed Resource Network Panel (CSS position:fixed, no DOM restructuring) ═══ -->
+<div id="mirror-resource-network">
+  <div style="background:#0d1b2a;color:#ccc;padding:20px 16px;font-family:'Arimo',sans-serif;min-height:100%;">
+    <h2 style="color:#fff;text-align:center;margin:0 0 6px;font-size:1.1rem;font-weight:700;">Comprehensive HIMS Resource Network</h2>
+    <p style="text-align:center;color:#aaa;margin:0 0 16px;font-size:0.8rem;line-height:1.3;">
+      Complete ecosystem of pilot advocacy, community support, and reform resources.
+    </p>
+
+    <a class="rn-card rn-card--active" href="/">
+      <strong>Program Information</strong>
+      <small>Comprehensive FAA HIMS program details, requirements, and advocacy resources</small>
+    </a>
+    <a class="rn-card" href="https://faahims.rehab">
+      <strong>Community Forum</strong>
+      <small>Active pilot community with 600+ members sharing real experiences and peer support</small>
+    </a>
+    <a class="rn-card" href="https://faahimsprogram.com">
+      <strong>Recovery Resources</strong>
+      <small>Treatment facilities, success stories, and rehabilitation support for aviation professionals</small>
+    </a>
+    <a class="rn-card" href="https://aeromedicalcompass.org">
+      <strong>Aeromedical Compass</strong>
+      <small>Independent AME directory and aeromedical guidance for pilots and controllers</small>
+    </a>
+    <a class="rn-card" href="https://pilotsforhimsreform.org">
+      <strong style="color:#7cb9ff;">★ Reform Advocacy (Main Site)</strong>
+      <small>Official Pilots for HIMS Reform organization leading policy change efforts</small>
+    </a>
+
+    <div style="text-align:center;margin-top:16px;font-size:0.75rem;">
+      <div style="margin-bottom:6px;">
+        <strong style="color:#4a90d9;">6 HR</strong> Update Frequency &nbsp;·&nbsp;
+        <strong style="color:#4a90d9;">600+</strong> Active Pilots
+      </div>
+      <div>
+        <strong style="color:#4a90d9;">5</strong> Interconnected Sites &nbsp;·&nbsp;
+        <strong style="color:#4a90d9;">24/7</strong> Information Access
+      </div>
+    </div>
+
+    <div style="text-align:center;padding-top:16px;margin-top:16px;border-top:1px solid #2a3f55;">
+      <p style="font-size:0.75rem;color:#778;margin:0 0 4px;">
+        &copy; 2026 Pilots for HIMS Reform. All rights reserved. |
+        <a href="https://pilotsforhimsreform.org/terms.html" style="color:#4a90d9;">Terms</a> |
+        <a href="https://pilotsforhimsreform.org/?page=privacy.html" style="color:#4a90d9;">Privacy</a>
+      </p>
+      <p style="font-size:0.72rem;margin:0 0 4px;">
+        <a href="/site-index.html" style="color:#4a90d9;">Complete page index</a>
+      </p>
+      <p style="font-size:0.68rem;color:#556;margin:0;">
+        Not affiliated with the FAA or official HIMS Program.
+      </p>
+    </div>
+  </div>
+</div>
 
 <style>
   .sticky-subscribe {
@@ -1309,9 +1164,9 @@ nav.related-articles li{margin:.35rem 0}
 
 <div class="ml-embedded" data-form="kFNGQh" style="display:none;"></div>
 <button class="sticky-subscribe ml-onclick-form" type="button" onclick="ml('show', 'kFNGQh', true)">
-  <span class="icon">📩</span> Subscribe
+  Subscribe
 </button><button class="sticky-donate" type="button" onclick="window.open('https://pilotsforhimsreform.org/donate.html', '_blank')">
-  <span class="icon">💸</span> Donate
+  Donate
 </button>
 <style>
 .hamburger-btn, .close-btn {
@@ -1344,273 +1199,74 @@ nav.related-articles li{margin:.35rem 0}
 }
 </style>
 
-
-
-
-
-
-
 <script>
-    // SEO metadata — SINGLE SOURCE OF TRUTH.
-  // Loaded from /page-meta.json, the same file prerender.php reads, so the
-  // titles a visitor sees always match the titles Google indexes. Do NOT
-  // re-embed a copy here: the previous inline copy silently drifted out of
-  // date and covered only 126 of the 175 pages.
-  var PAGE_META = {};
-  var METetaReady = fetch('/page-meta.json')
-    .then(function (r) { return r.ok ? r.json() : {}; })
-    .then(function (d) { PAGE_META = d || {}; return PAGE_META; })
-    .catch(function () { return PAGE_META; });
-function loadPage(page) {
-  fetch(page, {
-    headers: {
-      'X-Requested-With': 'XMLHttpRequest'
-    }
-  })
-    .then(response => response.text())
-    .then(html => {
-      const container = document.getElementById('main-content');
-      if (container) {
-        // New publishing architecture: a page may now be a complete standalone
-        // HTML document for social sharing/SEO while still exposing only its
-        // article body to the existing menu + main-window layout.
-        const parsed = new DOMParser().parseFromString(html, 'text/html');
-        const mainFragment = parsed.querySelector('[data-p4hr-main-fragment]');
-        container.innerHTML = mainFragment ? mainFragment.innerHTML : html;
-        window.scrollTo(0, 0);
-        bindTocToggle();
-
-        // ── Related Articles (v11) — MUST mirror prerender.php output ──
-        // Renders the identical block crawlers receive, from the same
-        // related-links.json. Removing this without also reverting
-        // prerender.php would serve bots links users cannot see (cloaking).
-        (function renderRelated() {
-          var old = container.querySelector('nav.related-articles');
-          if (old) { old.parentNode.removeChild(old); }
-          function build(data) {
-            var rel = (data.related || {})[page];
-            if (!rel || !rel.length) { return; }
-            var stand = data.standalone_titles || {};
-            var nav = document.createElement('nav');
-            nav.className = 'related-articles';
-            nav.setAttribute('aria-label', 'Related articles');
-            var h = document.createElement('h2');
-            h.textContent = 'Related Articles';
-            nav.appendChild(h);
-            var ul = document.createElement('ul');
-            rel.forEach(function (rp) {
-              if (rp === page) { return; }
-              var a = document.createElement('a'), label, href;
-              if (stand[rp]) {
-                href = 'https://pilotsforhimsreform.org/' + encodeURIComponent(rp);
-                label = stand[rp];
-              } else {
-                href = 'https://pilotsforhimsreform.org/?page=' + encodeURIComponent(rp);
-                label = (PAGE_META[rp] && PAGE_META[rp].title) || String(rp)
-                  .replace(/^.*\//, '')
-                  .replace(/\.html?$/i, '')
-                  .replace(/[-_]+/g, ' ')
-                  .replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
-                label = label
-                  .replace(/\s*\|\s*Pilots for HIMS Reform\s*$/, '')
-                  .replace(/\s*\|\s*P4HR\s*$/, '');
-              }
-              a.setAttribute('href', href);
-              a.textContent = label;
-              // Bind PJAX at creation time. This block is appended
-              // asynchronously (inside the related-links fetch), long after the
-              // querySelectorAll pass below has already run — so without this,
-              // these links never get a handler and every Related Articles
-              // click is a full page reload. Only ?page= links are bound;
-              // standalone clean-path links navigate normally by design.
-              if (href.indexOf('?page=') !== -1) {
-                a.addEventListener('click', function (ev) {
-                  ev.preventDefault();
-                  var p2 = href.split('?page=')[1];
-                  if (p2) {
-                    loadPage(p2);
-                    window.history.pushState({}, '', href);
-                  }
-                });
-              }
-              var li = document.createElement('li');
-              li.appendChild(a);
-              ul.appendChild(li);
-            });
-            nav.appendChild(ul);
-            container.appendChild(nav);
-          }
-          if (window.__RELATED_CACHE) { METetaReady.then(function () { build(window.__RELATED_CACHE); }); return; }
-          fetch('/related-links.json')
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) { if (d) { window.__RELATED_CACHE = d; METetaReady.then(function () { build(d); }); } })
-            .catch(function () { /* non-fatal */ });
-        })();
-
-        // SEO: Update page title, description, canonical, and OG tags
-        // Waits for page-meta.json so the update never races the fetch.
-        METetaReady.then(function () {
-        var meta = PAGE_META[page];
-        // Standalone articles carry their own complete metadata.
-        if (!meta && mainFragment) {
-          var parsedTitle = parsed.querySelector('title');
-          var parsedDesc = parsed.querySelector('meta[name="description"]');
-          var parsedCanon = parsed.querySelector('link[rel="canonical"]');
-          var parsedImage = parsed.querySelector('meta[property="og:image"]');
-          meta = {
-            title: parsedTitle ? parsedTitle.textContent : page,
-            description: parsedDesc ? parsedDesc.getAttribute('content') : '',
-            canonical: parsedCanon ? parsedCanon.getAttribute('href') : '',
-            image: parsedImage ? parsedImage.getAttribute('content') : ''
-          };
-        }
-        if (meta) {
-          document.title = meta.title;
-          var d = document.querySelector('meta[name="description"]');
-          if (d) d.setAttribute('content', meta.description);
-          var c = document.querySelector('link[rel="canonical"]');
-          if (!c) {
-            c = document.createElement('link');
-            c.setAttribute('rel', 'canonical');
-            document.head.appendChild(c);
-          }
-          var canonicalUrl = meta.canonical || ('https://pilotsforhimsreform.org/?page=' + page);
-          c.setAttribute('href', canonicalUrl);
-          var ot = document.querySelector('meta[property="og:title"]');
-          if (ot) ot.setAttribute('content', meta.title);
-          var od = document.querySelector('meta[property="og:description"]');
-          if (od) od.setAttribute('content', meta.description);
-          var ou = document.querySelector('meta[property="og:url"]');
-          if (ou) ou.setAttribute('content', canonicalUrl);
-          var oi = document.querySelector('meta[property="og:image"]');
-          if (oi && meta.image) oi.setAttribute('content', meta.image);
-          var tt = document.querySelector('meta[name="twitter:title"]');
-          if (tt) tt.setAttribute('content', meta.title);
-          var td = document.querySelector('meta[name="twitter:description"]');
-          if (td) td.setAttribute('content', meta.description);
-          var ti = document.querySelector('meta[name="twitter:image"]');
-          if (ti && meta.image) ti.setAttribute('content', meta.image);
-        }
-        });
-
-        // Rebind PJAX-like internal links in new content
-        // Matches all three href forms in use: relative (?page=X), root-relative
-          // (/?page=X, produced by the Step-B href pass), and fully-qualified
-          // (https://pilotsforhimsreform.org/?page=X, produced by the Related
-          // Articles block and by prerender's nav/footer). Missing the third form
-          // made every Related Articles click a full page reload.
-          const internalLinks = container.querySelectorAll('a[href^="?page="], a[href^="/?page="], a[href^="https://pilotsforhimsreform.org/?page="]');
-        internalLinks.forEach(link => {
-          link.addEventListener("click", function (e) {
-            e.preventDefault();
-            const href = this.getAttribute("href");
-            const page = href.split("?page=")[1];
-            if (page) {
-              loadPage(page);
-              window.history.pushState({}, '', href);
-            }
-          });
-        });
-
-        // Scroll to hash if present
-        if (window.location.hash) {
-          setTimeout(() => {
-            const anchor = document.querySelector(window.location.hash);
-            if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        }
-      }
-    });
+// Page names for the main site's navigation script (see mirrorNavScript in
+// scripts/mirror-p4hr.js): here a page is its own file, /about.html, where the
+// main site uses /?page=about.html.
+function p4MirrorPage() {
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) return q;
+  var f = location.pathname.replace(/^[/]+/, '');
+  try { f = decodeURIComponent(f); } catch (e) { /* keep it encoded */ }
+  return f && f !== 'index.html' ? f : null;
 }
-
-  // Initial page load
-  window.addEventListener("DOMContentLoaded", () => {
-    const homeContainer = document.getElementById('main-content');
-    window.__P4HR_HOME_HTML = homeContainer ? homeContainer.innerHTML : '';
-    const params = new URLSearchParams(window.location.search);
-    const page = params.get("page");
-    if (page) loadPage(page);
-  });
-
-  // Handle browser back/forward
-  window.onpopstate = function () {
-    const params = new URLSearchParams(window.location.search);
-    const page = params.get("page");
-    const pathFile = decodeURIComponent((window.location.pathname.split('/').pop() || '').trim());
-    if (page) {
-      loadPage(page);
-    } else if (pathFile && pathFile !== 'index.html' && /\.html?$/i.test(pathFile)) {
-      loadPage(pathFile);
-    } else {
-      const homeContainer = document.getElementById('main-content');
-      if (homeContainer && window.__P4HR_HOME_HTML) homeContainer.innerHTML = window.__P4HR_HOME_HTML;
-      document.title = 'FAA HIMS Program Reform | Pilots for HIMS Reform';
-      var d = document.querySelector('meta[name="description"]');
-      if (d) d.setAttribute('content', 'Pilots for HIMS Reform advocates for transparency, fairness, and accountability in the FAA\'s HIMS Program. Explore pilot stories, legal insight, and actionable reform efforts.');
-      var c = document.querySelector('link[rel="canonical"]');
-      if (!c) { c = document.createElement('link'); c.setAttribute('rel', 'canonical'); document.head.appendChild(c); }
-      c.setAttribute('href', 'https://pilotsforhimsreform.org/');
-      var ot = document.querySelector('meta[property="og:title"]');
-      if (ot) ot.setAttribute('content', 'FAA HIMS Program Reform | Pilots for HIMS Reform');
-      var od = document.querySelector('meta[property="og:description"]');
-      if (od) od.setAttribute('content', 'Pilots for HIMS Reform advocates for transparency, fairness, and accountability in the FAA\'s HIMS Program. Explore pilot stories, legal insight, and actionable reform efforts.');
-      var ou = document.querySelector('meta[property="og:url"]');
-      if (ou) ou.setAttribute('content', 'https://pilotsforhimsreform.org/');
-    }
-  };
+function p4MirrorLinkPage(href) {
+  try {
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var f = decodeURIComponent(u.pathname.replace(/^[/]+/, ''));
+    return f && f !== 'index.html' ? f : null;
+  } catch (e) { return null; }
+}
 </script>
-
 <script>
-  function toggleSection(id) {
-    const allSections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    allSections.forEach(sectionId => {
-      const section = document.getElementById(sectionId);
-      const arrow = document.querySelector(`a[onclick*='${sectionId}'] span.dropdown-arrow`);
-      const parentLi = document.querySelector(`a[onclick*='${sectionId}']`).parentElement;
-
-      if (sectionId === id) {
-        const isOpen = section.style.display === 'block';
-        parentLi.classList.toggle('active-section', !isOpen);
-        section.style.display = isOpen ? 'none' : 'block';
-        if (arrow) arrow.classList.toggle('rotated', !isOpen);
-      } else {
-        section.style.display = 'none';
-        if (arrow) arrow.classList.remove('rotated');
-        parentLi.classList.remove('active-section');
-      }
+  function p4MenuGroups(){return Array.from(document.querySelectorAll('.container > aside .dropdown-section'));}
+  function p4SetMenuGroup(group,open){
+    if(!group)return;
+    const parent=group.parentElement, control=parent.querySelector(':scope > a');
+    group.style.display=open?'block':'none';
+    parent.classList.toggle('active-section',open);
+    control?.querySelector('.dropdown-arrow')?.classList.toggle('rotated',open);
+    control?.setAttribute('aria-expanded',String(open));
+  }
+  function p4UpdateExpandButton(){
+    const groups=p4MenuGroups(), all=groups.length>0&&groups.every(g=>g.style.display==='block');
+    document.getElementById('p4-expand-all')?.setAttribute('aria-pressed',String(all));
+    const label=document.getElementById('p4-expand-label');
+    if(label)label.textContent=all?'Collapse all menus':'Expand all menus';
+  }
+  function toggleSection(id){
+    const group=document.getElementById(id);
+    p4SetMenuGroup(group,group?.style.display!=='block');
+    p4UpdateExpandButton();
+  }
+  function toggleExpandCollapse(checkbox){
+    p4MenuGroups().forEach(g=>p4SetMenuGroup(g,Boolean(checkbox.checked)));
+    p4UpdateExpandButton();
+  }
+  function p4ApplyAppearance(preference,save){
+    if(!['light','dark','auto'].includes(preference))preference='auto';
+    const dark=preference==='dark'||(preference==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    document.documentElement.dataset.p4Appearance=preference;
+    document.documentElement.style.colorScheme=dark?'dark':'light';
+    document.querySelectorAll('[data-p4-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p4Theme===preference)));
+    if(save)try{localStorage.setItem('p4hr-appearance',preference);}catch(e){}
+  }
+  function toggleThemeSwitch(checkbox){p4ApplyAppearance(checkbox.checked?'dark':'light',true);}
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('p4-expand-all')?.addEventListener('click',()=>{
+      const all=p4MenuGroups().every(g=>g.style.display==='block');
+      toggleExpandCollapse({checked:!all});
     });
-  }
-
-  function toggleExpandCollapse(checkbox) {
-    const sections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    sections.forEach(id => {
-      const section = document.getElementById(id);
-      const arrow = document.querySelector(`a[onclick*='${id}'] span.dropdown-arrow`);
-      const li = document.querySelector(`a[onclick*='${id}']`).parentElement;
-      if (checkbox.checked) {
-        section.style.display = 'block';
-        arrow?.classList.add('rotated');
-        li?.classList.add('active-section');
-      } else {
-        section.style.display = 'none';
-        arrow?.classList.remove('rotated');
-        li?.classList.remove('active-section');
-      }
-    });
-  }
-
-  function toggleThemeSwitch(checkbox) {
-    const html = document.documentElement;
-    const theme = checkbox.checked ? "dark" : "light";
-    html.setAttribute("data-theme", theme);
-
-    const mainContent = document.querySelector('main');
-    if (mainContent) {
-      mainContent.style.background = getComputedStyle(html).getPropertyValue('--bg-color');
-      mainContent.style.color = getComputedStyle(html).getPropertyValue('--text-color');
-    }
-  }
-
+    document.querySelectorAll('[data-p4-theme]').forEach(b=>b.addEventListener('click',()=>p4ApplyAppearance(b.dataset.p4Theme,true)));
+    p4ApplyAppearance(document.documentElement.dataset.p4Appearance||'auto',false);
+    const media=window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange=()=>{if(document.documentElement.dataset.p4Appearance==='auto')p4ApplyAppearance('auto',false);};
+    if(media.addEventListener)media.addEventListener('change',onSystemChange);else if(media.addListener)media.addListener(onSystemChange);
+    p4UpdateExpandButton();
+  });
+  
   document.addEventListener("DOMContentLoaded", function () {
     const hamburgerToggle = document.getElementById("hamburger-toggle");
     const closeMenuToggle = document.getElementById("close-menu-toggle");
@@ -1635,7 +1291,7 @@ function loadPage(page) {
       hamburgerToggle.addEventListener("click", openMenu);
       closeMenuToggle.addEventListener("click", closeMenu);
 
-      const navLinks = document.querySelectorAll("aside nav ul li ul a");
+      const navLinks = document.querySelectorAll("aside nav a[href^='/?page=']");
       navLinks.forEach(link => {
         link.addEventListener("click", () => {
           if (window.innerWidth <= 768) closeMenu();
@@ -1672,325 +1328,187 @@ function bindTocToggle() {
   });
 }
 </script>
-
 <script>
 (function(){
-  // --- config (keep in one place) ---
-  const FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbw-3XA_BsO_j_-uxH1JQ6WdH0XUItwpkqpBdfv00wmTADg6W4RfUoHuTVtErbwvbuJ9QQ/exec';
-  const MAX_FILE_MB=10, MAX_TOTAL_MB=25;
-
-  // --- helpers ---
-  const $=(s,r=document)=>r.querySelector(s);
-  function collect(form){
-    const fd=new FormData(form);
-    const flags=fd.getAll('flags');
-    const files=$('#docs',form)?.files||[];
-    return {
-      token: undefined,
-      submitted_at:new Date().toISOString(),
-      reporter:{ name:fd.get('yourName'), email:fd.get('email'), phone:fd.get('phone')||'', relationship:fd.get('relationship') },
-      provider:{ name:fd.get('providerName'), email:fd.get('providerEmail'), specialty:fd.get('specialty'), city:fd.get('city'), state:fd.get('state') },
-      service_window:{ start:fd.get('serviceStart'), end:fd.get('serviceEnd')||'' },
-      payment:fd.get('payer'),
-      context:fd.get('context'),
-      summary:fd.get('summary'),
-      flags,
-      files_count:files.length
-    };
+  function filterLibrary(main){
+    const lib=main.querySelector('.hh-articles-lib,.p4hr-wp-lib');
+    if(!lib||lib.querySelector('.p4-library-filter'))return;
+    const items=[...lib.querySelectorAll('.hh-articles-item,.p4hr-wp-item')];
+    if(!items.length)return;
+    const groups=[...lib.querySelectorAll('.hh-articles-year,.p4hr-wp-year,.p4hr-wp-section')];
+    const originals=new Map(groups.map(g=>[g,g.open]));
+    const filter=document.createElement('div');
+    filter.className='p4-library-filter';
+    filter.innerHTML='<label for="p4-library-query">Find in this collection</label><input type="search" id="p4-library-query" placeholder="Search title, topic or date"><output aria-live="polite"></output>';
+    const input=filter.querySelector('input'),out=filter.querySelector('output');
+    out.textContent=items.length+' resources';
+    const intro=lib.querySelector('.hh-articles-hero,.p4hr-wp-hero');
+    if(intro)intro.after(filter);else lib.prepend(filter);
+    input.addEventListener('input',()=>{
+      const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let count=0;
+      items.forEach(item=>{const text=item.textContent.toLowerCase();item.hidden=!terms.every(t=>text.includes(t));if(!item.hidden)count++;});
+      groups.forEach(g=>{g.hidden=terms.length>0&&![...g.querySelectorAll('.hh-articles-item,.p4hr-wp-item')].some(i=>!i.hidden);if(g.tagName==='DETAILS')g.open=terms.length>0?!g.hidden:originals.get(g);});
+      out.textContent=count+' of '+items.length+' resources';
+    });
   }
-  async function filesToBase64(files){
-    let total=0; const out=[];
-    for(const f of files){
-      const mb=f.size/1024/1024; total+=mb;
-      if(mb>MAX_FILE_MB) throw new Error(`File too large: ${f.name}`);
-      if(total>MAX_TOTAL_MB) throw new Error('Total upload size exceeds 25 MB');
-      const b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result.split(',')[1]); r.onerror=rej; r.readAsDataURL(f); });
-      out.push({ name:f.name, type:f.type||'application/octet-stream', size:f.size, base64:b64 });
+  function p4ClassifyPage(page,main){
+    if(!page||page==='index.html')return 'home';
+    if(/^(toolkit(?:-|\.)|faa-blue-ribbon-medical-file|hipaa-records-request|emergency-toolkit|documentation-guide|congressional-inquiry-guide)/.test(page))return 'guide';
+    if(page==='foia-docs.html')return 'transparency';
+    if(/^(hims-articles-library|white-papers-library|contracts|training-slides|ntsb-cases|seminar-archives|news)\.html$/.test(page))return 'library';
+    if(/^(about|our-team|mission-vision|support|support-anonymously|support-our-members|contact|media-credits|podcast|testimonials|stories|letters)\.html$/.test(page))return 'organization';
+    if(/^(legal|policy-reform|program-accountability|faa-hims-program|aeropath|entering-hims|mental-health|resources|faq)\.html$/.test(page))return 'advocacy';
+    if(/^(p4hr-act-|donate\.|subscribe\.|share-your-experience\.|submit-concern\.|hims-voices-project\.|browse-providers\.|compass\.|survey\.|terms\.|privacy\.|do-not-fly\.)/.test(page))return 'special';
+    if(main.querySelector('form,iframe[src*="survey"],.bill-masthead'))return 'special';
+    return 'article';
+  }
+  function p4PrepareFooter(main,kind){
+    if(kind==='home'||kind==='special')return;
+    const footer=[...main.querySelectorAll('footer')].filter(f=>!f.closest('article')).pop();
+    const f=footer||document.createElement('footer');
+    if(f.classList.contains('p4-standard-footer'))return;
+    f.classList.add('p4-standard-footer');
+    if(!footer){
+      const copyright=document.createElement('p');copyright.textContent='© 2026 Pilots for HIMS Reform. All rights reserved.';
+      const notice=document.createElement('p');notice.textContent='Pilots for HIMS Reform is an independent advocacy organization, not affiliated with the FAA or the official HIMS Program. Information is educational and is not legal, medical or professional advice.';
+      f.append(copyright,notice);main.append(f);
     }
-    return out;
+    const links=[['https://pilotsforhimsreform.org/?page=terms.html','Terms of Use'],['https://pilotsforhimsreform.org/?page=privacy.html','Privacy Policy'],['https://pilotsforhimsreform.org/?page=media-credits.html','Media Credits']];
+    const row=document.createElement('div');row.className='p4-footer-links';
+    for(const [href,label] of links){
+      if([...f.querySelectorAll('a')].some(a=>a.textContent.trim()===label||a.getAttribute('href')===href))continue;
+      const a=document.createElement('a');a.href=href;a.textContent=label;row.append(a);
+    }
+    if(row.children.length)f.append(row);
   }
-  function showPreview(root,obj){
-    const box=$('#preview',root); if(!box) return;
-    box.style.display='block';
-    box.innerHTML=`
-      <h3>Preview</h3>
-      <p><strong>Reporter:</strong> ${obj.reporter.name} — ${obj.reporter.relationship} (${obj.reporter.email}${obj.reporter.phone? ', '+obj.reporter.phone:''})</p>
-      <p><strong>Provider:</strong> ${obj.provider.name} &lt;${obj.provider.email}&gt; — ${obj.provider.specialty}, ${obj.provider.city}, ${obj.provider.state}</p>
-      <p><strong>Dates:</strong> ${obj.service_window.start} to ${obj.service_window.end||'—'} • <strong>Payer:</strong> ${obj.payment} • <strong>Context:</strong> ${obj.context}</p>
-      <p><strong>Flags:</strong> ${obj.flags.join(', ')||'—'}</p>
-      <p><strong>Summary:</strong><br>${obj.summary.replace(/</g,'&lt;')}</p>
-      <p><strong>Files:</strong> ${obj.files_count}</p>
-    `;
-    box.scrollIntoView({behavior:'smooth'});
-  }
-
-  // --- binder (works for injected content) ---
-  function bind(){
-    const form=$('#reportForm'); if(!form || form.dataset.bound) return;
-    form.dataset.bound='1';
-
-    const summary=$('#summary'), counter=$('#charCount'), state=$('#state');
-    const updateCount=()=>{ if(counter&&summary){ counter.textContent=`${summary.value.length} / 2000`; } };
-    summary && summary.addEventListener('input', updateCount); updateCount();
-    state && state.addEventListener('input', ()=>{ state.value=state.value.toUpperCase(); });
-
-    $('#previewBtn')?.addEventListener('click', ()=>{
-      if(!form.reportValidity()) return;
-      showPreview(document, collect(form));
+  function p4PrepareArticle(main,page){
+    if(main.querySelector('.p4-article-meta'))return;
+    const h=main.querySelector('section.content h1,article h1');if(!h)return;
+    const article=h.closest('article,section.content')||main;
+    const text=article.innerText.slice(0,1200);
+    // Keep original bylines and dates; supplement only when metadata is available and an existing byline is absent.
+    if(/(?:By |Published:|Published on|Posted on)\s*[^\n]{3,}/i.test(text.slice(0,300)))return;
+    if(typeof METetaReady==='undefined')return;
+    METetaReady.then(()=>{
+      if(!h.isConnected||main.dataset.p4hrPage!==page||main.querySelector('.p4-article-meta'))return;
+      const meta=PAGE_META[page]||{};
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(meta.datePublished||''))return;
+      const bar=document.createElement('div');bar.className='p4-article-meta';
+      const date=document.createElement('span');date.textContent=new Date(meta.datePublished+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+      const read=document.createElement('span');read.textContent=Math.max(1,Math.ceil(article.innerText.trim().split(/\s+/).length/230))+' min read';
+      bar.append(date,read);h.after(bar);
     });
-
-    form.addEventListener('reset', ()=>{ setTimeout(()=>{ const p=$('#preview'); if(p){ p.style.display='none'; p.innerHTML=''; } updateCount(); },0); });
-
-    // submit → Apps Script (CORS-resilient)
-    form.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      if(!form.reportValidity()) return;
-
-      // honeypot
-      if(new FormData(form).get('website')){ alert('Submission blocked.'); return; }
-
-      const obj=collect(form);
-      try{
-        const files=$('#docs')?.files||[];
-        obj.attachments=await filesToBase64(files);
-      }catch(err){ alert(err.message||String(err)); return; }
-
-      let submitted=false;
-      try{
-        // no-cors + keepalive lets this succeed even if response is opaque
-        const body=new URLSearchParams({ payload: JSON.stringify(obj) }).toString();
-        await fetch(FORM_ENDPOINT, {
-          method:'POST',
-          mode:'no-cors',
-          keepalive:true,
-          headers:{ 'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8' },
-          body
-        });
-        submitted=true;
-      }catch(_){}
-
-      if(!submitted && navigator.sendBeacon){
-        try{
-          const blob=new Blob(
-            [new URLSearchParams({ payload: JSON.stringify(obj) }).toString()],
-            { type:'application/x-www-form-urlencoded;charset=UTF-8' }
-          );
-          submitted=navigator.sendBeacon(FORM_ENDPOINT, blob);
-        }catch(_){}
+  }
+  // Remove legacy decorative emoji from UI labels without rewriting article text, quotes or status indicators.
+  function p4PolishIcons(root){
+    // Scope to labels; never strip icons from quoted testimony, code, or article prose.
+    const marker=/(?:[✈⚖☎☀☁☂★☆✉✍✏✒⚙⚒⚔⚓]|[\u{1F300}-\u{1F3FA}\u{1F400}-\u{1F6FF}\u{1F900}-\u{1FAFF}])(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?(?:\u200D(?:[\u{1F300}-\u{1FAFF}]|⚖|✈)(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?)*/gu;
+    const status=/^\s*(✅|✔️?|❌|✖️?|⚠️?|🛑|🚨)\s*/u;
+    const protectedStatus=/[🔴🟢🟡🔵🟠🟣]/u;
+    const paths={
+      check:'<path d="m5 12 4 4L19 6"/>',
+      cross:'<path d="m6 6 12 12M18 6 6 18"/>',
+      alert:'<path d="M10.3 4.5a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3l8-14ZM12 9v4m0 4h.01"/>',
+      stop:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>'
+    };
+    function makeIcon(type,label){
+      const icon=document.createElement('span');icon.className='p4-ui-icon p4-status-'+type;
+      icon.setAttribute('role','img');icon.setAttribute('aria-label',label);
+      icon.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[type]+'</svg>';
+      return icon;
+    }
+    // Legacy cards often put an emoji in its own div or span instead of in a heading.
+    // Remove only explicitly decorative icon elements or emoji-only elements with an icon class.
+    // Leave functional controls, legend colors, quotations, embedded widgets, and data alone.
+    const emojiOnly=/^(?:(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?(?:\u200D(?:\p{Extended_Pictographic})(?:\uFE0F|\uFE0E)?(?:[\u{1F3FB}-\u{1F3FF}])?)*\s*)+$/u;
+    root.querySelectorAll('div,span,i,p,b,strong').forEach(el=>{
+      if(!el.isConnected||el.children.length||el.closest('a,button,summary,label,input,select,textarea,blockquote,pre,code,figcaption,svg,script,style,table,[role="button"],[role="img"],[tabindex],[contenteditable],[data-p4-preserve-icons],.p4hr-search-modal,.p4-ui-icon'))return;
+      const txt=el.textContent.trim();
+      if(!txt||!emojiOnly.test(txt))return;
+      if(protectedStatus.test(txt)||status.test(txt))return;
+      const iconClass=typeof el.className==='string'&&/(?:^|[\s_-])(?:icon|emoji|glyph|pictogram)(?:$|[\s_-])/i.test(el.className);
+      const decorative=el.getAttribute('aria-hidden')==='true'||iconClass;
+      const cardHeading=el.nextElementSibling?.matches('h1,h2,h3,h4,h5,h6');
+      if(decorative||cardHeading)el.remove();
+    });
+    root.querySelectorAll('h1,h2,h3,h4,h5,h6,a,button,summary,li').forEach(el=>{
+      if(el.closest('blockquote,pre,code,figcaption,svg,[data-p4-preserve-icons],.p4hr-search-modal')||el.matches('li')&&el.querySelector('ul,ol'))return;
+      if(el.querySelector('.p4-ui-icon'))return;
+      if(el.matches('a,button')&&!el.textContent.replace(marker,'').trim())return;
+      const heading=/^H[1-6]$/.test(el.tagName);
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node,first=true;
+      const nodes=[];while((node=walker.nextNode()))nodes.push(node);
+      for(const node of nodes){
+        if(node.parentElement?.closest('svg,blockquote,code,pre,figcaption,script,style,.p4-ui-icon')||!node.nodeValue.trim())continue;
+        const value=node.nodeValue;
+        if(heading){
+          node.nodeValue=value.replace(marker,m=>protectedStatus.test(m)?m:'').replace(/^\s*(?:⚠️?|✅|❌|✔️?)\s*/u,'').replace(/[ \t]{2,}/g,' ');
+        }else if(first){
+          const match=value.match(status);
+          if(match&&(value.slice(match[0].length).trim()||el.textContent.trim()!==value.trim())){
+            const symbol=match[1];const type=/[✅✔]/u.test(symbol)?'check':/[❌✖]/u.test(symbol)?'cross':/🛑/u.test(symbol)?'stop':'alert';
+            node.nodeValue=value.slice(match[0].length);
+            node.parentNode.insertBefore(makeIcon(type,type==='check'?'Check':type==='cross'?'No':type==='stop'?'Important':'Warning'),node);
+          }else{
+            const leading=value.match(/^\s*\S+/u);
+            if(leading){const token=leading[0];const cleaned=token.replace(marker,m=>protectedStatus.test(m)?m:'');if(!cleaned.trim()&&cleaned!==token)node.nodeValue=value.slice(token.length).replace(/^\s+/,'');}
+          }
+        }
+        first=false;
       }
-
-      if(!submitted){ alert('Couldn’t confirm delivery. Please try again or contact us.'); return; }
-      alert('Submitted.');
-      form.reset();
-    });
-
-    // test button (quick ping)
-    $('#testBtn')?.addEventListener('click', ()=>{
-      try{
-        const ping={
-          submitted_at:new Date().toISOString(),
-          reporter:{name:'Ping', email:'ping@example.com'},
-          provider:{name:'Test Provider', email:'prov@example.com', specialty:'Psychologist', city:'Indy', state:'IN'},
-          service_window:{start:new Date().toISOString().slice(0,10), end:''},
-          payment:'Self', context:'Airline pilot (First Class)',
-          summary:'Connectivity test', flags:[], attachments:[], files_count:0
-        };
-        const blob=new Blob(
-          [new URLSearchParams({ payload: JSON.stringify(ping) }).toString()],
-          { type:'application/x-www-form-urlencoded;charset=UTF-8' }
-        );
-        navigator.sendBeacon(FORM_ENDPOINT, blob);
-        alert('Ping sent. (Response may be opaque due to CORS.)');
-      }catch(err){ alert('Test failed: '+(err.message||String(err))); }
     });
   }
-
-  // run on load, on your router event, and whenever DOM changes add the form
-  document.addEventListener('DOMContentLoaded', bind);
-  document.addEventListener('p4hr:content:loaded', bind); // dispatch this after you swap content
-  new MutationObserver(bind).observe(document.body, { childList:true, subtree:true });
-  window.P4HR_bindSubmitConcern = bind; // manual hook if needed
+  function p4DecoratePage(main,page){
+    const kind=p4ClassifyPage(page,main);main.dataset.p4Kind=kind;
+    if(kind!=='special')p4PolishIcons(main);
+    if(kind==='home'||kind==='special')return;
+    p4PrepareFooter(main,kind);
+    if(kind==='article')p4PrepareArticle(main,page);
+    if(kind==='article'||kind==='transparency')main.querySelectorAll('table').forEach(table=>{
+      if(table.closest('.p4-table-scroll'))return;
+      const parent=table.parentElement;if(!parent||parent.tagName==='TD')return;
+      const wrap=document.createElement('div');wrap.className='p4-table-scroll';table.before(wrap);wrap.append(table);
+    });
+  }
+  function syncNavigation() {
+    const page=p4MirrorPage();
+    const main=document.getElementById('main-content');
+    if(main){main.dataset.p4hrPage=page||'home';filterLibrary(main);p4DecoratePage(main,page);}
+    document.querySelectorAll('.container > aside nav a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+    const links=[...document.querySelectorAll('.container > aside nav a[href$=".html"]')];
+    const active=links.find(a=>p4MirrorLinkPage(a.href)===page);
+    const changed=main?.dataset.p4ActiveRoute!==String(page);if(main)main.dataset.p4ActiveRoute=String(page);
+    if(active){active.setAttribute('aria-current','page');const group=active.closest('.dropdown-section');if(group&&changed)p4SetMenuGroup(group,true);}
+    document.querySelectorAll('.container > aside .dropdown-section').forEach(g=>{const control=g.parentElement.querySelector(':scope > a');if(control){control.setAttribute('aria-controls',g.id);control.setAttribute('aria-expanded',String(g.style.display==='block'));}});
+    p4UpdateExpandButton();
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    syncNavigation();
+    const nav=document.querySelector('.container > aside nav');
+    nav?.addEventListener('click',()=>queueMicrotask(()=>{document.querySelectorAll('.container > aside .dropdown-section').forEach(g=>g.parentElement.querySelector(':scope > a')?.setAttribute('aria-expanded',String(g.style.display==='block')));}));
+    const main=document.getElementById('main-content');
+    if(main)new MutationObserver(syncNavigation).observe(main,{childList:true});
+    window.addEventListener('popstate',syncNavigation);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))document.getElementById('close-menu-toggle')?.click();});
+  });
 })();
 </script>
 
-
-</div><!-- /main-content -->
-
-<!-- ═══ Fixed Resource Network Panel (CSS position:fixed, no DOM restructuring) ═══ -->
-<div id="mirror-resource-network">
-  <div style="background:#0d1b2a;color:#ccc;padding:20px 16px;font-family:'Arimo',sans-serif;min-height:100%;">
-    <h2 style="color:#fff;text-align:center;margin:0 0 6px;font-size:1.1rem;font-weight:700;">Comprehensive HIMS Resource Network</h2>
-    <p style="text-align:center;color:#aaa;margin:0 0 16px;font-size:0.8rem;line-height:1.3;">
-      Complete ecosystem of pilot advocacy, community support, and reform resources.
-    </p>
-
-    <a class="rn-card rn-card--active" href="/">
-      <strong>Program Information</strong>
-      <small>Comprehensive FAA HIMS program details, requirements, and advocacy resources</small>
-    </a>
-    <a class="rn-card" href="https://faahims.rehab">
-      <strong>Community Forum</strong>
-      <small>Active pilot community with 600+ members sharing real experiences and peer support</small>
-    </a>
-    <a class="rn-card" href="https://faahimsprogram.com">
-      <strong>Recovery Resources</strong>
-      <small>Treatment facilities, success stories, and rehabilitation support for aviation professionals</small>
-    </a>
-    <a class="rn-card" href="https://aeromedicalcompass.org">
-      <strong>Aeromedical Compass</strong>
-      <small>Independent AME directory and aeromedical guidance for pilots and controllers</small>
-    </a>
-    <a class="rn-card" href="https://pilotsforhimsreform.org">
-      <strong style="color:#7cb9ff;">★ Reform Advocacy (Main Site)</strong>
-      <small>Official Pilots for HIMS Reform organization leading policy change efforts</small>
-    </a>
-
-    <div style="text-align:center;margin-top:16px;font-size:0.75rem;">
-      <div style="margin-bottom:6px;">
-        <strong style="color:#4a90d9;">6 HR</strong> Update Frequency &nbsp;·&nbsp;
-        <strong style="color:#4a90d9;">600+</strong> Active Pilots
-      </div>
-      <div>
-        <strong style="color:#4a90d9;">5</strong> Interconnected Sites &nbsp;·&nbsp;
-        <strong style="color:#4a90d9;">24/7</strong> Information Access
-      </div>
-    </div>
-
-    <div style="text-align:center;padding-top:16px;margin-top:16px;border-top:1px solid #2a3f55;">
-      <p style="font-size:0.75rem;color:#778;margin:0 0 4px;">
-        &copy; 2026 Pilots for HIMS Reform. All rights reserved. |
-        <a href="https://pilotsforhimsreform.org/terms.html" style="color:#4a90d9;">Terms</a> |
-        <a href="https://pilotsforhimsreform.org/?page=privacy.html" style="color:#4a90d9;">Privacy</a>
-      </p>
-      <p style="font-size:0.72rem;margin:0 0 4px;">
-        <a href="/site-index.html" style="color:#4a90d9;">Complete page index</a>
-      </p>
-      <p style="font-size:0.68rem;color:#556;margin:0;">
-        Not affiliated with the FAA or official HIMS Program.
-      </p>
-    </div>
-  </div>
-</div>
-
 <script>
-function toggleSection(id) {
-    const allSections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    allSections.forEach(sectionId => {
-      const section = document.getElementById(sectionId);
-      const arrow = document.querySelector(`a[onclick*='${sectionId}'] span.dropdown-arrow`);
-      const parentLi = document.querySelector(`a[onclick*='${sectionId}']`).parentElement;
-
-      if (sectionId === id) {
-        const isOpen = section.style.display === 'block';
-        parentLi.classList.toggle('active-section', !isOpen);
-        section.style.display = isOpen ? 'none' : 'block';
-        if (arrow) arrow.classList.toggle('rotated', !isOpen);
-      } else {
-        section.style.display = 'none';
-        if (arrow) arrow.classList.remove('rotated');
-        parentLi.classList.remove('active-section');
-      }
-    });
-  }
-
-  function toggleExpandCollapse(checkbox) {
-    const sections = ['core', 'overview', 'advocacy', 'support', 'tools', 'library'];
-    sections.forEach(id => {
-      const section = document.getElementById(id);
-      const arrow = document.querySelector(`a[onclick*='${id}'] span.dropdown-arrow`);
-      const li = document.querySelector(`a[onclick*='${id}']`).parentElement;
-      if (checkbox.checked) {
-        section.style.display = 'block';
-        arrow?.classList.add('rotated');
-        li?.classList.add('active-section');
-      } else {
-        section.style.display = 'none';
-        arrow?.classList.remove('rotated');
-        li?.classList.remove('active-section');
-      }
-    });
-  }
-
-  function toggleThemeSwitch(checkbox) {
-    const html = document.documentElement;
-    const theme = checkbox.checked ? "dark" : "light";
-    html.setAttribute("data-theme", theme);
-
-    const mainContent = document.querySelector('main');
-    if (mainContent) {
-      mainContent.style.background = getComputedStyle(html).getPropertyValue('--bg-color');
-      mainContent.style.color = getComputedStyle(html).getPropertyValue('--text-color');
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const hamburgerToggle = document.getElementById("hamburger-toggle");
-    const closeMenuToggle = document.getElementById("close-menu-toggle");
-    const aside = document.querySelector("aside");
-    const body = document.body;
-
-    function openMenu() {
-      aside.classList.add("active");
-      body.classList.add("menu-open");
-      hamburgerToggle.style.display = "none";
-      closeMenuToggle.style.display = "flex";
-    }
-
-    function closeMenu() {
-      aside.classList.remove("active");
-      body.classList.remove("menu-open");
-      hamburgerToggle.style.display = "flex";
-      closeMenuToggle.style.display = "none";
-    }
-
-    if (hamburgerToggle && aside && closeMenuToggle) {
-      hamburgerToggle.addEventListener("click", openMenu);
-      closeMenuToggle.addEventListener("click", closeMenu);
-
-      const navLinks = document.querySelectorAll("aside nav ul li ul a");
-      navLinks.forEach(link => {
-        link.addEventListener("click", () => {
-          if (window.innerWidth <= 768) closeMenu();
-        });
-      });
-    }
-  });
-</script>
-<script>
-function bindTocToggle() {
-  // Toggle TOC sidebar (if you are using the ☰ button)
-  const tocToggle = document.getElementById("toc-toggle");
-  const tocSidebar = document.getElementById("toc-sidebar");
-  const tocClose = document.getElementById("toc-close");
-  if (tocToggle && tocSidebar && tocClose) {
-    tocToggle.addEventListener("click", function() {
-      tocSidebar.style.display = tocSidebar.style.display === "block" ? "none" : "block";
-    });
-    tocClose.addEventListener("click", function() {
-      tocSidebar.style.display = "none";
-    });
-  }
-
-  // Toggle submenus
-  const titles = document.querySelectorAll(".toc-title");
-  titles.forEach(function(title) {
-    title.addEventListener("click", function() {
-      const targetId = this.getAttribute("data-toc");
-      const submenu = document.getElementById(targetId);
-      if (submenu) {
-        submenu.style.display = submenu.style.display === "none" ? "block" : "none";
-      }
-    });
+// Keep the menu buttons below the banner, which wraps to two lines on
+// phones. The main site's stylesheet pins their position with !important,
+// so it is set the same way here.
+function placeMenuButtons() {
+  var banner = document.getElementById('mirror-banner');
+  var top = (banner ? banner.offsetHeight : 44) + 8;
+  ['hamburger-toggle', 'close-menu-toggle'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.style.setProperty('top', top + 'px', 'important');
   });
 }
-</script>
-
-<script>
-// Fix hamburger position below banner
-var hb = document.getElementById('hamburger-toggle');
-if (hb) hb.style.top = '52px';
-var cb = document.getElementById('close-menu-toggle');
-if (cb) cb.style.top = '52px';
+placeMenuButtons();
+window.addEventListener('resize', placeMenuButtons);
 
 // Fix TOC button and sidebar position below banner
 var tocBtn = document.getElementById('toc-toggle');
@@ -2031,8 +1549,9 @@ document.addEventListener('click', function(e) {
   }
 });
 
-// Neutralize SPA loadPage — this is a static mirror, direct navigation only
-if (typeof loadPage === 'function') { loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); }; }
+// The main site's page loader is not carried (static mirror: each page is a
+// file). Any loadPage() call left in page content navigates instead.
+window.loadPage = function(p) { window.location.href = '/' + String(p).replace(/^[/]+/, ''); };
 // Also close on sub-nav link clicks (handles onclick handlers)
 document.addEventListener('DOMContentLoaded', function() {
   var subLinks = document.querySelectorAll('aside nav ul li ul li a');

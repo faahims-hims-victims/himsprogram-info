@@ -235,6 +235,26 @@ function opaqueAt(html, i) {
   return null;
 }
 
+// How deep the given tag nesting stands at the end of `html`, starting from
+// `depth`. Stray end tags never take it below zero.
+function tagDepthAfter(html, tagName, depth) {
+  const name = tagName.toLowerCase();
+  let i = 0;
+  while ((i = html.indexOf('<', i)) !== -1) {
+    const opaque = opaqueAt(html, i);
+    if (opaque) { i = opaque.end; continue; }
+    const closing = html.charAt(i + 1) === '/';
+    const at = i + (closing ? 2 : 1);
+    if (!tagAt(html, at, name)) { i++; continue; }
+    const gt = html.indexOf('>', at);
+    if (gt < 0) break;
+    if (closing) depth = Math.max(0, depth - 1);
+    else if (html.charAt(gt - 1) !== '/') depth++;
+    i = gt + 1;
+  }
+  return depth;
+}
+
 // Index of the "<" of the end tag that closes the element whose start tag
 // ends at `from`, or -1 when it never closes.
 function closingTagIndex(html, tagName, from) {
@@ -994,6 +1014,10 @@ const bodyCloseIdx = shell.lastIndexOf('</body>');
 const shellTail = takeScripts(shell.substring(mcClose + '</div>'.length,
   bodyCloseIdx > mcClose ? bodyCloseIdx : shell.length));
 const tailMarkup = rewriteLinks(stripGoogleTag(shellTail.markup)).trim();
+// The main site leaves its .container div open to the end of the page.
+// Browsers close it at </body>; close it there explicitly, so the pages
+// validate. Counted, not assumed, in case the main site starts closing it.
+const openShellDivs = tagDepthAfter(tailMarkup, 'div', tagDepthAfter(shell.substring(0, mcIdx), 'div', 0));
 
 // The main site's navigation script reads the page name from ?page=X.html and
 // marks the matching /?page= link in the menu; on the mirror each page is its
@@ -1060,13 +1084,21 @@ const shellAfter = `
       <strong>Program Information</strong>
       <small>Comprehensive FAA HIMS program details, requirements, and advocacy resources</small>
     </a>
-    <a class="rn-card" href="https://faahims.rehab">
-      <strong>Community Forum</strong>
-      <small>Active pilot community with 600+ members sharing real experiences and peer support</small>
+    <a class="rn-card" href="https://faahims.wiki/">
+      <strong>FAA HIMS Wiki</strong>
+      <small>Sourced reference article on the HIMS program, with a searchable archive of the primary documents</small>
     </a>
-    <a class="rn-card" href="https://faahimsprogram.com">
-      <strong>Recovery Resources</strong>
-      <small>Treatment facilities, success stories, and rehabilitation support for aviation professionals</small>
+    <a class="rn-card" href="https://faahims.rehab/">
+      <strong>HIMS Claims and the Record</strong>
+      <small>The program's success claims, quoted from their sources and set beside the record</small>
+    </a>
+    <a class="rn-card" href="https://hims-victims.freeforums.net/">
+      <strong>Pilot Forum</strong>
+      <small>Independent forum where pilots compare notes on HIMS AMEs, testing, costs and timelines</small>
+    </a>
+    <a class="rn-card" href="https://faahimsprogram.com/">
+      <strong>HIMS Program Resource Center</strong>
+      <small>How the HIMS process works, from treatment and certification to monitoring, with reform and pilots' rights</small>
     </a>
     <a class="rn-card" href="https://aeromedicalcompass.org">
       <strong>Aeromedical Compass</strong>
@@ -1080,10 +1112,9 @@ const shellAfter = `
     <div style="text-align:center;margin-top:16px;font-size:0.75rem;">
       <div style="margin-bottom:6px;">
         <strong style="color:#4a90d9;">6 HR</strong> Update Frequency &nbsp;·&nbsp;
-        <strong style="color:#4a90d9;">600+</strong> Active Pilots
+        <strong style="color:#4a90d9;">7</strong> Linked Sites
       </div>
       <div>
-        <strong style="color:#4a90d9;">5</strong> Interconnected Sites &nbsp;·&nbsp;
         <strong style="color:#4a90d9;">24/7</strong> Information Access
       </div>
     </div>
@@ -1228,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('resize', fit);
 })();
 </script>
-
+${'</div>'.repeat(openShellDivs)}
 </body>
 </html>`;
 
@@ -1671,6 +1702,33 @@ try {
     console.log('   ✓ removed obsolete sitemap-index.xml');
   }
 } catch (e) { console.log(`   ! could not remove sitemap-index.xml: ${e.message}`); }
+
+// llms.txt (llmstxt.org): a plain index of the site for AI assistants, from
+// the same page list and titles as the sitemap. It changes only when a page
+// is added, removed or retitled.
+{
+  const oneLine = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+  const rows = smPages.filter(p => p !== 'index.html' && p !== 'site-index.html').sort().map(p => {
+    const m = pageMeta[p] || {};
+    const title = oneLine(m.title || p).replace(/\s*\|\s*(Pilots for HIMS Reform|P4HR)\s*$/, '').replace(/[\[\]]/g, '');
+    const desc = oneLine(m.description);
+    return `- [${title}](${MIRROR_URL}/${encodeURI(p)})${desc ? ': ' + desc : ''}`;
+  });
+  fs.writeFileSync('llms.txt', `# FAA HIMS Program Information (himsprogram.info)
+
+> A mirror of Pilots for HIMS Reform (pilotsforhimsreform.org), the pilot advocacy organization working to reform the FAA's HIMS program. It is refreshed from the main site every six hours, and each page links to its original there.
+
+- [Home](${MIRROR_URL}/)
+- [Complete page index](${MIRROR_URL}/site-index.html)
+- [Pilots for HIMS Reform, main site](${SOURCE_URL}/)
+- [FAA HIMS Wiki](https://faahims.wiki/): Sourced reference article on the HIMS program, with the primary documents
+
+## Pages
+
+${rows.join('\n')}
+`);
+  console.log(`   ✓ llms.txt (${rows.length} pages)`);
+}
 console.log('');
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1678,24 +1736,50 @@ console.log('');
 // ═══════════════════════════════════════════════════════════════════════════
 
 console.log('10. Generating robots.txt...');
+// Every search engine and AI assistant may read the whole site. The named
+// crawlers share the one group, so the same few repository paths stay out
+// for all of them; naming them only makes the welcome explicit.
 fs.writeFileSync('robots.txt',
-`# ${MIRROR_DOMAIN} — Pilots for HIMS Reform network
+`# ${MIRROR_DOMAIN}: Pilots for HIMS Reform network
+# Open to every search engine and AI crawler.
 
 User-agent: *
-Allow: /
-Disallow: /.github/
-Disallow: /scripts/
-Disallow: /node_modules/
-Disallow: /page-notes.json
-
 User-agent: Googlebot
-Allow: /
-Disallow: /.github/
-Disallow: /scripts/
-Disallow: /node_modules/
-Disallow: /page-notes.json
-
+User-agent: Googlebot-Image
 User-agent: Bingbot
+User-agent: Slurp
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: Baiduspider
+User-agent: PetalBot
+User-agent: SeznamBot
+User-agent: Yeti
+User-agent: MojeekBot
+User-agent: Qwantbot
+User-agent: AhrefsBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: MistralAI-User
+User-agent: DeepSeekBot
+User-agent: Bytespider
+User-agent: YouBot
+User-agent: DuckAssistBot
+User-agent: ia_archiver
+User-agent: archive.org_bot
 Allow: /
 Disallow: /.github/
 Disallow: /scripts/
@@ -1779,7 +1863,13 @@ console.log('12. Pointing missing targets at the main site...');
       if (to) { refs++; counts.set(val, (counts.get(val) || 0) + 1); }
       return to;
     };
-    html = html.replace(REF_RE, (whole, pre, q, val) => { const to = swap(val); return to ? pre + q + to + q : whole; });
+    // A space is not allowed in a URL. Browsers mend it; validators and some
+    // crawlers do not, so absolute and root-relative links get %20.
+    const mend = (v) => (/^(?:https?:\/\/|\/)/i.test(v) ? v.replace(/ /g, '%20') : v);
+    html = html.replace(REF_RE, (whole, pre, q, val) => {
+      const out = mend(swap(val) || val);
+      return out !== val ? pre + q + out + q : whole;
+    });
     html = html.replace(JSNAV_RE, (whole, pre, val, post) => { const to = swap(val); return to ? pre + to + post : whole; });
     if (/googletagmanager\.com|\bgtag\s*\(/.test(html)) leftovers.push(page);
     if (html.includes('\u0000')) leftovers.push(`${page} (NUL byte)`);

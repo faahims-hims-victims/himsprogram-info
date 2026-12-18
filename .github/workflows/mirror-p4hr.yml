@@ -85,6 +85,8 @@ jobs:
 
         # -A stages deletions too, which the orphan sweep depends on
         git add -A
+        # The next step tells search engines about the pages that changed.
+        git -c core.quotePath=false diff --staged --name-only > "$RUNNER_TEMP/changed-files.txt"
 
         if git diff --staged --quiet; then
           echo "No content changes detected"
@@ -113,3 +115,58 @@ jobs:
         done
         echo "::error::Could not push the mirror update after 3 attempts."
         exit 1
+
+    # IndexNow tells Bing, Yandex, Seznam, Naver and Yep to recrawl a page now
+    # (Bing's index also feeds DuckDuckGo, Yahoo, Ecosia and the AI assistants
+    # that search with Bing). Google reads sitemap.xml instead. A scheduled or
+    # push build sends the pages it changed; a manual run sends every page.
+    - name: Tell search engines about changed pages (IndexNow)
+      env:
+        INDEXNOW_KEY: 79cfaa07ffd0a57d6d8add4207f5d8bd  # public; written by step 11 of the script
+        HOST: himsprogram.info
+        EVENT: ${{ github.event_name }}
+      run: |
+        set -euo pipefail
+        touch "$RUNNER_TEMP/changed-files.txt"
+        count=$(python3 - "$HOST" "$INDEXNOW_KEY" "$EVENT" "$RUNNER_TEMP/changed-files.txt" <<'PY'
+        import json, re, sys, urllib.parse
+        host, key, event, changed = sys.argv[1:5]
+        urls = []
+        if event == 'workflow_dispatch':
+            urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
+            urls.append(f'https://{host}/llms.txt')
+        else:
+            for f in (l.strip() for l in open(changed, encoding='utf-8')):
+                if f == 'index.html':
+                    urls.append(f'https://{host}/')
+                elif (f.endswith('.html') and f != '404.html') or f == 'llms.txt':
+                    urls.append(f'https://{host}/' + urllib.parse.quote(f))
+        urls = sorted(set(urls))[:10000]
+        json.dump({'host': host, 'key': key, 'keyLocation': f'https://{host}/{key}.txt',
+                   'urlList': urls}, open('indexnow-payload.json', 'w'))
+        print(len(urls))
+        PY
+        )
+        echo "Addresses to send: $count"
+        if [ "$count" -eq 0 ]; then
+          echo "No page changed; nothing to send."
+          exit 0
+        fi
+
+        sleep 60  # let GitHub Pages publish first
+
+        served=$(curl -fsS --max-time 30 "https://${HOST}/${INDEXNOW_KEY}.txt" | tr -d '\r\n' || true)
+        if [ "$served" != "$INDEXNOW_KEY" ]; then
+          echo "::warning::The IndexNow key file is not serving the key (got '${served}'); nothing sent."
+          exit 0
+        fi
+
+        for endpoint in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://yandex.com/indexnow; do
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$endpoint" \
+                 -H 'Content-Type: application/json; charset=utf-8' --max-time 45 \
+                 --data-binary @indexnow-payload.json || echo 000)
+          case "$code" in
+            200|202) echo "  $code  $endpoint" ;;
+            *) echo "::warning::$code from $endpoint" ;;
+          esac
+        done

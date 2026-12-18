@@ -153,7 +153,32 @@ jobs:
           exit 0
         fi
 
-        sleep 60  # let GitHub Pages publish first
+        # Wait until GitHub Pages serves this build. An endpoint that reads the
+        # key file while Pages is still swapping the site in can be refused, and
+        # reports that as 403 (seen on the 2026-12-18 00:31 UTC mirror update).
+        probe=""
+        while IFS= read -r f; do
+          case "$f" in
+            *.html|*.txt|*.xml) if [ -f "$f" ]; then probe="$f"; break; fi ;;
+          esac
+        done < "$RUNNER_TEMP/changed-files.txt"
+        if [ -n "$probe" ]; then
+          path=$(python3 -c 'import sys, urllib.parse; f = sys.argv[1]; print("" if f == "index.html" else urllib.parse.quote(f))' "$probe")
+          for i in $(seq 1 20); do
+            if curl -fsS --max-time 30 -o "$RUNNER_TEMP/probe" "https://${HOST}/${path}" && cmp -s "$RUNNER_TEMP/probe" "$probe"; then
+              echo "GitHub Pages is serving this build (checked ${probe})."
+              break
+            fi
+            if [ "$i" -eq 20 ]; then
+              echo "::warning::After five minutes GitHub Pages still served an older ${probe}; sending anyway."
+            else
+              sleep 15
+            fi
+          done
+          sleep 30  # give the other edge servers a moment
+        elif [ -s "$RUNNER_TEMP/changed-files.txt" ]; then
+          sleep 60  # only files the check cannot compare changed
+        fi
 
         served=$(curl -fsS --max-time 30 "https://${HOST}/${INDEXNOW_KEY}.txt" | tr -d '\r\n' || true)
         if [ "$served" != "$INDEXNOW_KEY" ]; then
@@ -161,10 +186,19 @@ jobs:
           exit 0
         fi
 
+        send() {
+          curl -s -o /dev/null -w '%{http_code}' -X POST "$1" \
+               -H 'Content-Type: application/json; charset=utf-8' --max-time 45 \
+               --data-binary @indexnow-payload.json || true
+        }
         for endpoint in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://yandex.com/indexnow; do
-          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$endpoint" \
-                 -H 'Content-Type: application/json; charset=utf-8' --max-time 45 \
-                 --data-binary @indexnow-payload.json || echo 000)
+          code=$(send "$endpoint")
+          case "$code" in
+            200|202) ;;
+            *) echo "  $code from $endpoint; trying once more in a minute"
+               sleep 60
+               code=$(send "$endpoint") ;;
+          esac
           case "$code" in
             200|202) echo "  $code  $endpoint" ;;
             *) echo "::warning::$code from $endpoint" ;;
